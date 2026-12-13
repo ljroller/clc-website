@@ -9,11 +9,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CLC_VERSION', '0.2.0' );
+define( 'CLC_VERSION', '0.3.0' );
 
 require_once get_template_directory() . '/inc/church-year.php';
 require_once get_template_directory() . '/inc/template-tags.php';
 require_once get_template_directory() . '/inc/outlines.php';
+require_once get_template_directory() . '/inc/cl-library.php';
 
 add_action( 'after_setup_theme', 'clc_setup' );
 /**
