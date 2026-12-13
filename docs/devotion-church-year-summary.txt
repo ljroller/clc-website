@@ -1,0 +1,97 @@
+Total posts fetched: 622 (unique ids: 622)
+Counts per status:
+  proposed: 393
+  already-linked: 198
+  unmatched: 31
+  check sum: 622
+Counts per confidence:
+  high: 566
+  low: 56
+
+NEW week slugs needed (week_exists = no), with post counts:
+  trinity-week: 10
+  quinquagesima: 9
+  sexagesima: 9
+  ascension-week: 8
+  1-easter: 7
+  1-lent: 7
+  12-trinity: 7
+  2-easter: 7
+  2-lent: 7
+  3-easter: 7
+  3-epiphany: 7
+  3-lent: 7
+  4-easter: 7
+  4-lent: 7
+  5-lent: 7
+  easter-week: 7
+  holy-week: 7
+  last-epiphany: 7
+  pentecost-week: 7
+  septuagesima: 7
+  26-trinity: 6
+  5-easter: 6
+  5-epiphany: 5
+  ash-wednesday: 2
+
+Already-linked cross-check (proposal vs existing term): agree=188 disagree=2
+  id 1132 | New Years Week  – Monday | proposed new-years-week-monday | linked new-year-week-monday
+  id 1111 | 3 Advent – Monday | proposed 3-advent-monday | linked 3-trinity-monday
+
+Unmatched or low-confidence titles (id | status | title | week/day proposal | note):
+  11203 | unmatched | Meditation on the New Church Year | - | no rule matched
+  11193 | unmatched | A Thanksgiving Day Meditation | - | no rule matched
+  4267 | unmatched | Thanksgiving Day | - | no rule matched
+  10678 | unmatched | The Meaning of the Season of Lent | - | no rule matched
+  5369 | proposed | Ash Wednesday | ash-wednesday-wednesday | no Ash Wednesday week term in spec; judgement
+  5239 | proposed | Last Week in Epiphany – Saturday | last-epiphany-saturday | no 'last' epiphany term in spec; judgement
+  5235 | proposed | Last Week in Epiphany – Friday | last-epiphany-friday | no 'last' epiphany term in spec; judgement
+  5215 | proposed | Last Week in Epiphany – Thursday | last-epiphany-thursday | no 'last' epiphany term in spec; judgement
+  5212 | proposed | Last Week in Epiphany – Wednesday | last-epiphany-wednesday | no 'last' epiphany term in spec; judgement
+  5210 | proposed | Last Week in Epiphany – Tuesday | last-epiphany-tuesday | no 'last' epiphany term in spec; judgement
+  5204 | proposed | Last Week in Epiphany – Monday | last-epiphany-monday | no 'last' epiphany term in spec; judgement
+  5208 | proposed | Last Week in Epiphany – Sunday | last-epiphany-sunday | no 'last' epiphany term in spec; judgement
+  10618 | unmatched | The Purpose of Christ’s Miracles In His Epiphany | - | no rule matched
+  5136 | unmatched | Epiphany Day January 6th | - | feast day (Epiphany Day January 6th), not a week
+  5125 | unmatched | New Year’s Day | new-years-week | New Year title without Week; no weekday in title
+  5104 | unmatched | Christmas Day | - | no rule matched
+  4319 | proposed | Twenty-Sixth and Last Sunday after Trinity – Saturday | 26-trinity-saturday | 'and Last' Sunday after Trinity; taken as stated ordinal
+  8833 | unmatched | Upcoming Devotions | - | no rule matched
+  7716 | unmatched | Epiphany Week – Thursday | - | no rule matched
+  5294 | unmatched | Bible Study Outlines – Patience | - | no rule matched
+  5290 | unmatched | Bible Study Outlines – Thankfulness | - | no rule matched
+  5288 | unmatched | Bible Study Outlines – Judging | - | no rule matched
+  5283 | unmatched | Bible Study Outlines – Indifference | - | no rule matched
+  5261 | unmatched | Bible Study Outlines – Hypocrisy | - | no rule matched
+  5258 | unmatched | Bible Study Outlines – Our Sinful Flesh | - | no rule matched
+  5251 | unmatched | Bible Study Outlines – A Christian | - | no rule matched
+  3299 | unmatched | Morning / Evening Prayer | - | no rule matched
+  2024 | proposed | Ash Wednesday | ash-wednesday-wednesday | no Ash Wednesday week term in spec; judgement
+  1791 | unmatched | Lenten Devotion Book 2016 | - | no rule matched
+  969 | unmatched | Week of the Sunday after Epiphany  – Saturday | - | no rule matched
+  877 | unmatched | Week of the Sunday after Epiphany – Friday | - | no rule matched
+  1133 | already-linked | New Years – Tuesday | new-years-week-tuesday | New Year title without Week
+  11139 | unmatched | A Fourth of July Meditation | - | no rule matched
+  3416 | proposed | Trinity Sunday | trinity-week-sunday | Trinity Sunday taken as Trinity week
+  2730 | proposed | Easter Sunday | easter-week-sunday | Easter Sunday taken as Easter week
+  2727 | proposed | Holy Saturday-Easter Eve | holy-week-saturday | Holy Week / Passion Week title
+  2724 | proposed | Good Friday | holy-week-friday | Holy Week / Passion Week title
+  2721 | proposed | Maundy Thursday | holy-week-thursday | Holy Week / Passion Week title
+  2706 | proposed | Sixth Sunday in Lent – Palm Sunday | holy-week-sunday | Holy Week / Passion Week title
+  10690 | unmatched | Ecclesiastical Names for the Sundays in Lent | - | no rule matched
+  107 | already-linked | 6 Trinity Week | trinity-week | Trinity Week; no weekday in title
+  106 | already-linked | 5 Trinity Week | trinity-week | Trinity Week; no weekday in title
+  105 | already-linked | 4 Trinity Week | trinity-week | Trinity Week; no weekday in title
+  100 | unmatched | Bible One Year | - | no rule matched
+  93 | unmatched | Source Materials | - | no rule matched
+  68 | unmatched | Comments / Suggestions / Corrections | - | no rule matched
+  26 | unmatched | Daily Devotions | - | no rule matched
+  65 | unmatched | DEVOTION TEMPLATE | - | no rule matched
+  157 | unmatched | Daily Devotion PRINT EDITION  PDF | - | no rule matched
+  156 | unmatched | Devotion CHANGES | - | no rule matched
+  148 | already-linked | 11 Trinity – Week | 11-trinity | no weekday; no weekday in title
+  140 | already-linked | 10 Trinity – Week | 10-trinity | no weekday; no weekday in title
+  132 | already-linked | 9 Trinity – Week | 9-trinity | no weekday; no weekday in title
+  124 | unmatched | Zorn Biography | - | no rule matched
+  13 | already-linked | 8 Trinity – Week | 8-trinity | no weekday; no weekday in title
+  122 | already-linked | 7 Trinity – Week | 7-trinity | no weekday; no weekday in title

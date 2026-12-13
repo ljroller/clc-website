@@ -1,0 +1,623 @@
+id,date,title,already_linked_term_ids,week_slug,week_exists,day,day_slug,confidence,status
+4376,2026-12-12,Second Sunday in Advent – Saturday,,2-advent,yes,Saturday,2-advent-saturday,high,proposed
+4373,2026-12-11,Second Sunday in Advent – Friday,,2-advent,yes,Friday,2-advent-friday,high,proposed
+4367,2026-12-10,Second Sunday in Advent – Thursday,,2-advent,yes,Thursday,2-advent-thursday,high,proposed
+4357,2026-12-09,Second Sunday in Advent – Wednesday,,2-advent,yes,Wednesday,2-advent-wednesday,high,proposed
+4351,2026-12-08,Second Sunday in Advent – Tuesday,,2-advent,yes,Tuesday,2-advent-tuesday,high,proposed
+4347,2026-12-07,Second Sunday in Advent – Monday,,2-advent,yes,Monday,2-advent-monday,high,proposed
+4344,2026-12-06,Second Sunday in Advent – Sunday,,2-advent,yes,Sunday,2-advent-sunday,high,proposed
+4340,2026-12-05,First Sunday in Advent – Saturday,,1-advent,yes,Saturday,1-advent-saturday,high,proposed
+4336,2026-12-04,First Sunday in Advent – Friday,,1-advent,yes,Friday,1-advent-friday,high,proposed
+4333,2026-12-03,First Sunday in Advent – Thursday,,1-advent,yes,Thursday,1-advent-thursday,high,proposed
+4330,2026-12-02,First Sunday in Advent – Wednesday,,1-advent,yes,Wednesday,1-advent-wednesday,high,proposed
+4327,2026-12-01,First Sunday in Advent – Tuesday,,1-advent,yes,Tuesday,1-advent-tuesday,high,proposed
+4324,2026-11-30,First Sunday in Advent – Monday,,1-advent,yes,Monday,1-advent-monday,high,proposed
+11203,2026-11-29,Meditation on the New Church Year,,,,,,low,unmatched
+4322,2026-11-29,First Sunday in Advent – Sunday,,1-advent,yes,Sunday,1-advent-sunday,high,proposed
+8638,2026-11-28,Twenty-Fifth Sunday after Trinity – Saturday,,25-trinity,yes,Saturday,25-trinity-saturday,high,proposed
+4250,2026-11-27,Twenty-Fifth Sunday after Trinity – Friday,,25-trinity,yes,Friday,25-trinity-friday,high,proposed
+11193,2026-11-26,A Thanksgiving Day Meditation,,,,,,low,unmatched
+4267,2026-11-26,Thanksgiving Day,,,,,,low,unmatched
+4242,2026-11-25,Twenty-Fifth Sunday after Trinity – Wednesday,,25-trinity,yes,Wednesday,25-trinity-wednesday,high,proposed
+4240,2026-11-24,Twenty-Fifth Sunday after Trinity – Tuesday,,25-trinity,yes,Tuesday,25-trinity-tuesday,high,proposed
+4237,2026-11-23,Twenty-Fifth Sunday after Trinity – Monday,,25-trinity,yes,Monday,25-trinity-monday,high,proposed
+4233,2026-11-22,Twenty-Fifth Sunday after Trinity – Sunday,,25-trinity,yes,Sunday,25-trinity-sunday,high,proposed
+4231,2026-11-21,Twenty-Fourth Sunday after Trinity – Saturday,,24-trinity,yes,Saturday,24-trinity-saturday,high,proposed
+4228,2026-11-20,Twenty-Fourth Sunday after Trinity – Friday,,24-trinity,yes,Friday,24-trinity-friday,high,proposed
+4226,2026-11-19,Twenty-Fourth Sunday after Trinity – Thursday,,24-trinity,yes,Thursday,24-trinity-thursday,high,proposed
+4223,2026-11-18,Twenty-Fourth Sunday after Trinity – Wednesday,,24-trinity,yes,Wednesday,24-trinity-wednesday,high,proposed
+4221,2026-11-17,Twenty-Fourth Sunday after Trinity – Tuesday,,24-trinity,yes,Tuesday,24-trinity-tuesday,high,proposed
+4218,2026-11-16,Twenty-Fourth Sunday after Trinity – Monday,,24-trinity,yes,Monday,24-trinity-monday,high,proposed
+4216,2026-11-15,Twenty-Fourth Sunday after Trinity – Sunday,,24-trinity,yes,Sunday,24-trinity-sunday,high,proposed
+4211,2026-11-14,Twenty-Third Sunday after Trinity – Saturday,,23-trinity,yes,Saturday,23-trinity-saturday,high,proposed
+4207,2026-11-13,Twenty-Third Sunday after Trinity – Friday,,23-trinity,yes,Friday,23-trinity-friday,high,proposed
+4205,2026-11-12,Twenty-Third Sunday after Trinity – Thursday,,23-trinity,yes,Thursday,23-trinity-thursday,high,proposed
+4203,2026-11-11,Twenty-Third Sunday after Trinity – Wednesday,,23-trinity,yes,Wednesday,23-trinity-wednesday,high,proposed
+4197,2026-11-10,Twenty-Third Sunday after Trinity – Tuesday,,23-trinity,yes,Tuesday,23-trinity-tuesday,high,proposed
+4195,2026-11-09,Twenty-Third Sunday after Trinity – Monday,,23-trinity,yes,Monday,23-trinity-monday,high,proposed
+4185,2026-11-08,Twenty-Third Sunday after Trinity – Sunday,,23-trinity,yes,Sunday,23-trinity-sunday,high,proposed
+4181,2026-11-07,Twenty-Second Sunday after Trinity – Saturday,,22-trinity,yes,Saturday,22-trinity-saturday,high,proposed
+4178,2026-11-06,Twenty-Second Sunday after Trinity – Friday,,22-trinity,yes,Friday,22-trinity-friday,high,proposed
+4176,2026-11-05,Twenty-Second Sunday after Trinity – Thursday,,22-trinity,yes,Thursday,22-trinity-thursday,high,proposed
+4171,2026-11-04,Twenty-Second Sunday after Trinity – Wednesday,,22-trinity,yes,Wednesday,22-trinity-wednesday,high,proposed
+4167,2026-11-03,Twenty-Second Sunday after Trinity – Tuesday,,22-trinity,yes,Tuesday,22-trinity-tuesday,high,proposed
+4162,2026-11-02,Twenty-Second Sunday after Trinity – Monday,,22-trinity,yes,Monday,22-trinity-monday,high,proposed
+4160,2026-11-01,Twenty-Second Sunday after Trinity,,22-trinity,yes,Sunday,22-trinity-sunday,high,proposed
+4156,2026-10-31,Twenty-First Sunday after Trinity – Saturday,,21-trinity,yes,Saturday,21-trinity-saturday,high,proposed
+4153,2026-10-30,Twenty-First Sunday after Trinity – Friday,,21-trinity,yes,Friday,21-trinity-friday,high,proposed
+4151,2026-10-29,Twenty-First Sunday after Trinity – Thursday,,21-trinity,yes,Thursday,21-trinity-thursday,high,proposed
+4147,2026-10-28,Twenty-First Sunday after Trinity – Wednesday,,21-trinity,yes,Wednesday,21-trinity-wednesday,high,proposed
+4143,2026-10-27,Twenty-First Sunday after Trinity – Tuesday,,21-trinity,yes,Tuesday,21-trinity-tuesday,high,proposed
+4140,2026-10-26,Twenty-First Sunday after Trinity – Monday,,21-trinity,yes,Monday,21-trinity-monday,high,proposed
+4137,2026-10-25,Twenty-First Sunday after Trinity – Sunday,,21-trinity,yes,Sunday,21-trinity-sunday,high,proposed
+4252,2026-10-24,Twentieth Sunday after Trinity – Saturday,,20-trinity,yes,Saturday,20-trinity-saturday,high,proposed
+4131,2026-10-23,Twentieth Sunday after Trinity – Friday,,20-trinity,yes,Friday,20-trinity-friday,high,proposed
+4129,2026-10-22,Twentieth Sunday after Trinity – Thursday,,20-trinity,yes,Thursday,20-trinity-thursday,high,proposed
+4127,2026-10-21,Twentieth Sunday after Trinity – Wednesday,,20-trinity,yes,Wednesday,20-trinity-wednesday,high,proposed
+4124,2026-10-20,Twentieth Sunday after Trinity – Tuesday,,20-trinity,yes,Tuesday,20-trinity-tuesday,high,proposed
+4120,2026-10-19,Twentieth Sunday after Trinity – Monday,,20-trinity,yes,Monday,20-trinity-monday,high,proposed
+4115,2026-10-18,Twentieth Sunday after Trinity – Sunday,,20-trinity,yes,Sunday,20-trinity-sunday,high,proposed
+4112,2026-10-17,Nineteenth Sunday after Trinity – Saturday,,19-trinity,yes,Saturday,19-trinity-saturday,high,proposed
+4110,2026-10-16,Nineteenth Sunday after Trinity – Friday,,19-trinity,yes,Friday,19-trinity-friday,high,proposed
+4106,2026-10-15,Nineteenth Sunday after Trinity – Thursday,,19-trinity,yes,Thursday,19-trinity-thursday,high,proposed
+4102,2026-10-14,Nineteenth Sunday after Trinity – Wednesday,,19-trinity,yes,Wednesday,19-trinity-wednesday,high,proposed
+4098,2026-10-13,Nineteenth Sunday after Trinity – Tuesday,,19-trinity,yes,Tuesday,19-trinity-tuesday,high,proposed
+4096,2026-10-12,Nineteenth Sunday after Trinity – Monday,,19-trinity,yes,Monday,19-trinity-monday,high,proposed
+4093,2026-10-11,Nineteenth Sunday after Trinity – Sunday,,19-trinity,yes,Sunday,19-trinity-sunday,high,proposed
+4089,2026-10-10,Eighteenth Sunday after Trinity – Saturday,,18-trinity,yes,Saturday,18-trinity-saturday,high,proposed
+4086,2026-10-09,Eighteenth Sunday after Trinity – Friday,,18-trinity,yes,Friday,18-trinity-friday,high,proposed
+4081,2026-10-08,Eighteenth Sunday after Trinity – Thursday,,18-trinity,yes,Thursday,18-trinity-thursday,high,proposed
+4076,2026-10-07,Eighteenth Sunday after Trinity – Wednesday,,18-trinity,yes,Wednesday,18-trinity-wednesday,high,proposed
+4072,2026-10-06,Eighteenth Sunday after Trinity – Tuesday,,18-trinity,yes,Tuesday,18-trinity-tuesday,high,proposed
+4067,2026-10-05,Eighteenth Sunday after Trinity – Monday,,18-trinity,yes,Monday,18-trinity-monday,high,proposed
+4063,2026-10-04,Eighteenth Sunday after Trinity – Sunday,,18-trinity,yes,Sunday,18-trinity-sunday,high,proposed
+4058,2026-10-03,Seventeenth Sunday after Trinity – Saturday,,17-trinity,yes,Saturday,17-trinity-saturday,high,proposed
+4055,2026-10-02,Seventeenth Sunday after Trinity – Friday,,17-trinity,yes,Friday,17-trinity-friday,high,proposed
+4051,2026-10-01,Seventeenth Sunday after Trinity – Thursday,,17-trinity,yes,Thursday,17-trinity-thursday,high,proposed
+4048,2026-09-30,Seventeenth Sunday after Trinity – Wednesday,,17-trinity,yes,Wednesday,17-trinity-wednesday,high,proposed
+4045,2026-09-29,Seventeenth Sunday after Trinity – Tuesday,,17-trinity,yes,Tuesday,17-trinity-tuesday,high,proposed
+4038,2026-09-28,Seventeenth Sunday after Trinity – Monday,,17-trinity,yes,Monday,17-trinity-monday,high,proposed
+4036,2026-09-27,Seventeenth Sunday after Trinity – Sunday,,17-trinity,yes,Sunday,17-trinity-sunday,high,proposed
+4031,2026-09-26,Sixteenth Sunday after Trinity – Saturday,,16-trinity,yes,Saturday,16-trinity-saturday,high,proposed
+4027,2026-09-25,Sixteenth Sunday after Trinity – Friday,,16-trinity,yes,Friday,16-trinity-friday,high,proposed
+4022,2026-09-24,Sixteenth Sunday after Trinity – Thursday,,16-trinity,yes,Thursday,16-trinity-thursday,high,proposed
+4018,2026-09-23,Sixteenth Sunday after Trinity – Wednesday,,16-trinity,yes,Wednesday,16-trinity-wednesday,high,proposed
+4013,2026-09-22,Sixteenth Sunday after Trinity – Tuesday,,16-trinity,yes,Tuesday,16-trinity-tuesday,high,proposed
+4009,2026-09-21,Sixteenth Sunday after Trinity – Monday,,16-trinity,yes,Monday,16-trinity-monday,high,proposed
+4005,2026-09-20,Sixteenth Sunday after Trinity – Sunday,,16-trinity,yes,Sunday,16-trinity-sunday,high,proposed
+3999,2026-09-19,Fifteenth Sunday after Trinity – Saturday,,15-trinity,yes,Saturday,15-trinity-saturday,high,proposed
+3997,2026-09-18,Fifteenth Sunday after Trinity – Friday,,15-trinity,yes,Friday,15-trinity-friday,high,proposed
+3994,2026-09-17,Fifteenth Sunday after Trinity – Thursday,,15-trinity,yes,Thursday,15-trinity-thursday,high,proposed
+3991,2026-09-16,Fifteenth Sunday after Trinity – Wednesday,,15-trinity,yes,Wednesday,15-trinity-wednesday,high,proposed
+3987,2026-09-15,Fifteenth Sunday after Trinity – Tuesday,,15-trinity,yes,Tuesday,15-trinity-tuesday,high,proposed
+3978,2026-09-14,Fifteenth Sunday after Trinity – Monday,,15-trinity,yes,Monday,15-trinity-monday,high,proposed
+3971,2026-09-13,Fifteenth Sunday after Trinity – Sunday,,15-trinity,yes,Sunday,15-trinity-sunday,high,proposed
+3968,2026-09-12,Fourteenth Sunday after Trinity – Saturday,,14-trinity,yes,Saturday,14-trinity-saturday,high,proposed
+3964,2026-09-11,Fourteenth Sunday after Trinity – Friday,,14-trinity,yes,Friday,14-trinity-friday,high,proposed
+3961,2026-09-10,Fourteenth Sunday after Trinity – Thursday,,14-trinity,yes,Thursday,14-trinity-thursday,high,proposed
+3957,2026-09-09,Fourteenth Sunday after Trinity – Wednesday,,14-trinity,yes,Wednesday,14-trinity-wednesday,high,proposed
+3953,2026-09-08,Fourteenth Sunday after Trinity – Tuesday,,14-trinity,yes,Tuesday,14-trinity-tuesday,high,proposed
+3948,2026-09-07,Fourteenth Sunday after Trinity – Monday,,14-trinity,yes,Monday,14-trinity-monday,high,proposed
+3942,2026-09-06,Fourteenth Sunday after Trinity – Sunday,,14-trinity,yes,Sunday,14-trinity-sunday,high,proposed
+2056,2026-02-19,Quinquagesima Week – Thursday,,quinquagesima,no,Thursday,quinquagesima-thursday,high,proposed
+10678,2026-02-18,The Meaning of the Season of Lent,,,,,,low,unmatched
+5369,2026-02-18,Ash Wednesday,,ash-wednesday,no,Wednesday,ash-wednesday-wednesday,low,proposed
+5365,2026-02-17,Quinquagesima Week – Tuesday,,quinquagesima,no,Tuesday,quinquagesima-tuesday,high,proposed
+5362,2026-02-16,Quinquagesima Week – Monday,,quinquagesima,no,Monday,quinquagesima-monday,high,proposed
+5356,2026-02-15,Quinquagesima Week – Sunday,,quinquagesima,no,Sunday,quinquagesima-sunday,high,proposed
+5352,2026-02-14,Sexagesima Week – Saturday,,sexagesima,no,Saturday,sexagesima-saturday,high,proposed
+5347,2026-02-13,Sexagesima Week – Friday,,sexagesima,no,Friday,sexagesima-friday,high,proposed
+5343,2026-02-12,Sexagesima Week – Thursday,,sexagesima,no,Thursday,sexagesima-thursday,high,proposed
+5339,2026-02-11,Sexagesima Week – Wednesday,,sexagesima,no,Wednesday,sexagesima-wednesday,high,proposed
+5335,2026-02-10,Sexagesima Week – Tuesday,,sexagesima,no,Tuesday,sexagesima-tuesday,high,proposed
+5331,2026-02-09,Sexagesima Week – Monday,,sexagesima,no,Monday,sexagesima-monday,high,proposed
+5323,2026-02-08,Sexagesima Week – Sunday,,sexagesima,no,Sunday,sexagesima-sunday,high,proposed
+5319,2026-02-07,Septuagesima Week – Saturday,,septuagesima,no,Saturday,septuagesima-saturday,high,proposed
+5316,2026-02-06,Septuagesima Week – Friday,,septuagesima,no,Friday,septuagesima-friday,high,proposed
+5310,2026-02-05,Septuagesima Week – Thursday,,septuagesima,no,Thursday,septuagesima-thursday,high,proposed
+5307,2026-02-04,Septuagesima Week – Wednesday,,septuagesima,no,Wednesday,septuagesima-wednesday,high,proposed
+5303,2026-02-03,Septuagesima Week  – Tuesday,,septuagesima,no,Tuesday,septuagesima-tuesday,high,proposed
+5300,2026-02-02,Septuagesima Week – Monday,,septuagesima,no,Monday,septuagesima-monday,high,proposed
+5298,2026-02-01,Septuagesima Week – Sunday,,septuagesima,no,Sunday,septuagesima-sunday,high,proposed
+5239,2026-01-31,Last Week in Epiphany – Saturday,,last-epiphany,no,Saturday,last-epiphany-saturday,low,proposed
+5235,2026-01-30,Last Week in Epiphany – Friday,,last-epiphany,no,Friday,last-epiphany-friday,low,proposed
+5215,2026-01-29,Last Week in Epiphany – Thursday,,last-epiphany,no,Thursday,last-epiphany-thursday,low,proposed
+5212,2026-01-28,Last Week in Epiphany – Wednesday,,last-epiphany,no,Wednesday,last-epiphany-wednesday,low,proposed
+5210,2026-01-27,Last Week in Epiphany – Tuesday,,last-epiphany,no,Tuesday,last-epiphany-tuesday,low,proposed
+5204,2026-01-26,Last Week in Epiphany – Monday,,last-epiphany,no,Monday,last-epiphany-monday,low,proposed
+5208,2026-01-25,Last Week in Epiphany – Sunday,,last-epiphany,no,Sunday,last-epiphany-sunday,low,proposed
+5182,2026-01-24,Second Week in Epiphany – Saturday,,2-epiphany,yes,Saturday,2-epiphany-saturday,high,proposed
+5179,2026-01-23,Second Week in Epiphany – Friday,,2-epiphany,yes,Friday,2-epiphany-friday,high,proposed
+5177,2026-01-22,Second Week in Epiphany – Thursday,,2-epiphany,yes,Thursday,2-epiphany-thursday,high,proposed
+5175,2026-01-21,Second Week in Epiphany – Wednesday,,2-epiphany,yes,Wednesday,2-epiphany-wednesday,high,proposed
+5173,2026-01-20,Second Week in Epiphany – Tuesday,,2-epiphany,yes,Tuesday,2-epiphany-tuesday,high,proposed
+5170,2026-01-19,Second Week in Epiphany – Monday,,2-epiphany,yes,Monday,2-epiphany-monday,high,proposed
+5167,2026-01-18,Second Week in Epiphany – Sunday,,2-epiphany,yes,Sunday,2-epiphany-sunday,high,proposed
+5164,2026-01-17,First Sunday after Epiphany – Saturday,,1-epiphany,yes,Saturday,1-epiphany-saturday,high,proposed
+5160,2026-01-16,First Sunday after Epiphany – Friday,,1-epiphany,yes,Friday,1-epiphany-friday,high,proposed
+5157,2026-01-15,First Sunday after Epiphany – Thursday,,1-epiphany,yes,Thursday,1-epiphany-thursday,high,proposed
+5155,2026-01-14,First Sunday after Epiphany – Wednesday,,1-epiphany,yes,Wednesday,1-epiphany-wednesday,high,proposed
+5152,2026-01-13,First Sunday after Epiphany  – Tuesday,,1-epiphany,yes,Tuesday,1-epiphany-tuesday,high,proposed
+5150,2026-01-12,First Sunday after Epiphany – Monday,,1-epiphany,yes,Monday,1-epiphany-monday,high,proposed
+5147,2026-01-11,First Sunday after Epiphany – Sunday,,1-epiphany,yes,Sunday,1-epiphany-sunday,high,proposed
+10618,2026-01-10,The Purpose of Christ’s Miracles In His Epiphany,,,,,,low,unmatched
+8740,2026-01-10,New Years Week – Saturday,,new-years-week,yes,Saturday,new-years-week-saturday,high,proposed
+5144,2026-01-09,New Year’s Week – Friday,,new-years-week,yes,Friday,new-years-week-friday,high,proposed
+7712,2026-01-08,New Year’s Week – Thursday,,new-years-week,yes,Thursday,new-years-week-thursday,high,proposed
+5326,2026-01-07,New Years Week – Wednesday,,new-years-week,yes,Wednesday,new-years-week-wednesday,high,proposed
+5136,2026-01-06,Epiphany Day January 6th,,,,,,low,unmatched
+5134,2026-01-05,New Year’s Week – Monday,,new-years-week,yes,Monday,new-years-week-monday,high,proposed
+5130,2026-01-04,New Year’s Week – Sunday,,new-years-week,yes,Sunday,new-years-week-sunday,high,proposed
+1131,2026-01-03,New Years Week – Saturday,,new-years-week,yes,Saturday,new-years-week-saturday,high,proposed
+8724,2026-01-02,New Year’s Week – Friday,,new-years-week,yes,Friday,new-years-week-friday,high,proposed
+5125,2026-01-01,New Year’s Day,,new-years-week,yes,,,low,unmatched
+1127,2025-12-31,Christmas Week – Wednesday,643,christmas-week,yes,Wednesday,christmas-week-wednesday,high,already-linked
+5123,2025-12-30,Christmas Week – Tuesday,,christmas-week,yes,Tuesday,christmas-week-tuesday,high,proposed
+5121,2025-12-29,Christmas Week – Monday,,christmas-week,yes,Monday,christmas-week-monday,high,proposed
+5114,2025-12-28,Christmas Week – Sunday,,christmas-week,yes,Sunday,christmas-week-sunday,high,proposed
+5117,2025-12-27,Christmas Week – Saturday,,christmas-week,yes,Saturday,christmas-week-saturday,high,proposed
+5107,2025-12-26,Christmas Week – Friday,,christmas-week,yes,Friday,christmas-week-friday,high,proposed
+5104,2025-12-25,Christmas Day,,,,,,low,unmatched
+5088,2025-12-24,Fourth Sunday in Advent – Christmas Eve,,4-advent,yes,Sunday,4-advent-sunday,high,proposed
+5093,2025-12-23,Fourth Sunday in Advent – Tuesday,,4-advent,yes,Tuesday,4-advent-tuesday,high,proposed
+5090,2025-12-22,Fourth Sunday in Advent – Monday,,4-advent,yes,Monday,4-advent-monday,high,proposed
+5102,2025-12-21,Fourth Sunday in Advent – Sunday,,4-advent,yes,Sunday,4-advent-sunday,high,proposed
+5084,2025-12-20,Third Sunday in Advent – Saturday,,3-advent,yes,Saturday,3-advent-saturday,high,proposed
+5081,2025-12-19,Third Sunday in Advent – Friday,,3-advent,yes,Friday,3-advent-friday,high,proposed
+5078,2025-12-18,Third Sunday in Advent – Thursday,,3-advent,yes,Thursday,3-advent-thursday,high,proposed
+5074,2025-12-17,Third Sunday in Advent – Wednesday,,3-advent,yes,Wednesday,3-advent-wednesday,high,proposed
+5070,2025-12-16,Third Sunday in Advent – Tuesday,,3-advent,yes,Tuesday,3-advent-tuesday,high,proposed
+4380,2025-12-15,Third Sunday in Advent – Monday,,3-advent,yes,Monday,3-advent-monday,high,proposed
+4378,2025-12-14,Third Sunday in Advent – Sunday,,3-advent,yes,Sunday,3-advent-sunday,high,proposed
+10673,2025-02-13,Fifth Week in Epiphany – Thursday,,5-epiphany,no,Thursday,5-epiphany-thursday,high,proposed
+10668,2025-02-12,Fifth Week in Epiphany – Wednesday,,5-epiphany,no,Wednesday,5-epiphany-wednesday,high,proposed
+10662,2025-02-11,Fifth Week in Epiphany – Tuesday,,5-epiphany,no,Tuesday,5-epiphany-tuesday,high,proposed
+10654,2025-02-10,Fifth Week in Epiphany – Monday,,5-epiphany,no,Monday,5-epiphany-monday,high,proposed
+10644,2025-02-09,Fifth Week in Epiphany – Sunday,,5-epiphany,no,Sunday,5-epiphany-sunday,high,proposed
+5201,2025-02-01,Third Week in Epiphany – Saturday,,3-epiphany,no,Saturday,3-epiphany-saturday,high,proposed
+5198,2025-01-31,Third Week in Epiphany – Friday,,3-epiphany,no,Friday,3-epiphany-friday,high,proposed
+5196,2025-01-30,Third Week in Epiphany – Thursday,,3-epiphany,no,Thursday,3-epiphany-thursday,high,proposed
+5194,2025-01-29,Third Week in Epiphany – Wednesday,,3-epiphany,no,Wednesday,3-epiphany-wednesday,high,proposed
+5191,2025-01-28,Third Week in Epiphany – Tuesday,,3-epiphany,no,Tuesday,3-epiphany-tuesday,high,proposed
+5188,2025-01-27,Third Week in Epiphany – Monday,,3-epiphany,no,Monday,3-epiphany-monday,high,proposed
+5185,2025-01-26,Third Week in Epiphany – Sunday,,3-epiphany,no,Sunday,3-epiphany-sunday,high,proposed
+4319,2024-11-30,Twenty-Sixth and Last Sunday after Trinity – Saturday,,26-trinity,no,Saturday,26-trinity-saturday,low,proposed
+4271,2024-11-29,Twenty-Sixth Sunday after Trinity – Friday,,26-trinity,no,Friday,26-trinity-friday,high,proposed
+4265,2024-11-27,Twenty-Sixth Sunday after Trinity – Wednesday,,26-trinity,no,Wednesday,26-trinity-wednesday,high,proposed
+4262,2024-11-26,Twenty-Sixth Sunday after Trinity – Tuesday,,26-trinity,no,Tuesday,26-trinity-tuesday,high,proposed
+4259,2024-11-25,Twenty-Sixth Sunday after Trinity – Monday,,26-trinity,no,Monday,26-trinity-monday,high,proposed
+4255,2024-11-24,Twenty-Sixth Sunday after Trinity – Sunday,,26-trinity,no,Sunday,26-trinity-sunday,high,proposed
+4245,2024-11-21,Twenty-Fifth Sunday after Trinity – Thursday,,25-trinity,yes,Thursday,25-trinity-thursday,high,proposed
+5098,2022-12-23,Fourth Sunday in Advent – Friday,,4-advent,yes,Friday,4-advent-friday,high,proposed
+5100,2022-12-22,Fourth Sunday in Advent – Thursday,,4-advent,yes,Thursday,4-advent-thursday,high,proposed
+5096,2022-12-21,Fourth Sunday in Advent – Wednesday,,4-advent,yes,Wednesday,4-advent-wednesday,high,proposed
+8833,2022-02-06,Upcoming Devotions,,,,,,low,unmatched
+7716,2021-01-07,Epiphany Week – Thursday,,,,Thursday,,low,unmatched
+5141,2020-01-04,New Year’s Week – Saturday,,new-years-week,yes,Saturday,new-years-week-saturday,high,proposed
+202,2019-10-26,Eighteenth Sunday after Trinity – Saturday,503,18-trinity,yes,Saturday,18-trinity-saturday,high,already-linked
+5294,2017-02-11,Bible Study Outlines – Patience,,,,,,low,unmatched
+5290,2017-02-10,Bible Study Outlines – Thankfulness,,,,,,low,unmatched
+5288,2017-02-09,Bible Study Outlines – Judging,,,,,,low,unmatched
+5283,2017-02-08,Bible Study Outlines – Indifference,,,,,,low,unmatched
+5261,2017-02-07,Bible Study Outlines – Hypocrisy,,,,,,low,unmatched
+5258,2017-02-06,Bible Study Outlines – Our Sinful Flesh,,,,,,low,unmatched
+5251,2017-02-05,Bible Study Outlines – A Christian,,,,,,low,unmatched
+5128,2017-01-02,New Year’s Week – Monday,,new-years-week,yes,Monday,new-years-week-monday,high,proposed
+5110,2016-12-27,Christmas Week – Tuesday,,christmas-week,yes,Tuesday,christmas-week-tuesday,high,proposed
+3299,2016-05-02,Morning / Evening Prayer,,,,,,low,unmatched
+2024,2016-02-09,Ash Wednesday,,ash-wednesday,no,Wednesday,ash-wednesday-wednesday,low,proposed
+1962,2016-02-08,Quinquagesima Week – Tuesday,,quinquagesima,no,Tuesday,quinquagesima-tuesday,high,proposed
+1931,2016-02-08,Quinquagesima Week – Monday,,quinquagesima,no,Monday,quinquagesima-monday,high,proposed
+1896,2016-02-06,Quinquagesima Week – Sunday,,quinquagesima,no,Sunday,quinquagesima-sunday,high,proposed
+1830,2016-02-05,Sexagesima Week – Saturday,,sexagesima,no,Saturday,sexagesima-saturday,high,proposed
+1798,2016-02-04,Sexagesima Week – Friday,,sexagesima,no,Friday,sexagesima-friday,high,proposed
+1791,2016-02-02,Lenten Devotion Book 2016,,,,,,low,unmatched
+1150,2016-01-21,2 Epiphany – Friday,,2-epiphany,yes,Friday,2-epiphany-friday,high,proposed
+1021,2016-01-20,Week of the Second Sunday after Epiphany – Thursday,,2-epiphany,yes,Thursday,2-epiphany-thursday,high,proposed
+969,2016-01-15,Week of the Sunday after Epiphany  – Saturday,,,,Saturday,,low,unmatched
+877,2016-01-14,Week of the Sunday after Epiphany – Friday,,,,Friday,,low,unmatched
+1144,2016-01-11,1 Epiphany – Saturday,437,1-epiphany,yes,Saturday,1-epiphany-saturday,high,already-linked
+1142,2016-01-11,1 Epiphany – Thursday,439,1-epiphany,yes,Thursday,1-epiphany-thursday,high,already-linked
+1141,2016-01-11,1 Epiphany – Wednesday,441,1-epiphany,yes,Wednesday,1-epiphany-wednesday,high,already-linked
+1140,2016-01-11,1 Epiphany – Tuesday,440,1-epiphany,yes,Tuesday,1-epiphany-tuesday,high,already-linked
+1139,2016-01-10,1 Epiphany – Monday,436,1-epiphany,yes,Monday,1-epiphany-monday,high,already-linked
+1138,2016-01-09,1 Epiphany – Sunday,438,1-epiphany,yes,Sunday,1-epiphany-sunday,high,already-linked
+1136,2016-01-07,New Years Week – Friday,654,new-years-week,yes,Friday,new-years-week-friday,high,already-linked
+1135,2016-01-06,New Years Week – Thursday,656,new-years-week,yes,Thursday,new-years-week-thursday,high,already-linked
+1134,2016-01-05,New Years Week – Wednesday,658,new-years-week,yes,Wednesday,new-years-week-wednesday,high,already-linked
+1133,2016-01-05,New Years – Tuesday,657,new-years-week,yes,Tuesday,new-years-week-tuesday,low,already-linked
+1132,2016-01-03,New Years Week  – Monday,652,new-years-week,yes,Monday,new-years-week-monday,high,already-linked
+1130,2015-12-29,Christmas Week – Saturday,640,christmas-week,yes,Saturday,christmas-week-saturday,high,already-linked
+1129,2015-12-29,Christmas Week – Friday,638,christmas-week,yes,Friday,christmas-week-friday,high,already-linked
+1128,2015-12-29,Christmas Week – Thursday,641,christmas-week,yes,Thursday,christmas-week-thursday,high,already-linked
+1126,2015-12-28,Christmas Week – Tuesday,642,christmas-week,yes,Tuesday,christmas-week-tuesday,high,already-linked
+1125,2015-12-28,Christmas Week – Monday,639,christmas-week,yes,Monday,christmas-week-monday,high,already-linked
+1124,2015-12-27,Christmas Week – Sunday,,christmas-week,yes,Sunday,christmas-week-sunday,high,proposed
+1123,2015-12-21,4 Advent – Saturday 12/26,592,4-advent,yes,Saturday,4-advent-saturday,high,already-linked
+1122,2015-12-21,4 Advent – Friday 12/25,590,4-advent,yes,Friday,4-advent-friday,high,already-linked
+1121,2015-12-21,4 Advent  -Thursday,594,4-advent,yes,Thursday,4-advent-thursday,high,already-linked
+1120,2015-12-21,4 Advent – Wednesday,596,4-advent,yes,Wednesday,4-advent-wednesday,high,already-linked
+1119,2015-12-21,4 Advent – Tuesday,595,4-advent,yes,Tuesday,4-advent-tuesday,high,already-linked
+1118,2015-12-20,4 Advent – Monday,591,4-advent,yes,Monday,4-advent-monday,high,already-linked
+1117,2015-12-19,4 Advent – Sunday,593,4-advent,yes,Sunday,4-advent-sunday,high,already-linked
+1116,2015-12-13,3 Advent – Saturday,582,3-advent,yes,Saturday,3-advent-saturday,high,already-linked
+1115,2015-12-13,3 Advent – Friday,581,3-advent,yes,Friday,3-advent-friday,high,already-linked
+1114,2015-12-13,3 Advent – Thursday,583,3-advent,yes,Thursday,3-advent-thursday,high,already-linked
+1113,2015-12-13,3 Advent – Wednesday,585,3-advent,yes,Wednesday,3-advent-wednesday,high,already-linked
+1112,2015-12-13,3 Advent  – Tuesday,584,3-advent,yes,Tuesday,3-advent-tuesday,high,already-linked
+1111,2015-12-13,3 Advent – Monday,587,3-advent,yes,Monday,3-advent-monday,high,already-linked
+1110,2015-12-12,3 Trinity – Sunday,588,3-trinity,yes,Sunday,3-trinity-sunday,high,already-linked
+1109,2015-12-06,2 Advent – Saturday,519,2-advent,yes,Saturday,2-advent-saturday,high,already-linked
+1108,2015-12-06,2 Advent – Friday,517,2-advent,yes,Friday,2-advent-friday,high,already-linked
+1107,2015-12-06,2 Advent  – Thursday,520,2-advent,yes,Thursday,2-advent-thursday,high,already-linked
+1106,2015-12-06,2 Advent – Wednesday,522,2-advent,yes,Wednesday,2-advent-wednesday,high,already-linked
+1105,2015-12-06,2 Advent  – Tuesday,521,2-advent,yes,Tuesday,2-advent-tuesday,high,already-linked
+1104,2015-12-06,2 Advent – Monday,518,2-advent,yes,Monday,2-advent-monday,high,already-linked
+1103,2015-12-05,2 Trinity – Sunday,531,2-trinity,yes,Sunday,2-trinity-sunday,high,already-linked
+1102,2015-12-03,1 Advent – Saturday,430,1-advent,yes,Saturday,1-advent-saturday,high,already-linked
+1101,2015-12-03,1 Advent – Friday,428,1-advent,yes,Friday,1-advent-friday,high,already-linked
+1100,2015-12-01,1 Trinity – Thursday,443,1-trinity,yes,Thursday,1-trinity-thursday,high,already-linked
+1099,2015-12-01,1 Advent – Wednesday,433,1-advent,yes,Wednesday,1-advent-wednesday,high,already-linked
+1097,2015-11-28,1 Advent – Tuesday,432,1-advent,yes,Tuesday,1-advent-tuesday,high,already-linked
+1096,2015-11-28,1 Advent – Monday,429,1-advent,yes,Monday,1-advent-monday,high,already-linked
+1095,2015-11-28,1 Advent – Sunday,431,1-advent,yes,Sunday,1-advent-sunday,high,already-linked
+1094,2015-11-21,25 Trinity – Saturday,575,25-trinity,yes,Saturday,25-trinity-saturday,high,already-linked
+1093,2015-11-21,25 Trinity – Friday,573,25-trinity,yes,Friday,25-trinity-friday,high,already-linked
+1092,2015-11-21,25 Trinity – Thursday,577,25-trinity,yes,Thursday,25-trinity-thursday,high,already-linked
+1091,2015-11-21,25 Trinity – Wednesday,579,25-trinity,yes,Wednesday,25-trinity-wednesday,high,already-linked
+1090,2015-11-21,25 Trinity – Tuesday,578,25-trinity,yes,Tuesday,25-trinity-tuesday,high,already-linked
+1089,2015-11-21,25 Trinity – Monday,574,25-trinity,yes,Monday,25-trinity-monday,high,already-linked
+1088,2015-11-21,25 Trinity – Sunday,576,25-trinity,yes,Sunday,25-trinity-sunday,high,already-linked
+1087,2015-11-19,24 Trinity – Saturday,567,24-trinity,yes,Saturday,24-trinity-saturday,high,already-linked
+1086,2015-11-19,24 Trinity – Friday,565,24-trinity,yes,Friday,24-trinity-friday,high,already-linked
+1085,2015-11-18,24 Trinity – Thursday,569,24-trinity,yes,Thursday,24-trinity-thursday,high,already-linked
+1084,2015-11-17,24 Trinity – Wednesday,571,24-trinity,yes,Wednesday,24-trinity-wednesday,high,already-linked
+1083,2015-11-17,24 Trinity – Tuesday,570,24-trinity,yes,Tuesday,24-trinity-tuesday,high,already-linked
+1082,2015-11-14,24 Trinity – Monday,566,24-trinity,yes,Monday,24-trinity-monday,high,already-linked
+1081,2015-11-14,24 Trinity – Sunday,568,24-trinity,yes,Sunday,24-trinity-sunday,high,already-linked
+1080,2015-11-07,23 Trinity – Saturday,559,23-trinity,yes,Saturday,23-trinity-saturday,high,already-linked
+1079,2015-11-07,23 Trinity – Friday,557,23-trinity,yes,Friday,23-trinity-friday,high,already-linked
+1078,2015-11-07,23 Trinity – Thursday,561,23-trinity,yes,Thursday,23-trinity-thursday,high,already-linked
+1077,2015-11-07,23 Trinity – Wednesday,563,23-trinity,yes,Wednesday,23-trinity-wednesday,high,already-linked
+1076,2015-11-07,23 Trinity – Tuesday,562,23-trinity,yes,Tuesday,23-trinity-tuesday,high,already-linked
+1075,2015-11-07,23 Trinity – Monday,558,23-trinity,yes,Monday,23-trinity-monday,high,already-linked
+1074,2015-11-07,23 Trinity – Sunday,560,23-trinity,yes,Sunday,23-trinity-sunday,high,already-linked
+1073,2015-10-31,22 Trinity – Saturday,551,22-trinity,yes,Saturday,22-trinity-saturday,high,already-linked
+1072,2015-10-31,22 Trinity – Friday,549,22-trinity,yes,Friday,22-trinity-friday,high,already-linked
+1071,2015-10-31,22 Trinity – Thursday,553,22-trinity,yes,Thursday,22-trinity-thursday,high,already-linked
+1070,2015-10-31,22 Trinity – Wednesday,555,22-trinity,yes,Wednesday,22-trinity-wednesday,high,already-linked
+1069,2015-10-31,22 Trinity – Tuesday,554,22-trinity,yes,Tuesday,22-trinity-tuesday,high,already-linked
+1068,2015-10-31,22 Trinity – Monday,550,22-trinity,yes,Monday,22-trinity-monday,high,already-linked
+1067,2015-10-31,22 Trinity – Sunday,552,22-trinity,yes,Sunday,22-trinity-sunday,high,already-linked
+223,2015-10-24,21 Trinity – Saturday,543,21-trinity,yes,Saturday,21-trinity-saturday,high,already-linked
+222,2015-10-24,21 Trinity – Friday,541,21-trinity,yes,Friday,21-trinity-friday,high,already-linked
+221,2015-10-24,21 Trinity – Thursday,545,21-trinity,yes,Thursday,21-trinity-thursday,high,already-linked
+220,2015-10-24,21 Trinity – Wednesday,547,21-trinity,yes,Wednesday,21-trinity-wednesday,high,already-linked
+219,2015-10-24,21 Trinity – Tuesday,546,21-trinity,yes,Tuesday,21-trinity-tuesday,high,already-linked
+218,2015-10-24,21 Trinity – Monday,542,21-trinity,yes,Monday,21-trinity-monday,high,already-linked
+217,2015-10-24,21 Trinity – Sunday,544,21-trinity,yes,Sunday,21-trinity-sunday,high,already-linked
+216,2015-10-17,20 Trinity – Saturday,535,20-trinity,yes,Saturday,20-trinity-saturday,high,already-linked
+215,2015-10-17,20 Trinity – Friday,533,20-trinity,yes,Friday,20-trinity-friday,high,already-linked
+214,2015-10-17,20 Trinity – Thursday,537,20-trinity,yes,Thursday,20-trinity-thursday,high,already-linked
+3937,2026-09-05,Thirteenth Sunday after Trinity – Saturday,,13-trinity,yes,Saturday,13-trinity-saturday,high,proposed
+3933,2026-09-04,Thirteenth Sunday after Trinity – Friday,,13-trinity,yes,Friday,13-trinity-friday,high,proposed
+3931,2026-09-03,Thirteenth Sunday after Trinity – Thursday,,13-trinity,yes,Thursday,13-trinity-thursday,high,proposed
+3927,2026-09-02,Thirteenth Sunday after Trinity – Wednesday,,13-trinity,yes,Wednesday,13-trinity-wednesday,high,proposed
+3925,2026-09-01,Thirteenth Sunday after Trinity – Tuesday,,13-trinity,yes,Tuesday,13-trinity-tuesday,high,proposed
+3922,2026-08-31,Thirteenth Sunday after Trinity – Monday,,13-trinity,yes,Monday,13-trinity-monday,high,proposed
+3917,2026-08-30,Thirteenth Sunday after Trinity – Sunday,,13-trinity,yes,Sunday,13-trinity-sunday,high,proposed
+3911,2026-08-29,Twelfth Sunday after Trinity – Saturday,,12-trinity,no,Saturday,12-trinity-saturday,high,proposed
+3906,2026-08-28,Twelfth Sunday after Trinity – Friday,,12-trinity,no,Friday,12-trinity-friday,high,proposed
+3897,2026-08-27,Twelfth Sunday after Trinity – Thursday,,12-trinity,no,Thursday,12-trinity-thursday,high,proposed
+3891,2026-08-26,Twelfth Sunday after Trinity – Wednesday,,12-trinity,no,Wednesday,12-trinity-wednesday,high,proposed
+3885,2026-08-25,Twelfth Sunday after Trinity – Tuesday,,12-trinity,no,Tuesday,12-trinity-tuesday,high,proposed
+3879,2026-08-24,Twelfth Sunday after Trinity – Monday,,12-trinity,no,Monday,12-trinity-monday,high,proposed
+3874,2026-08-23,Twelfth Sunday after Trinity – Sunday,,12-trinity,no,Sunday,12-trinity-sunday,high,proposed
+3868,2026-08-22,Eleventh Sunday after Trinity – Saturday,,11-trinity,yes,Saturday,11-trinity-saturday,high,proposed
+3860,2026-08-21,Eleventh Sunday after Trinity – Friday,,11-trinity,yes,Friday,11-trinity-friday,high,proposed
+3855,2026-08-20,Eleventh Sunday after Trinity – Thursday,,11-trinity,yes,Thursday,11-trinity-thursday,high,proposed
+3848,2026-08-19,Eleventh Sunday after Trinity – Wednesday,,11-trinity,yes,Wednesday,11-trinity-wednesday,high,proposed
+3844,2026-08-18,Eleventh Sunday after Trinity – Tuesday,,11-trinity,yes,Tuesday,11-trinity-tuesday,high,proposed
+3840,2026-08-17,Eleventh Sunday after Trinity – Monday,,11-trinity,yes,Monday,11-trinity-monday,high,proposed
+3836,2026-08-16,Eleventh Sunday after Trinity – Sunday,,11-trinity,yes,Sunday,11-trinity-sunday,high,proposed
+3828,2026-08-15,Tenth Sunday after Trinity – Saturday,,10-trinity,yes,Saturday,10-trinity-saturday,high,proposed
+3822,2026-08-14,Tenth Sunday after Trinity – Friday,,10-trinity,yes,Friday,10-trinity-friday,high,proposed
+3818,2026-08-13,Tenth Sunday after Trinity – Thursday,,10-trinity,yes,Thursday,10-trinity-thursday,high,proposed
+3815,2026-08-12,Tenth Sunday after Trinity – Wednesday,,10-trinity,yes,Wednesday,10-trinity-wednesday,high,proposed
+3813,2026-08-11,Tenth Sunday after Trinity – Tuesday,,10-trinity,yes,Tuesday,10-trinity-tuesday,high,proposed
+3808,2026-08-10,Tenth Sunday after Trinity – Monday,,10-trinity,yes,Monday,10-trinity-monday,high,proposed
+3800,2026-08-09,Tenth Sunday after Trinity – Sunday,,10-trinity,yes,Sunday,10-trinity-sunday,high,proposed
+3793,2026-08-08,Ninth Sunday after Trinity – Saturday,,9-trinity,yes,Saturday,9-trinity-saturday,high,proposed
+3788,2026-08-07,Ninth Sunday after Trinity – Friday,,9-trinity,yes,Friday,9-trinity-friday,high,proposed
+3779,2026-08-06,Ninth Sunday after Trinity – Thursday,,9-trinity,yes,Thursday,9-trinity-thursday,high,proposed
+3775,2026-08-05,Ninth Sunday after Trinity – Wednesday,,9-trinity,yes,Wednesday,9-trinity-wednesday,high,proposed
+3768,2026-08-04,Ninth Sunday after Trinity – Tuesday,,9-trinity,yes,Tuesday,9-trinity-tuesday,high,proposed
+3762,2026-08-03,Ninth Sunday after Trinity – Monday,,9-trinity,yes,Monday,9-trinity-monday,high,proposed
+3758,2026-08-02,Ninth Sunday after Trinity – Sunday,,9-trinity,yes,Sunday,9-trinity-sunday,high,proposed
+3753,2026-08-01,Eighth Sunday after Trinity – Saturday,,8-trinity,yes,Saturday,8-trinity-saturday,high,proposed
+3749,2026-07-31,Eighth Sunday after Trinity – Friday,,8-trinity,yes,Friday,8-trinity-friday,high,proposed
+3742,2026-07-30,Eighth Sunday after Trinity – Thursday,,8-trinity,yes,Thursday,8-trinity-thursday,high,proposed
+3732,2026-07-29,Eighth Sunday after Trinity – Wednesday,,8-trinity,yes,Wednesday,8-trinity-wednesday,high,proposed
+3724,2026-07-28,Eighth Sunday after Trinity – Tuesday,,8-trinity,yes,Tuesday,8-trinity-tuesday,high,proposed
+3717,2026-07-27,Eighth Sunday after Trinity – Monday,,8-trinity,yes,Monday,8-trinity-monday,high,proposed
+3711,2026-07-26,Eighth Sunday after Trinity – Sunday,,8-trinity,yes,Sunday,8-trinity-sunday,high,proposed
+3706,2026-07-25,Seventh Sunday after Trinity – Saturday,,7-trinity,yes,Saturday,7-trinity-saturday,high,proposed
+3700,2026-07-24,Seventh Sunday after Trinity – Friday,,7-trinity,yes,Friday,7-trinity-friday,high,proposed
+3694,2026-07-23,Seventh Sunday after Trinity – Thursday,,7-trinity,yes,Thursday,7-trinity-thursday,high,proposed
+3690,2026-07-22,Seventh Sunday after Trinity – Wednesday,,7-trinity,yes,Wednesday,7-trinity-wednesday,high,proposed
+3686,2026-07-21,Seventh Sunday after Trinity – Tuesday,,7-trinity,yes,Tuesday,7-trinity-tuesday,high,proposed
+3679,2026-07-20,Seventh Sunday after Trinity – Monday,,7-trinity,yes,Monday,7-trinity-monday,high,proposed
+3675,2026-07-19,Seventh Sunday after Trinity – Sunday,,7-trinity,yes,Sunday,7-trinity-sunday,high,proposed
+3668,2026-07-18,Sixth Sunday after Trinity – Saturday,,6-trinity,yes,Saturday,6-trinity-saturday,high,proposed
+3662,2026-07-17,Sixth Sunday after Trinity – Friday,,6-trinity,yes,Friday,6-trinity-friday,high,proposed
+3658,2026-07-16,Sixth Sunday after Trinity – Thursday,,6-trinity,yes,Thursday,6-trinity-thursday,high,proposed
+3652,2026-07-15,Sixth Sunday after Trinity – Wednesday,,6-trinity,yes,Wednesday,6-trinity-wednesday,high,proposed
+3647,2026-07-14,Sixth Sunday after Trinity – Tuesday,,6-trinity,yes,Tuesday,6-trinity-tuesday,high,proposed
+3641,2026-07-13,Sixth Sunday after Trinity – Monday,,6-trinity,yes,Monday,6-trinity-monday,high,proposed
+3637,2026-07-12,Sixth Sunday after Trinity – Sunday,,6-trinity,yes,Sunday,6-trinity-sunday,high,proposed
+3630,2026-07-11,Fifth Sunday after Trinity – Saturday,,5-trinity,yes,Saturday,5-trinity-saturday,high,proposed
+3626,2026-07-10,Fifth Sunday after Trinity – Friday,,5-trinity,yes,Friday,5-trinity-friday,high,proposed
+3622,2026-07-09,Fifth Sunday after Trinity – Thursday,,5-trinity,yes,Thursday,5-trinity-thursday,high,proposed
+3616,2026-07-08,Fifth Sunday after Trinity – Wednesday,,5-trinity,yes,Wednesday,5-trinity-wednesday,high,proposed
+3611,2026-07-07,Fifth Sunday after Trinity – Tuesday,,5-trinity,yes,Tuesday,5-trinity-tuesday,high,proposed
+3605,2026-07-06,Fifth Sunday after Trinity – Monday,,5-trinity,yes,Monday,5-trinity-monday,high,proposed
+3598,2026-07-05,Fifth Sunday after Trinity – Sunday,,5-trinity,yes,Sunday,5-trinity-sunday,high,proposed
+11139,2026-07-04,A Fourth of July Meditation,,,,,,low,unmatched
+3592,2026-07-04,Fourth Sunday after Trinity – Saturday,,4-trinity,yes,Saturday,4-trinity-saturday,high,proposed
+3584,2026-07-03,Fourth Sunday after Trinity – Friday,,4-trinity,yes,Friday,4-trinity-friday,high,proposed
+3578,2026-07-02,Fourth Sunday after Trinity – Thursday,,4-trinity,yes,Thursday,4-trinity-thursday,high,proposed
+3573,2026-07-01,Fourth Sunday after Trinity – Wednesday,,4-trinity,yes,Wednesday,4-trinity-wednesday,high,proposed
+3569,2026-06-30,Fourth Sunday after Trinity – Tuesday,,4-trinity,yes,Tuesday,4-trinity-tuesday,high,proposed
+3567,2026-06-29,Fourth Sunday after Trinity – Monday,,4-trinity,yes,Monday,4-trinity-monday,high,proposed
+3559,2026-06-28,Fourth Sunday after Trinity – Sunday,,4-trinity,yes,Sunday,4-trinity-sunday,high,proposed
+3555,2026-06-27,Third Sunday after Trinity – Saturday,,3-trinity,yes,Saturday,3-trinity-saturday,high,proposed
+3549,2026-06-26,Third Sunday after Trinity – Friday,,3-trinity,yes,Friday,3-trinity-friday,high,proposed
+3545,2026-06-25,Third Sunday after Trinity – Thursday,,3-trinity,yes,Thursday,3-trinity-thursday,high,proposed
+3541,2026-06-24,Third Sunday after Trinity – Wednesday,,3-trinity,yes,Wednesday,3-trinity-wednesday,high,proposed
+3537,2026-06-23,Third Sunday after Trinity – Tuesday,,3-trinity,yes,Tuesday,3-trinity-tuesday,high,proposed
+3533,2026-06-22,Third Sunday after Trinity – Monday,,3-trinity,yes,Monday,3-trinity-monday,high,proposed
+3523,2026-06-21,Third Sunday after Trinity – Sunday,,3-trinity,yes,Sunday,3-trinity-sunday,high,proposed
+3528,2026-06-20,Second Sunday after Trinity – Saturday,,2-trinity,yes,Saturday,2-trinity-saturday,high,proposed
+3519,2026-06-19,Second Sunday after Trinity – Friday,,2-trinity,yes,Friday,2-trinity-friday,high,proposed
+3514,2026-06-18,Second Sunday after Trinity – Thursday,,2-trinity,yes,Thursday,2-trinity-thursday,high,proposed
+3510,2026-06-17,Second Sunday after Trinity – Wednesday,,2-trinity,yes,Wednesday,2-trinity-wednesday,high,proposed
+3505,2026-06-16,Second Sunday after Trinity – Tuesday,,2-trinity,yes,Tuesday,2-trinity-tuesday,high,proposed
+3501,2026-06-15,Second Sunday after Trinity – Monday,,2-trinity,yes,Monday,2-trinity-monday,high,proposed
+3494,2026-06-14,Second Sunday after Trinity – Sunday,,2-trinity,yes,Sunday,2-trinity-sunday,high,proposed
+3490,2026-06-13,First Sunday after Trinity – Saturday,,1-trinity,yes,Saturday,1-trinity-saturday,high,proposed
+3483,2026-06-12,First Sunday after Trinity – Friday,,1-trinity,yes,Friday,1-trinity-friday,high,proposed
+3478,2026-06-11,First Sunday after Trinity – Thursday,,1-trinity,yes,Thursday,1-trinity-thursday,high,proposed
+3472,2026-06-10,First Sunday after Trinity – Wednesday,,1-trinity,yes,Wednesday,1-trinity-wednesday,high,proposed
+3468,2026-06-09,First Sunday after Trinity – Tuesday,,1-trinity,yes,Tuesday,1-trinity-tuesday,high,proposed
+3464,2026-06-08,First Sunday after Trinity – Monday,,1-trinity,yes,Monday,1-trinity-monday,high,proposed
+3460,2026-06-07,First Sunday after Trinity – Sunday,,1-trinity,yes,Sunday,1-trinity-sunday,high,proposed
+3455,2026-06-06,Trinity Week – Saturday,,trinity-week,no,Saturday,trinity-week-saturday,high,proposed
+3448,2026-06-05,Trinity Week – Friday,,trinity-week,no,Friday,trinity-week-friday,high,proposed
+3444,2026-06-04,Trinity Week – Thursday,,trinity-week,no,Thursday,trinity-week-thursday,high,proposed
+3439,2026-06-03,Trinity Week – Wednesday,,trinity-week,no,Wednesday,trinity-week-wednesday,high,proposed
+3432,2026-06-02,Trinity Week – Tuesday,,trinity-week,no,Tuesday,trinity-week-tuesday,high,proposed
+3425,2026-06-01,Trinity Week – Monday,,trinity-week,no,Monday,trinity-week-monday,high,proposed
+3416,2026-05-31,Trinity Sunday,,trinity-week,no,Sunday,trinity-week-sunday,low,proposed
+3408,2026-05-30,The Week of Pentecost – Saturday,,pentecost-week,no,Saturday,pentecost-week-saturday,high,proposed
+3401,2026-05-29,The Week of Pentecost – Friday,,pentecost-week,no,Friday,pentecost-week-friday,high,proposed
+3397,2026-05-28,The Week of Pentecost – Thursday,,pentecost-week,no,Thursday,pentecost-week-thursday,high,proposed
+3391,2026-05-27,The Week of Pentecost – Wednesday,,pentecost-week,no,Wednesday,pentecost-week-wednesday,high,proposed
+3385,2026-05-26,The Week of Pentecost – Tuesday,,pentecost-week,no,Tuesday,pentecost-week-tuesday,high,proposed
+3378,2026-05-25,The Week of Pentecost – Monday,,pentecost-week,no,Monday,pentecost-week-monday,high,proposed
+3373,2026-05-24,The Week of Pentecost – Sunday,,pentecost-week,no,Sunday,pentecost-week-sunday,high,proposed
+3368,2026-05-23,Sunday after the Ascension – Saturday,,ascension-week,no,Saturday,ascension-week-saturday,high,proposed
+3361,2026-05-22,Sunday after the Ascension – Friday,,ascension-week,no,Friday,ascension-week-friday,high,proposed
+3355,2026-05-21,Sunday after the Ascension – Thursday,,ascension-week,no,Thursday,ascension-week-thursday,high,proposed
+3349,2026-05-20,Sunday after the Ascension – Wednesday,,ascension-week,no,Wednesday,ascension-week-wednesday,high,proposed
+3341,2026-05-19,The Sunday after the Ascension – Tuesday,,ascension-week,no,Tuesday,ascension-week-tuesday,high,proposed
+3336,2026-05-18,Sunday after the Ascension – Monday,,ascension-week,no,Monday,ascension-week-monday,high,proposed
+3331,2026-05-17,Sunday after Ascension,,ascension-week,no,Sunday,ascension-week-sunday,high,proposed
+3325,2026-05-16,Fifth Sunday after Easter – Saturday,,5-easter,no,Saturday,5-easter-saturday,high,proposed
+3318,2026-05-15,Fifth Sunday after Easter – Friday,,5-easter,no,Friday,5-easter-friday,high,proposed
+3313,2026-05-14,Ascension Day – Thursday,,ascension-week,no,Thursday,ascension-week-thursday,high,proposed
+3308,2026-05-13,Fifth Sunday after Easter – Wednesday,,5-easter,no,Wednesday,5-easter-wednesday,high,proposed
+3291,2026-05-12,Fifth Sunday after Easter – Tuesday,,5-easter,no,Tuesday,5-easter-tuesday,high,proposed
+3286,2026-05-11,Fifth Sunday after Easter – Monday,,5-easter,no,Monday,5-easter-monday,high,proposed
+3280,2026-05-10,Fifth Sunday after Easter – Sunday,,5-easter,no,Sunday,5-easter-sunday,high,proposed
+3275,2026-05-09,Fourth Sunday after Easter – Saturday,,4-easter,no,Saturday,4-easter-saturday,high,proposed
+3270,2026-05-08,Fourth Sunday after Easter – Friday,,4-easter,no,Friday,4-easter-friday,high,proposed
+3263,2026-05-07,Fourth Sunday after Easter – Thursday,,4-easter,no,Thursday,4-easter-thursday,high,proposed
+3257,2026-05-06,Fourth Sunday after Easter – Wednesday,,4-easter,no,Wednesday,4-easter-wednesday,high,proposed
+3251,2026-05-05,Fourth Sunday after Easter – Tuesday,,4-easter,no,Tuesday,4-easter-tuesday,high,proposed
+3246,2026-05-04,Fourth Sunday after Easter – Monday,,4-easter,no,Monday,4-easter-monday,high,proposed
+3241,2026-05-03,Fourth Sunday after Easter,,4-easter,no,Sunday,4-easter-sunday,high,proposed
+3236,2026-05-02,Third Sunday after Easter – Saturday,,3-easter,no,Saturday,3-easter-saturday,high,proposed
+3231,2026-05-01,Third Sunday after Easter – Friday,,3-easter,no,Friday,3-easter-friday,high,proposed
+3226,2026-04-30,Third Sunday after Easter – Thursday,,3-easter,no,Thursday,3-easter-thursday,high,proposed
+3217,2026-04-29,Third Sunday after Easter – Wednesday,,3-easter,no,Wednesday,3-easter-wednesday,high,proposed
+3213,2026-04-28,Third Sunday after Easter – Tuesday,,3-easter,no,Tuesday,3-easter-tuesday,high,proposed
+3206,2026-04-27,Third Sunday after Easter – Monday,,3-easter,no,Monday,3-easter-monday,high,proposed
+3200,2026-04-26,Third Sunday after Easter,,3-easter,no,Sunday,3-easter-sunday,high,proposed
+3194,2026-04-25,Second Sunday after Easter – Saturday,,2-easter,no,Saturday,2-easter-saturday,high,proposed
+3190,2026-04-24,Second Sunday after Easter – Friday,,2-easter,no,Friday,2-easter-friday,high,proposed
+3185,2026-04-23,Second Sunday after Easter – Thursday,,2-easter,no,Thursday,2-easter-thursday,high,proposed
+3180,2026-04-22,Second Sunday after Easter – Wednesday,,2-easter,no,Wednesday,2-easter-wednesday,high,proposed
+3176,2026-04-21,Second Sunday after Easter – Tuesday,,2-easter,no,Tuesday,2-easter-tuesday,high,proposed
+3170,2026-04-20,Second Sunday after Easter – Monday,,2-easter,no,Monday,2-easter-monday,high,proposed
+3166,2026-04-19,Second Sunday after Easter,,2-easter,no,Sunday,2-easter-sunday,high,proposed
+3161,2026-04-18,First Sunday after Easter  – Saturday,,1-easter,no,Saturday,1-easter-saturday,high,proposed
+3155,2026-04-17,First Sunday after Easter – Friday,,1-easter,no,Friday,1-easter-friday,high,proposed
+3151,2026-04-16,First Sunday after Easter – Thursday,,1-easter,no,Thursday,1-easter-thursday,high,proposed
+3147,2026-04-15,First Sunday after Easter – Wednesday,,1-easter,no,Wednesday,1-easter-wednesday,high,proposed
+3140,2026-04-14,First Sunday after Easter – Tuesday,,1-easter,no,Tuesday,1-easter-tuesday,high,proposed
+3134,2026-04-13,First Sunday after Easter – Monday,,1-easter,no,Monday,1-easter-monday,high,proposed
+3129,2026-04-12,First Sunday after Easter – Sunday,,1-easter,no,Sunday,1-easter-sunday,high,proposed
+3120,2026-04-11,Saturday of Easter Week,,easter-week,no,Saturday,easter-week-saturday,high,proposed
+3108,2026-04-10,Friday of Easter Week,,easter-week,no,Friday,easter-week-friday,high,proposed
+2751,2026-04-09,Thursday of Easter Week,,easter-week,no,Thursday,easter-week-thursday,high,proposed
+2743,2026-04-08,Wednesday of Easter Week,,easter-week,no,Wednesday,easter-week-wednesday,high,proposed
+2740,2026-04-07,Tuesday of Easter Week,,easter-week,no,Tuesday,easter-week-tuesday,high,proposed
+2737,2026-04-06,Monday of Easter Week,,easter-week,no,Monday,easter-week-monday,high,proposed
+2730,2026-04-05,Easter Sunday,,easter-week,no,Sunday,easter-week-sunday,low,proposed
+2727,2026-04-04,Holy Saturday-Easter Eve,,holy-week,no,Saturday,holy-week-saturday,low,proposed
+2724,2026-04-03,Good Friday,,holy-week,no,Friday,holy-week-friday,low,proposed
+2721,2026-04-02,Maundy Thursday,,holy-week,no,Thursday,holy-week-thursday,low,proposed
+2717,2026-04-01,Wednesday of Holy Week,,holy-week,no,Wednesday,holy-week-wednesday,high,proposed
+2713,2026-03-31,Tuesday of Holy Week,,holy-week,no,Tuesday,holy-week-tuesday,high,proposed
+2710,2026-03-30,Monday of Holy Week,,holy-week,no,Monday,holy-week-monday,high,proposed
+2706,2026-03-29,Sixth Sunday in Lent – Palm Sunday,,holy-week,no,Sunday,holy-week-sunday,low,proposed
+2703,2026-03-28,Fifth Sunday in Lent – Saturday,,5-lent,no,Saturday,5-lent-saturday,high,proposed
+2700,2026-03-27,Fifth Sunday in Lent – Friday,,5-lent,no,Friday,5-lent-friday,high,proposed
+2697,2026-03-26,Fifth Sunday in Lent – Thursday,,5-lent,no,Thursday,5-lent-thursday,high,proposed
+2695,2026-03-25,Fifth Sunday in Lent – Wednesday,,5-lent,no,Wednesday,5-lent-wednesday,high,proposed
+2692,2026-03-24,Fifth Sunday in Lent – Tuesday,,5-lent,no,Tuesday,5-lent-tuesday,high,proposed
+2678,2026-03-23,Fifth Sunday in Lent – Monday,,5-lent,no,Monday,5-lent-monday,high,proposed
+2673,2026-03-22,Fifth Sunday in Lent – Sunday,,5-lent,no,Sunday,5-lent-sunday,high,proposed
+2669,2026-03-21,Fourth Sunday in Lent – Saturday,,4-lent,no,Saturday,4-lent-saturday,high,proposed
+2665,2026-03-20,Fourth Sunday in Lent – Friday,,4-lent,no,Friday,4-lent-friday,high,proposed
+2638,2026-03-19,Fourth Sunday in Lent – Thursday,,4-lent,no,Thursday,4-lent-thursday,high,proposed
+2635,2026-03-18,Fourth Sunday in Lent – Wednesday,,4-lent,no,Wednesday,4-lent-wednesday,high,proposed
+2627,2026-03-17,Fourth Sunday in Lent – Tuesday,,4-lent,no,Tuesday,4-lent-tuesday,high,proposed
+2621,2026-03-16,Fourth Sunday in Lent – Monday,,4-lent,no,Monday,4-lent-monday,high,proposed
+2617,2026-03-15,Fourth Sunday in Lent – Sunday,,4-lent,no,Sunday,4-lent-sunday,high,proposed
+2612,2026-03-14,Third Sunday in Lent – Saturday,,3-lent,no,Saturday,3-lent-saturday,high,proposed
+2607,2026-03-13,Third Sunday in Lent – Friday,,3-lent,no,Friday,3-lent-friday,high,proposed
+2602,2026-03-12,Third Sunday in Lent – Thursday,,3-lent,no,Thursday,3-lent-thursday,high,proposed
+2599,2026-03-11,Third Sunday in Lent – Wednesday,,3-lent,no,Wednesday,3-lent-wednesday,high,proposed
+2588,2026-03-10,Third Sunday in Lent – Tuesday,,3-lent,no,Tuesday,3-lent-tuesday,high,proposed
+2585,2026-03-09,Third Sunday in Lent – Monday,,3-lent,no,Monday,3-lent-monday,high,proposed
+2569,2026-03-08,Third Sunday in Lent – Sunday,,3-lent,no,Sunday,3-lent-sunday,high,proposed
+2540,2026-03-07,Second Sunday in Lent – Saturday,,2-lent,no,Saturday,2-lent-saturday,high,proposed
+2535,2026-03-06,Second Sunday in Lent – Friday,,2-lent,no,Friday,2-lent-friday,high,proposed
+2530,2026-03-05,Second Sunday in Lent – Thursday,,2-lent,no,Thursday,2-lent-thursday,high,proposed
+2514,2026-03-04,Second Sunday in Lent – Wednesday,,2-lent,no,Wednesday,2-lent-wednesday,high,proposed
+2506,2026-03-03,Second Sunday in Lent – Tuesday,,2-lent,no,Tuesday,2-lent-tuesday,high,proposed
+2475,2026-03-02,Second Sunday in Lent – Monday,,2-lent,no,Monday,2-lent-monday,high,proposed
+2469,2026-03-01,Second Sunday in Lent – Sunday,,2-lent,no,Sunday,2-lent-sunday,high,proposed
+2444,2026-02-28,First Sunday in Lent – Saturday,,1-lent,no,Saturday,1-lent-saturday,high,proposed
+2340,2026-02-27,First Sunday in Lent – Friday,,1-lent,no,Friday,1-lent-friday,high,proposed
+2310,2026-02-26,First Sunday in Lent – Thursday,,1-lent,no,Thursday,1-lent-thursday,high,proposed
+2296,2026-02-25,First Sunday in Lent – Wednesday,,1-lent,no,Wednesday,1-lent-wednesday,high,proposed
+2290,2026-02-24,First Sunday in Lent – Tuesday,,1-lent,no,Tuesday,1-lent-tuesday,high,proposed
+2271,2026-02-23,First Sunday in Lent – Monday,,1-lent,no,Monday,1-lent-monday,high,proposed
+10690,2026-02-22,Ecclesiastical Names for the Sundays in Lent,,,,,,low,unmatched
+2127,2026-02-22,First Sunday in Lent – Sunday,,1-lent,no,Sunday,1-lent-sunday,high,proposed
+2090,2026-02-21,Quinquagesima Week – Saturday,,quinquagesima,no,Saturday,quinquagesima-saturday,high,proposed
+2065,2026-02-20,Quinquagesima Week – Friday,,quinquagesima,no,Friday,quinquagesima-friday,high,proposed
+114,2015-07-18,7 Trinity – Sunday,613;617,7-trinity,yes,Sunday,7-trinity-sunday,high,already-linked
+113,2015-07-12,6 Trinity – Saturday,605;608,6-trinity,yes,Saturday,6-trinity-saturday,high,already-linked
+112,2015-07-12,6 Trinity – Friday,605;606,6-trinity,yes,Friday,6-trinity-friday,high,already-linked
+111,2015-07-12,6 Trinity – Thursday,605;610,6-trinity,yes,Thursday,6-trinity-thursday,high,already-linked
+110,2015-07-12,6 Trinity – Wednesday,605;612,6-trinity,yes,Wednesday,6-trinity-wednesday,high,already-linked
+109,2015-07-12,6 Trinity – Tuesday,605;611,6-trinity,yes,Tuesday,6-trinity-tuesday,high,already-linked
+108,2015-07-12,6 Trinity – Monday,605;607,6-trinity,yes,Monday,6-trinity-monday,high,already-linked
+107,2015-07-12,6 Trinity Week,605,trinity-week,no,,,low,already-linked
+106,2015-07-12,5 Trinity Week,598,trinity-week,no,,,low,already-linked
+105,2015-07-12,4 Trinity Week,597,trinity-week,no,,,low,already-linked
+104,2015-07-11,6 Trinity – Sunday,605;609,6-trinity,yes,Sunday,6-trinity-sunday,high,already-linked
+103,2015-07-09,5 Trinity – Saturday,598;600,5-trinity,yes,Saturday,5-trinity-saturday,high,already-linked
+102,2015-07-08,5 Trinity – Friday,598;599,5-trinity,yes,Friday,5-trinity-friday,high,already-linked
+101,2015-07-07,5 Trinity – Thursday,598;601,5-trinity,yes,Thursday,5-trinity-thursday,high,already-linked
+100,2015-07-07,Bible One Year,,,,,,low,unmatched
+99,2015-07-06,5 Trinity Wednesday,598;603,5-trinity,yes,Wednesday,5-trinity-wednesday,high,already-linked
+98,2015-07-06,5 Trinity – Tuesday,598;602,5-trinity,yes,Tuesday,5-trinity-tuesday,high,already-linked
+94,2015-07-04,5 Trinity – Monday,598;604,5-trinity,yes,Monday,5-trinity-monday,high,already-linked
+93,2015-07-04,Source Materials,,,,,,low,unmatched
+68,2015-07-04,Comments / Suggestions / Corrections,,,,,,low,unmatched
+26,2015-07-04,Daily Devotions,,,,,,low,unmatched
+65,2015-06-23,DEVOTION TEMPLATE,,,,,,low,unmatched
+213,2015-10-17,20 Trinity – Wednesday,539,20-trinity,yes,Wednesday,20-trinity-wednesday,high,already-linked
+212,2015-10-17,20 Trinity – Tuesday,538,20-trinity,yes,Tuesday,20-trinity-tuesday,high,already-linked
+211,2015-10-17,20 Trinity – Monday,534,20-trinity,yes,Monday,20-trinity-monday,high,already-linked
+210,2015-10-17,20 Trinity – Sunday,536,20-trinity,yes,Sunday,20-trinity-sunday,high,already-linked
+209,2015-10-10,19 Trinity – Saturday,511,19-trinity,yes,Saturday,19-trinity-saturday,high,already-linked
+208,2015-10-10,19 Trinity – Friday,509,19-trinity,yes,Friday,19-trinity-friday,high,already-linked
+207,2015-10-10,19 Trinity – Thursday,513,19-trinity,yes,Thursday,19-trinity-thursday,high,already-linked
+206,2015-10-10,19 Trinity – Wednesday,515,19-trinity,yes,Wednesday,19-trinity-wednesday,high,already-linked
+205,2015-10-10,19 Trinity – Tuesday,514,19-trinity,yes,Tuesday,19-trinity-tuesday,high,already-linked
+204,2015-10-10,19 Trinity – Monday,510,19-trinity,yes,Monday,19-trinity-monday,high,already-linked
+203,2015-10-10,19 Trinity – Sunday,512,19-trinity,yes,Sunday,19-trinity-sunday,high,already-linked
+201,2015-10-03,18 Trinity – Friday,501,18-trinity,yes,Friday,18-trinity-friday,high,already-linked
+200,2015-10-03,18 Trinity – Thursday,505,18-trinity,yes,Thursday,18-trinity-thursday,high,already-linked
+199,2015-10-03,18 Trinity – Wednesday,507,18-trinity,yes,Wednesday,18-trinity-wednesday,high,already-linked
+198,2015-10-03,18 Trinity – Tuesday,506,18-trinity,yes,Tuesday,18-trinity-tuesday,high,already-linked
+197,2015-10-03,18 Trinity – Monday,502,18-trinity,yes,Monday,18-trinity-monday,high,already-linked
+196,2015-10-03,18 Trinity – Sunday,504,18-trinity,yes,Sunday,18-trinity-sunday,high,already-linked
+195,2015-09-26,17 Trinity – Saturday,495,17-trinity,yes,Saturday,17-trinity-saturday,high,already-linked
+194,2015-09-26,17 Trinity – Friday,493,17-trinity,yes,Friday,17-trinity-friday,high,already-linked
+193,2015-09-26,17 Trinity – Thursday,497,17-trinity,yes,Thursday,17-trinity-thursday,high,already-linked
+192,2015-09-26,17 Trinity – Wednesday,499,17-trinity,yes,Wednesday,17-trinity-wednesday,high,already-linked
+191,2015-09-26,17 Trinity – Tuesday,498,17-trinity,yes,Tuesday,17-trinity-tuesday,high,already-linked
+190,2015-09-26,17 Trinity – Monday,494,17-trinity,yes,Monday,17-trinity-monday,high,already-linked
+189,2015-09-26,17 Trinity – Sunday,496,17-trinity,yes,Sunday,17-trinity-sunday,high,already-linked
+188,2015-09-19,16 Trinity – Saturday,487,16-trinity,yes,Saturday,16-trinity-saturday,high,already-linked
+187,2015-09-19,16 Trinity – Friday,485,16-trinity,yes,Friday,16-trinity-friday,high,already-linked
+186,2015-09-19,16 Trinity – Thursday,489,16-trinity,yes,Thursday,16-trinity-thursday,high,already-linked
+185,2015-09-19,16 Trinity – Wednesday,491,16-trinity,yes,Wednesday,16-trinity-wednesday,high,already-linked
+184,2015-09-19,16 Trinity – Tuesday,490,16-trinity,yes,Tuesday,16-trinity-tuesday,high,already-linked
+183,2015-09-19,16 Trinity – Monday,486,16-trinity,yes,Monday,16-trinity-monday,high,already-linked
+175,2015-09-19,16 Trinity – Sunday,488,16-trinity,yes,Sunday,16-trinity-sunday,high,already-linked
+182,2015-09-07,15 Trinity – Saturday,479,15-trinity,yes,Saturday,15-trinity-saturday,high,already-linked
+181,2015-09-07,15 Trinity – Friday,477,15-trinity,yes,Friday,15-trinity-friday,high,already-linked
+180,2015-09-07,15 Trinity – Thursday,481,15-trinity,yes,Thursday,15-trinity-thursday,high,already-linked
+179,2015-09-07,15 Trinity – Wednesday,483,15-trinity,yes,Wednesday,15-trinity-wednesday,high,already-linked
+178,2015-09-07,15 Trinity – Tuesday,482,15-trinity,yes,Tuesday,15-trinity-tuesday,high,already-linked
+177,2015-09-07,15 Trinity – Monday,478,15-trinity,yes,Monday,15-trinity-monday,high,already-linked
+176,2015-09-07,15 Trinity – Sunday,480,15-trinity,yes,Sunday,15-trinity-sunday,high,already-linked
+174,2015-09-03,14 Trinity – Saturday,471,14-trinity,yes,Saturday,14-trinity-saturday,high,already-linked
+173,2015-09-03,14 Trinity – Friday,469,14-trinity,yes,Friday,14-trinity-friday,high,already-linked
+172,2015-09-03,14 Trinity – Thursday,473,14-trinity,yes,Thursday,14-trinity-thursday,high,already-linked
+171,2015-09-03,14 Trinity – Wednesday,475,14-trinity,yes,Wednesday,14-trinity-wednesday,high,already-linked
+170,2015-09-03,14 Trinity – Tuesday,474,14-trinity,yes,Tuesday,14-trinity-tuesday,high,already-linked
+169,2015-09-03,14 Trinity – Monday,470,14-trinity,yes,Monday,14-trinity-monday,high,already-linked
+168,2015-09-03,14 Trinity – Sunday,472,14-trinity,yes,Sunday,14-trinity-sunday,high,already-linked
+164,2015-08-29,13 Trinity – Wednesday,467,13-trinity,yes,Wednesday,13-trinity-wednesday,high,already-linked
+163,2015-08-29,13 Trinity – Saturday,463,13-trinity,yes,Saturday,13-trinity-saturday,high,already-linked
+162,2015-08-29,13 Trinity – Friday,461,13-trinity,yes,Friday,13-trinity-friday,high,already-linked
+161,2015-08-29,13 Trinity – Thursday,465,13-trinity,yes,Thursday,13-trinity-thursday,high,already-linked
+160,2015-08-29,13 Trinity – Tuesday,466,13-trinity,yes,Tuesday,13-trinity-tuesday,high,already-linked
+159,2015-08-29,13 Trinity – Monday,462,13-trinity,yes,Monday,13-trinity-monday,high,already-linked
+158,2015-08-29,13 Trinity – Sunday,464,13-trinity,yes,Sunday,13-trinity-sunday,high,already-linked
+157,2015-08-27,Daily Devotion PRINT EDITION  PDF,,,,,,low,unmatched
+156,2015-08-23,Devotion CHANGES,,,,,,low,unmatched
+154,2015-08-19,Introduction  – Sunday,647,introduction,yes,Sunday,introduction-sunday,high,already-linked
+153,2015-08-16,Introduction – Saturday,646,introduction,yes,Saturday,introduction-saturday,high,already-linked
+152,2015-08-16,Introduction – Friday,645,introduction,yes,Friday,introduction-friday,high,already-linked
+151,2015-08-16,Introduction – Thursday,648,introduction,yes,Thursday,introduction-thursday,high,already-linked
+150,2015-08-16,Introduction – Wednesday,650,introduction,yes,Wednesday,introduction-wednesday,high,already-linked
+149,2015-08-16,Introduction – Tuesday,649,introduction,yes,Tuesday,introduction-tuesday,high,already-linked
+148,2015-08-15,11 Trinity – Week,452,11-trinity,yes,,,low,already-linked
+147,2015-08-15,11 Trinity – Saturday,452;455,11-trinity,yes,Saturday,11-trinity-saturday,high,already-linked
+146,2015-08-15,11 Trinity – Friday,452;453,11-trinity,yes,Friday,11-trinity-friday,high,already-linked
+145,2015-08-15,11 Trinity – Thursday,452;457,11-trinity,yes,Thursday,11-trinity-thursday,high,already-linked
+144,2015-08-15,11 Trinity – Wednesday,452;459,11-trinity,yes,Wednesday,11-trinity-wednesday,high,already-linked
+143,2015-08-15,11 Trinity – Tuesday,452;458,11-trinity,yes,Tuesday,11-trinity-tuesday,high,already-linked
+142,2015-08-15,11 Trinity – Monday,452;454,11-trinity,yes,Monday,11-trinity-monday,high,already-linked
+141,2015-08-15,11 Trinity – Sunday,452;456,11-trinity,yes,Sunday,11-trinity-sunday,high,already-linked
+140,2015-08-08,10 Trinity – Week,444,10-trinity,yes,,,low,already-linked
+139,2015-08-08,10 Trinity – Saturday,444;447,10-trinity,yes,Saturday,10-trinity-saturday,high,already-linked
+138,2015-08-08,10 Trinity – Friday,444;445,10-trinity,yes,Friday,10-trinity-friday,high,already-linked
+137,2015-08-08,10 Trinity – Thursday,444;451,10-trinity,yes,Thursday,10-trinity-thursday,high,already-linked
+136,2015-08-08,10 Trinity – Wednesday,444;450,10-trinity,yes,Wednesday,10-trinity-wednesday,high,already-linked
+135,2015-08-08,10 Trinity – Tuesday,444;449,10-trinity,yes,Tuesday,10-trinity-tuesday,high,already-linked
+134,2015-08-08,10 Trinity – Monday,444;446,10-trinity,yes,Monday,10-trinity-monday,high,already-linked
+133,2015-08-08,10 Trinity – Sunday,444;448,10-trinity,yes,Sunday,10-trinity-sunday,high,already-linked
+132,2015-08-01,9 Trinity – Week,629,9-trinity,yes,,,low,already-linked
+131,2015-08-01,9 Trinity – Saturday,629;632,9-trinity,yes,Saturday,9-trinity-saturday,high,already-linked
+130,2015-08-01,9 Trinity – Friday,629;630,9-trinity,yes,Friday,9-trinity-friday,high,already-linked
+129,2015-08-01,9 Trinity – Thursday,629;634,9-trinity,yes,Thursday,9-trinity-thursday,high,already-linked
+128,2015-08-01,9 Trinity – Wednesday,629;636,9-trinity,yes,Wednesday,9-trinity-wednesday,high,already-linked
+127,2015-08-01,9 Trinity – Tuesday,629;635,9-trinity,yes,Tuesday,9-trinity-tuesday,high,already-linked
+126,2015-08-01,9 Trinity – Monday,629;631,9-trinity,yes,Monday,9-trinity-monday,high,already-linked
+125,2015-08-01,9 Trinity Sunday,629;633,9-trinity,yes,Sunday,9-trinity-sunday,high,already-linked
+124,2015-07-26,Zorn Biography,,,,,,low,unmatched
+75,2015-07-24,8 Trinity – Saturday,621;624,8-trinity,yes,Saturday,8-trinity-saturday,high,already-linked
+58,2015-07-24,8 Trinity – Friday,621;622,8-trinity,yes,Friday,8-trinity-friday,high,already-linked
+57,2015-07-24,8 Trinity – Thursday,621;626,8-trinity,yes,Thursday,8-trinity-thursday,high,already-linked
+89,2015-07-24,8 Trinity – Wednesday,621;628,8-trinity,yes,Wednesday,8-trinity-wednesday,high,already-linked
+18,2015-07-24,8 Trinity – Tuesday,621;627,8-trinity,yes,Tuesday,8-trinity-tuesday,high,already-linked
+96,2015-07-24,8 Trinity – Monday,621;623,8-trinity,yes,Monday,8-trinity-monday,high,already-linked
+84,2015-07-24,8 Trinity – Sunday,621;625,8-trinity,yes,Sunday,8-trinity-sunday,high,already-linked
+13,2015-07-24,8 Trinity – Week,621,8-trinity,yes,,,low,already-linked
+122,2015-07-18,7 Trinity – Week,613,7-trinity,yes,,,low,already-linked
+120,2015-07-18,7 Trinity – Saturday,613;616,7-trinity,yes,Saturday,7-trinity-saturday,high,already-linked
+119,2015-07-18,7 Trinity – Friday,613;614,7-trinity,yes,Friday,7-trinity-friday,high,already-linked
+118,2015-07-18,7 Trinity – Thursday,613;618,7-trinity,yes,Thursday,7-trinity-thursday,high,already-linked
+117,2015-07-18,7 Trinity – Wednesday,613;620,7-trinity,yes,Wednesday,7-trinity-wednesday,high,already-linked
+116,2015-07-18,7 Trinity – Tuesday,613;619,7-trinity,yes,Tuesday,7-trinity-tuesday,high,already-linked
+115,2015-07-18,7 Trinity – Monday,613;615,7-trinity,yes,Monday,7-trinity-monday,high,already-linked
