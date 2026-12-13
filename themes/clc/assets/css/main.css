@@ -315,3 +315,34 @@ a:hover { color: var(--burgundy); }
 .hymnal-count { font: 400 0.9rem var(--sans); color: var(--ink-soft); margin: 0 0 1rem; }
 .hymnal ol { columns: 2 18rem; column-gap: 2.5rem; }
 .hymnal ol li { break-inside: avoid; }
+
+/* Devotions and the church year (task 3.3) */
+.head-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.cy-browse, .cy-term { padding-block: clamp(1.75rem, 5vw, 3rem) clamp(2.5rem, 6vw, 4rem); }
+.cy-season + .cy-season { margin-top: 2.25rem; }
+.cy-season h2 { font-size: 1.45rem; font-weight: 600; padding-bottom: 0.4rem; border-bottom: 2px solid var(--navy); margin-bottom: 0.25rem; }
+.cy-weeks { list-style: none; margin: 0; padding: 0; }
+.cy-week { padding-block: 0.8rem; border-bottom: 1px solid var(--rule); }
+.cy-week h3 { font-size: 1.15rem; font-weight: 500; margin: 0 0 0.35rem; }
+.cy-week h3 a { color: var(--ink); text-decoration: none; }
+.cy-week h3 a:hover { color: var(--burgundy); }
+.cy-week.is-current { background: var(--white); box-shadow: -0.75rem 0 0 var(--white), 0.75rem 0 0 var(--white); }
+.badge { font: 600 0.7rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); background: var(--burgundy); border-radius: 3px; padding: 0.15rem 0.45rem; margin-left: 0.4rem; vertical-align: middle; }
+.cy-days { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font: 400 0.9rem var(--sans); }
+.cy-days .none { color: var(--ink-soft); opacity: 0.6; }
+.cy-days .is-today a { font-weight: 700; color: var(--burgundy); }
+.cy-day + .cy-day { margin-top: 1.75rem; }
+.cy-day h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 0.4rem; }
+.cy-day h2 a { color: var(--ink); text-decoration: none; }
+.devotion-item { padding-block: 1.1rem; border-bottom: 1px solid var(--rule); list-style: none; }
+.devotion-item h3 { font-size: 1.3rem; font-weight: 500; margin: 0; }
+.devotion-item h3 a { color: var(--ink); text-decoration: none; }
+.devotion-verse { margin: 0.6rem 0 0; padding-left: 1rem; border-left: 3px solid var(--rule); font-style: italic; color: var(--ink-soft); }
+.devotion-verse p { margin: 0; }
+.devotion-verse cite { display: block; font: normal 400 0.85rem var(--sans); margin-top: 0.25rem; }
+.devotion-more { border-top: 1px solid var(--rule); margin-top: 1.5rem; padding-top: 1.25rem; }
+.devotion-more h2 { font: 600 0.85rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 0.5rem; }
+.devotion-more ul { list-style: none; padding: 0; margin: 0 0 1rem; }
+.devotion-more li { padding: 0.2rem 0; }
+.devotion-more .when { font: 400 0.85rem var(--sans); color: var(--ink-soft); }
+.devotion-links { font: 400 0.95rem var(--sans); }

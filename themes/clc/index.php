@@ -40,6 +40,9 @@ get_header();
 				<?php endif; ?>
 				<h1><?php echo $clc_term instanceof WP_Term ? esc_html( clc_section_name( $clc_term ) ) : wp_kses_post( get_the_archive_title() ); ?></h1>
 				<?php the_archive_description( '<div class="lede">', '</div>' ); ?>
+				<?php if ( is_category( CLC_DEVOTIONS_CAT ) ) : ?>
+					<p class="head-actions"><a class="button" href="<?php echo esc_url( home_url( '/today/' ) ); ?>"><?php esc_html_e( 'Read today’s devotion', 'clc' ); ?></a> <a class="button ghost" href="<?php echo esc_url( clc_cy_browse_url() ); ?>"><?php esc_html_e( 'Browse by church year', 'clc' ); ?></a></p>
+				<?php endif; ?>
 			<?php else : ?>
 				<h1><?php esc_html_e( 'Latest', 'clc' ); ?></h1>
 			<?php endif; ?>

@@ -45,6 +45,16 @@ get_header();
 							?>
 						</p>
 						<h1><?php echo esc_html( $clc_hymn['title'] ); ?></h1>
+					<?php elseif ( clc_is_devotion() ) : ?>
+						<?php $clc_day = clc_devotion_day( get_the_ID() ); ?>
+						<p class="eyebrow"><a href="<?php echo esc_url( get_term_link( CLC_DEVOTIONS_CAT, 'category' ) ); ?>"><?php esc_html_e( 'Daily Devotion', 'clc' ); ?></a>
+							<?php if ( $clc_day ) : ?>
+								<span class="sep" aria-hidden="true">&middot;</span>
+								<a href="<?php echo esc_url( get_term_link( $clc_day ) ); ?>"><?php echo esc_html( html_entity_decode( $clc_day->name, ENT_QUOTES, 'UTF-8' ) ); ?></a>
+							<?php endif; ?>
+						</p>
+						<h1><?php the_title(); ?></h1>
+						<?php clc_post_meta(); ?>
 					<?php else : ?>
 						<?php clc_post_eyebrow(); ?>
 						<h1><?php the_title(); ?></h1>
@@ -69,6 +79,9 @@ get_header();
 				$clc_tags = get_the_tag_list( '<p class="tags"><span>' . esc_html__( 'Topics:', 'clc' ) . '</span> ', ', ', '</p>' );
 				if ( $clc_tags && ! is_wp_error( $clc_tags ) ) {
 					echo wp_kses_post( $clc_tags );
+				}
+				if ( clc_is_devotion() ) {
+					clc_devotion_more( get_the_ID() );
 				}
 				if ( clc_is_outline() ) {
 					clc_outline_nav( get_the_ID() );
