@@ -8,7 +8,7 @@
  *   a PDF is slow, so it happens in batches: a WP-Cron event works through the PDFs that have no row
  *   yet, a little at a time, until all are done. New or replaced PDFs are picked up the same way.
  *   Each PDF row records a status: ok, empty (no readable text, e.g. a scanned image), scan (no fonts
- *   at all), missing (file not on the server), error (the library could not read it) or too-big.
+ *   and no compressed object streams), missing (file not on the server), error (the library could not read it) or too-big.
  *
  * The theme shows results with clc_search(); clc_search_stats() reports how far indexing has got.
  *
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const CLC_SEARCH_DB_VERSION = '1';
+const CLC_SEARCH_DB_VERSION = '2';
 const CLC_SEARCH_MAX_PDF_MB = 60;
 const CLC_SEARCH_MAX_CHARS  = 2000000;
 
@@ -50,7 +50,8 @@ function clc_search_table() {
  * Create or update the search table when its version changes.
  */
 function clc_search_install() {
-	if ( get_option( 'clc_search_db_version' ) === CLC_SEARCH_DB_VERSION ) {
+	$installed = get_option( 'clc_search_db_version' );
+	if ( CLC_SEARCH_DB_VERSION === $installed ) {
 		return;
 	}
 	global $wpdb;
@@ -72,6 +73,12 @@ function clc_search_install() {
 			FULLTEXT KEY title_body (title,body)
 		) {$charset};"
 	);
+	if ( '1' === $installed ) {
+		// Version 1 marked PDFs whose fonts sit in compressed object streams as scans without reading
+		// them. Forget those rows so the next batch reads them again.
+		$wpdb->query( "DELETE FROM {$table} WHERE kind = 'pdf' AND status = 'scan'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table, no user input.
+		clc_search_schedule_soon();
+	}
 	update_option( 'clc_search_db_version', CLC_SEARCH_DB_VERSION, false );
 }
 add_action( 'init', 'clc_search_install', 5 );
@@ -237,7 +244,11 @@ function clc_search_pdf_home( $attachment_id, $file ) {
 }
 
 /**
- * Whether a PDF file contains any font (a scan without a text layer has none).
+ * Whether a PDF file may contain a font (a scan without a text layer has none).
+ *
+ * Since PDF 1.5 the font objects can sit inside compressed object streams, where '/Font' is not
+ * visible in the raw bytes; scanned issues with an OCR text layer are often saved that way. A file
+ * with an object stream is therefore read, and the letter count decides whether it held text.
  *
  * @param string $file Path.
  * @return bool
@@ -251,7 +262,7 @@ function clc_search_pdf_has_fonts( $file ) {
 	$tail  = '';
 	while ( ! feof( $handle ) ) {
 		$chunk = $tail . fread( $handle, 1048576 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
-		if ( false !== strpos( $chunk, '/Font' ) ) {
+		if ( false !== strpos( $chunk, '/Font' ) || false !== strpos( $chunk, '/ObjStm' ) ) {
 			$found = true;
 			break;
 		}
