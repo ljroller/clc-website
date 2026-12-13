@@ -294,3 +294,24 @@ a:hover { color: var(--burgundy); }
 .cl-pdf-only { font: italic 400 1rem var(--serif); color: var(--ink-soft); }
 .cl-from { font: 400 0.92rem/1.4 var(--sans); color: var(--ink-soft); margin-top: 0.35rem; }
 .cl-from a { color: inherit; }
+
+/* Section pages (task 3.6) */
+.section-body { padding-block: clamp(1.75rem, 5vw, 3rem) clamp(2.5rem, 6vw, 4rem); }
+.papers { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.paper { padding-block: 1.1rem; border-bottom: 1px solid var(--rule); }
+.paper h3 { font-size: 1.3rem; font-weight: 500; line-height: 1.3; margin: 0; }
+.paper h3 a { color: var(--ink); text-decoration: none; }
+.paper h3 a:hover { color: var(--burgundy); }
+.paper-meta { font: 400 0.88rem/1.4 var(--sans); color: var(--ink-soft); margin: 0.3rem 0 0; }
+.paper-meta a { color: inherit; }
+.paper-summary { margin: 0.45rem 0 0; color: var(--ink-soft); }
+.papers.compact .paper { padding-block: 0.7rem; }
+.papers.compact .paper h3 { font-size: 1.1rem; }
+.papers-related { margin-top: 2.5rem; }
+.papers-related h2 { font: 600 0.85rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 0.5rem; }
+.section-single { padding-block: clamp(1.75rem, 5vw, 3rem) clamp(2.5rem, 6vw, 4rem); }
+.hymnal-intro { list-style: none; padding: 0; margin: 1rem 0 0; }
+.hymnal-intro a { font-style: italic; }
+.hymnal-count { font: 400 0.9rem var(--sans); color: var(--ink-soft); margin: 0 0 1rem; }
+.hymnal ol { columns: 2 18rem; column-gap: 2.5rem; }
+.hymnal ol li { break-inside: avoid; }

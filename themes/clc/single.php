@@ -35,6 +35,16 @@ get_header();
 							<?php endif; ?>
 						</p>
 						<h1><?php echo esc_html( $clc_pos['item'] ? $clc_pos['item']['title'] : get_the_title() ); ?></h1>
+					<?php elseif ( clc_is_hymn() ) : ?>
+						<?php $clc_hymn = clc_hymn_parse_title( get_post_field( 'post_title', get_the_ID() ) ); ?>
+						<p class="eyebrow"><a href="<?php echo esc_url( get_term_link( CLC_HYMNAL_CAT, 'category' ) ); ?>"><?php esc_html_e( 'The Lutheran Hymnal', 'clc' ); ?></a>
+							<span class="sep" aria-hidden="true">&middot;</span>
+							<?php
+							/* translators: %d: hymn number. */
+							printf( esc_html__( 'Hymn %d', 'clc' ), (int) $clc_hymn['num'] );
+							?>
+						</p>
+						<h1><?php echo esc_html( $clc_hymn['title'] ); ?></h1>
 					<?php else : ?>
 						<?php clc_post_eyebrow(); ?>
 						<h1><?php the_title(); ?></h1>
@@ -62,6 +72,8 @@ get_header();
 				}
 				if ( clc_is_outline() ) {
 					clc_outline_nav( get_the_ID() );
+				} elseif ( clc_is_hymn() ) {
+					clc_hymn_nav( get_the_ID() );
 				} else {
 					the_post_navigation(
 					array(
