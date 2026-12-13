@@ -29,11 +29,14 @@ function clc_cy_weekdays() {
  * Church Year week slug for a date, e.g. "3-advent", "christmas-week", "12-trinity". Empty when unknown.
  * Follows the calendar of the header line (inc/church-year.php): Advent counts back from Christmas,
  * the 1st Sunday after Epiphany is the Sunday on January 2-8, Septuagesima is Easter less nine weeks.
+ * The week just before Septuagesima is "last-epiphany" when there are two or more Epiphany weeks,
+ * whatever their number that year; pass $numbered to get its numbered slug (e.g. "4-epiphany") instead.
  *
- * @param DateTimeImmutable $date Date (site time zone).
+ * @param DateTimeImmutable $date     Date (site time zone).
+ * @param bool              $numbered Number the last Epiphany week instead of calling it "last-epiphany".
  * @return string
  */
-function clc_cy_week_slug( DateTimeImmutable $date ) {
+function clc_cy_week_slug( DateTimeImmutable $date, $numbered = false ) {
 	$tz     = $date->getTimezone();
 	$date   = $date->setTime( 12, 0 );
 	$sunday = $date->modify( '-' . (int) $date->format( 'w' ) . ' days' );
@@ -63,7 +66,11 @@ function clc_cy_week_slug( DateTimeImmutable $date ) {
 	$easter = clc_easter( $year, $tz )->setTime( 12, 0 );
 	$weeks  = intdiv( $days( $sunday, $easter ), 7 );
 	if ( $weeks < -9 ) {
-		return ( intdiv( $days( $sunday, $ep1 ), 7 ) + 1 ) . '-epiphany';
+		$n = intdiv( $days( $sunday, $ep1 ), 7 ) + 1;
+		if ( -10 === $weeks && $n > 1 && ! $numbered ) {
+			return 'last-epiphany';
+		}
+		return $n . '-epiphany';
 	}
 	$named = array(
 		-9 => 'septuagesima',
@@ -97,9 +104,9 @@ function clc_cy_week_slug( DateTimeImmutable $date ) {
  * @param DateTimeImmutable|null $date Date; today when null.
  * @return WP_Term|null
  */
-function clc_cy_day_term( $date = null ) {
+function clc_cy_day_term( $date = null, $numbered = false ) {
 	$date = $date ? $date : new DateTimeImmutable( 'now', wp_timezone() );
-	$week = clc_cy_week_slug( $date );
+	$week = clc_cy_week_slug( $date, $numbered );
 	if ( '' === $week ) {
 		return null;
 	}
@@ -109,7 +116,8 @@ function clc_cy_day_term( $date = null ) {
 }
 
 /**
- * Today's devotion: one published today; otherwise the newest one for today's Church Year day;
+ * Today's devotion: one published today; otherwise the newest one for today's Church Year day
+ * (in the last week before Septuagesima, "Last Week after Epiphany" first, then the numbered week);
  * otherwise the newest devotion.
  *
  * @return WP_Post|null
@@ -136,8 +144,15 @@ function clc_today_devotion() {
 	if ( $today ) {
 		return $today[0];
 	}
-	$term = clc_cy_day_term( $now );
-	if ( $term ) {
+	// The last week before Septuagesima looks in "Last Week after Epiphany" first, then in its numbered week.
+	$terms = array( clc_cy_day_term( $now ) );
+	if ( 'last-epiphany' === clc_cy_week_slug( $now ) ) {
+		$terms[] = clc_cy_day_term( $now, true );
+	}
+	foreach ( $terms as $term ) {
+		if ( ! $term ) {
+			continue;
+		}
 		$same_day = get_posts(
 			$base + array(
 				'tax_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- one small lookup.
