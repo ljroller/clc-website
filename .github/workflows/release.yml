@@ -6,22 +6,32 @@ on:
   push:
     branches: [main]
     paths: ["themes/**", "plugins/**"]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check PHP syntax
+        run: |
+          find themes plugins -name '*.php' -print0 2>/dev/null | xargs -0 -r -n1 php -l
+      - name: No eval or create_function
+        run: |
+          ! grep -rnE '\b(eval|create_function)\s*\(' themes plugins --include='*.php'
+
   release:
+    needs: checks
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check PHP syntax
-        run: |
-          find themes plugins -name '*.php' -print0 2>/dev/null | xargs -0 -r -n1 php -l
-
-      - name: Build and publish changed theme versions
+      - name: Build and publish changed versions
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
