@@ -20,9 +20,26 @@ get_header();
 			<header class="reading-head">
 				<div class="wrap narrow">
 					<?php clc_breadcrumbs(); ?>
-					<?php clc_post_eyebrow(); ?>
-					<h1><?php the_title(); ?></h1>
-					<?php clc_post_meta(); ?>
+					<?php if ( clc_is_outline() ) : ?>
+						<?php $clc_pos = clc_outline_position( get_the_ID() ); ?>
+						<p class="eyebrow"><a href="<?php echo esc_url( get_term_link( CLC_OUTLINES_CAT, 'category' ) ); ?>"><?php esc_html_e( 'Outlines of Doctrinal Theology', 'clc' ); ?></a>
+							<?php if ( $clc_pos['item'] && ! $clc_pos['item']['front'] ) : ?>
+								<span class="sep" aria-hidden="true">&middot;</span>
+								<?php
+								/* translators: 1: chapter number, 2: total chapters. */
+								printf( esc_html__( 'Chapter %1$d of %2$d', 'clc' ), (int) $clc_pos['item']['num'], 185 );
+								if ( $clc_pos['item']['part'] ) {
+									echo ' <span class="sep" aria-hidden="true">&middot;</span> ' . esc_html( clc_outline_part_name( $clc_pos['item']['part'] ) );
+								}
+								?>
+							<?php endif; ?>
+						</p>
+						<h1><?php echo esc_html( $clc_pos['item'] ? $clc_pos['item']['title'] : get_the_title() ); ?></h1>
+					<?php else : ?>
+						<?php clc_post_eyebrow(); ?>
+						<h1><?php the_title(); ?></h1>
+						<?php clc_post_meta(); ?>
+					<?php endif; ?>
 				</div>
 			</header>
 			<div class="wrap narrow entry-content">
@@ -42,14 +59,18 @@ get_header();
 				if ( $clc_tags && ! is_wp_error( $clc_tags ) ) {
 					echo wp_kses_post( $clc_tags );
 				}
-				the_post_navigation(
+				if ( clc_is_outline() ) {
+					clc_outline_nav( get_the_ID() );
+				} else {
+					the_post_navigation(
 					array(
 						'prev_text'    => '<span class="label">' . esc_html__( 'Previous', 'clc' ) . '</span> %title',
 						'next_text'    => '<span class="label">' . esc_html__( 'Next', 'clc' ) . '</span> %title',
 						'in_same_term' => (bool) clc_post_section(),
 						'taxonomy'     => 'category',
-					)
-				);
+						)
+					);
+				}
 				?>
 			</footer>
 		</article>
