@@ -43,19 +43,26 @@ $clc_visit = clc_links(
 <main id="main">
 	<section class="hero bibly_ignore">
 		<div class="wrap">
-			<p class="eyebrow"><?php esc_html_e( 'Welcome to the Concordia Lutheran Conference', 'clc' ); ?></p>
-			<h1><?php esc_html_e( 'A fellowship of congregations united in the truth of God’s Word', 'clc' ); ?></h1>
-			<p><?php esc_html_e( 'Not just “conservative,” not just “confessional,” but orthodox in both doctrine and practice.', 'clc' ); ?></p>
-			<p class="verse"><?php esc_html_e( '“If ye continue in My word, then are ye My disciples indeed.”', 'clc' ); ?> <cite><?php esc_html_e( 'John 8:31', 'clc' ); ?></cite></p>
+			<p class="eyebrow"><?php echo esc_html( clc_home_text( 'hero_eyebrow' ) ); ?></p>
+			<h1><?php echo esc_html( clc_home_text( 'hero_title' ) ); ?></h1>
+			<p><?php echo esc_html( clc_home_text( 'hero_text' ) ); ?></p>
+			<p class="verse"><?php echo esc_html( clc_home_text( 'hero_verse' ) ); ?> <cite><?php echo esc_html( clc_home_text( 'hero_ref' ) ); ?></cite></p>
 		</div>
 	</section>
+
+	<?php $clc_notice = clc_home_text( 'notice' ); ?>
+	<?php if ( '' !== $clc_notice ) : ?>
+		<section class="home-notice" aria-label="<?php esc_attr_e( 'Notice', 'clc' ); ?>">
+			<div class="wrap narrow"><p><?php echo wp_kses( nl2br( $clc_notice ), array( 'a' => array( 'href' => true ), 'strong' => array(), 'em' => array(), 'br' => array() ) ); ?></p></div>
+		</section>
+	<?php endif; ?>
 
 	<section class="doors bibly_ignore" aria-label="<?php esc_attr_e( 'Start here', 'clc' ); ?>">
 		<div class="wrap four">
 			<article class="panel">
 				<span class="num" aria-hidden="true">I</span>
 				<h2><?php esc_html_e( 'Daily Devotion', 'clc' ); ?></h2>
-				<p><?php esc_html_e( 'A short reading from God’s Word for every day of the church year.', 'clc' ); ?></p>
+				<p><?php echo esc_html( clc_home_text( 'door1_text' ) ); ?></p>
 				<?php if ( $clc_devotion ) : ?>
 					<div class="feature">
 						<a class="t" href="<?php echo esc_url( get_permalink( $clc_devotion ) ); ?>"><?php echo esc_html( get_the_title( $clc_devotion ) ); ?></a>
@@ -77,7 +84,7 @@ $clc_visit = clc_links(
 			clc_door(
 				'II',
 				__( 'What We Believe', 'clc' ),
-				__( 'Our confession of faith, drawn from Holy Scripture and the Lutheran Confessions.', 'clc' ),
+				clc_home_text( 'door2_text' ),
 				$clc_beliefs,
 				get_permalink( 225 ),
 				__( 'Doctrine & documents', 'clc' )
@@ -85,7 +92,7 @@ $clc_visit = clc_links(
 			clc_door(
 				'III',
 				__( 'The Library', 'clc' ),
-				__( 'Seventy years of writing for study and teaching.', 'clc' ),
+				clc_home_text( 'door3_text' ),
 				$clc_library,
 				get_permalink( 231 ),
 				__( 'Browse the library', 'clc' )
@@ -93,7 +100,7 @@ $clc_visit = clc_links(
 			clc_door(
 				'IV',
 				__( 'Find a Congregation', 'clc' ),
-				__( 'Worship with us. Our congregations, pastors and Conference officers.', 'clc' ),
+				clc_home_text( 'door4_text' ),
 				$clc_visit,
 				get_permalink( 227 ),
 				__( 'Directory', 'clc' )
