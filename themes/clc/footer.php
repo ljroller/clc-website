@@ -20,7 +20,7 @@ $clc_devotions = get_term( 16, 'category' );
 	</div>
 </section>
 
-<footer class="site-footer">
+<footer class="site-footer bibly_ignore">
 	<div class="wrap">
 		<div class="cols">
 			<div>
