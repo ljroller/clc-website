@@ -49,7 +49,7 @@ $clc_visit = clc_links(
 );
 ?>
 <main id="main">
-	<section class="hero">
+	<section class="hero bibly_ignore">
 		<div class="wrap">
 			<p class="eyebrow"><?php esc_html_e( 'Welcome to the Concordia Lutheran Conference', 'clc' ); ?></p>
 			<h1><?php esc_html_e( 'A fellowship of congregations united in the truth of God’s Word', 'clc' ); ?></h1>
@@ -58,7 +58,7 @@ $clc_visit = clc_links(
 		</div>
 	</section>
 
-	<section class="doors" aria-label="<?php esc_attr_e( 'Start here', 'clc' ); ?>">
+	<section class="doors bibly_ignore" aria-label="<?php esc_attr_e( 'Start here', 'clc' ); ?>">
 		<div class="wrap four">
 			<article class="panel">
 				<span class="num" aria-hidden="true">I</span>
