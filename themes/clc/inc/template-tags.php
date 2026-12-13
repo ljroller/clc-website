@@ -1,0 +1,293 @@
+<?php
+/**
+ * Template helpers.
+ *
+ * @package CLC
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * The church-year service for the header, split into name and date.
+ *
+ * @return array{name:string,date:string}|null
+ */
+function clc_church_line() {
+	$line = clc_next_service();
+	if ( ! $line ) {
+		return null;
+	}
+	$pos = strrpos( $line, ' - ' );
+	if ( false === $pos ) {
+		return array(
+			'name' => $line,
+			'date' => '',
+		);
+	}
+	return array(
+		'name' => substr( $line, 0, $pos ),
+		'date' => substr( $line, $pos + 3 ),
+	);
+}
+
+/**
+ * Default main-menu items, used until a menu is assigned to the "Main menu" location.
+ * Each item: label => URL (only items whose target exists are returned).
+ *
+ * @return array<string,string>
+ */
+function clc_default_menu_items() {
+	$items = array( __( 'Home', 'clc' ) => home_url( '/' ) );
+
+	$devotions = get_term( 16, 'category' );
+	if ( $devotions instanceof WP_Term ) {
+		$items[ __( 'Devotions', 'clc' ) ] = get_term_link( $devotions );
+	}
+	$pages = array(
+		225 => __( 'Beliefs', 'clc' ),
+		231 => __( 'Library', 'clc' ),
+		227 => __( 'Congregations', 'clc' ),
+		228 => __( 'Seminary', 'clc' ),
+		229 => __( 'Publishing', 'clc' ),
+		226 => __( 'About', 'clc' ),
+	);
+	foreach ( $pages as $id => $label ) {
+		if ( 'publish' === get_post_status( $id ) ) {
+			$items[ $label ] = get_permalink( $id );
+		}
+	}
+	return array_filter( $items, 'is_string' );
+}
+
+/**
+ * Print the main menu (assigned menu, or the defaults above).
+ *
+ * @param string $id Element id for the list.
+ */
+function clc_primary_menu( $id = 'primary-menu' ) {
+	if ( has_nav_menu( 'primary' ) ) {
+		wp_nav_menu(
+			array(
+				'theme_location' => 'primary',
+				'container'      => false,
+				'menu_id'        => $id,
+				'menu_class'     => 'menu',
+				'depth'          => 1,
+				'fallback_cb'    => false,
+			)
+		);
+		return;
+	}
+	$current = trailingslashit( home_url( add_query_arg( array() ) ) );
+	echo '<ul id="' . esc_attr( $id ) . '" class="menu">';
+	foreach ( clc_default_menu_items() as $label => $url ) {
+		$is_home    = trailingslashit( $url ) === trailingslashit( home_url( '/' ) );
+		$is_current = $is_home ? is_front_page() : str_starts_with( $current, trailingslashit( $url ) );
+		echo '<li><a href="' . esc_url( $url ) . '"' . ( $is_current ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a></li>';
+	}
+	echo '</ul>';
+}
+
+/**
+ * The top-level ("section") category of a post.
+ *
+ * @param int|WP_Post|null $post Post.
+ * @return WP_Term|null
+ */
+function clc_post_section( $post = null ) {
+	$cats = get_the_category( $post ? ( $post instanceof WP_Post ? $post->ID : (int) $post ) : get_the_ID() );
+	foreach ( $cats as $cat ) {
+		if ( 1 === (int) $cat->term_id ) {
+			continue;
+		}
+		$top = $cat;
+		while ( $top->parent ) {
+			$parent = get_term( $top->parent, 'category' );
+			if ( ! $parent instanceof WP_Term ) {
+				break;
+			}
+			$top = $parent;
+		}
+		return $top;
+	}
+	return null;
+}
+
+/**
+ * Friendly section name: strips the old sorting prefixes such as "1 " or "3 ".
+ *
+ * @param WP_Term $term Term.
+ * @return string
+ */
+function clc_section_name( $term ) {
+	return trim( preg_replace( '/^\d+\s+/', '', $term->name ) );
+}
+
+/**
+ * Eyebrow line above a post title: the post's section, linked.
+ */
+function clc_post_eyebrow() {
+	$section = clc_post_section();
+	if ( $section ) {
+		echo '<p class="eyebrow"><a href="' . esc_url( get_term_link( $section ) ) . '">' . esc_html( clc_section_name( $section ) ) . '</a></p>';
+	}
+}
+
+/**
+ * Byline: date and author.
+ */
+function clc_post_meta() {
+	printf(
+		'<p class="post-meta"><time datetime="%1$s">%2$s</time><span class="sep" aria-hidden="true">&middot;</span><span class="author">%3$s</span></p>',
+		esc_attr( get_the_date( 'c' ) ),
+		esc_html( get_the_date( 'l, F j, Y' ) ),
+		esc_html( get_the_author() )
+	);
+}
+
+/**
+ * Breadcrumb trail: Home > Section > (parents) > Current.
+ */
+function clc_breadcrumbs() {
+	if ( is_front_page() ) {
+		return;
+	}
+	$crumbs = array( '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'clc' ) . '</a>' );
+
+	if ( is_singular( 'post' ) ) {
+		$section = clc_post_section();
+		if ( $section ) {
+			$crumbs[] = '<a href="' . esc_url( get_term_link( $section ) ) . '">' . esc_html( clc_section_name( $section ) ) . '</a>';
+		}
+		$crumbs[] = '<span aria-current="page">' . esc_html( get_the_title() ) . '</span>';
+	} elseif ( is_page() ) {
+		foreach ( array_reverse( get_post_ancestors( get_the_ID() ) ) as $ancestor ) {
+			$crumbs[] = '<a href="' . esc_url( get_permalink( $ancestor ) ) . '">' . esc_html( get_the_title( $ancestor ) ) . '</a>';
+		}
+		$crumbs[] = '<span aria-current="page">' . esc_html( get_the_title() ) . '</span>';
+	} elseif ( is_category() || is_tag() || is_tax() ) {
+		$term = get_queried_object();
+		if ( $term instanceof WP_Term ) {
+			foreach ( array_reverse( get_ancestors( $term->term_id, $term->taxonomy, 'taxonomy' ) ) as $ancestor_id ) {
+				$ancestor = get_term( $ancestor_id, $term->taxonomy );
+				if ( $ancestor instanceof WP_Term ) {
+					$crumbs[] = '<a href="' . esc_url( get_term_link( $ancestor ) ) . '">' . esc_html( clc_section_name( $ancestor ) ) . '</a>';
+				}
+			}
+			$crumbs[] = '<span aria-current="page">' . esc_html( clc_section_name( $term ) ) . '</span>';
+		}
+	} elseif ( is_search() ) {
+		$crumbs[] = '<span aria-current="page">' . esc_html__( 'Search', 'clc' ) . '</span>';
+	} elseif ( is_404() ) {
+		$crumbs[] = '<span aria-current="page">' . esc_html__( 'Not found', 'clc' ) . '</span>';
+	} elseif ( is_archive() ) {
+		$crumbs[] = '<span aria-current="page">' . wp_kses_post( get_the_archive_title() ) . '</span>';
+	}
+
+	echo '<nav class="breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'clc' ) . '">' . implode( ' <span class="sep" aria-hidden="true">&rsaquo;</span> ', $crumbs ) . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- parts escaped above.
+}
+
+/**
+ * The emblem: custom logo if set, otherwise the conference lamp from the media library.
+ */
+function clc_emblem() {
+	$logo_id = (int) get_theme_mod( 'custom_logo' );
+	if ( $logo_id ) {
+		echo wp_get_attachment_image( $logo_id, array( 64, 64 ), false, array( 'class' => 'emblem', 'alt' => '' ) );
+		return;
+	}
+	$src = content_url( '/uploads/2015/10/cropped-lge_conf_logo1.png' );
+	echo '<img class="emblem" src="' . esc_url( $src ) . '" alt="" width="64" height="64">';
+}
+
+/**
+ * Tagline, with the conference motto as the default.
+ *
+ * @return string
+ */
+function clc_tagline() {
+	$tagline = get_bloginfo( 'description' );
+	return $tagline ? $tagline : __( 'Orthodox in doctrine and practice', 'clc' );
+}
+
+/**
+ * Resolve a list of link specs to label/url/note, dropping any whose target is missing.
+ * Spec keys: label, note (optional), and one of path (site path), page (page id), term (category id).
+ *
+ * @param array $specs Link specs.
+ * @return array<int,array{label:string,url:string,note:string}>
+ */
+function clc_links( $specs ) {
+	$out = array();
+	foreach ( $specs as $spec ) {
+		$url = '';
+		if ( ! empty( $spec['path'] ) ) {
+			$id  = url_to_postid( home_url( $spec['path'] ) );
+			$url = $id && 'publish' === get_post_status( $id ) ? get_permalink( $id ) : '';
+		} elseif ( ! empty( $spec['page'] ) ) {
+			$url = 'publish' === get_post_status( (int) $spec['page'] ) ? get_permalink( (int) $spec['page'] ) : '';
+		} elseif ( ! empty( $spec['term'] ) ) {
+			$link = get_term_link( (int) $spec['term'], 'category' );
+			$url  = is_wp_error( $link ) ? '' : $link;
+		}
+		if ( $url ) {
+			$out[] = array(
+				'label' => (string) $spec['label'],
+				'url'   => (string) $url,
+				'note'  => isset( $spec['note'] ) ? (string) $spec['note'] : '',
+			);
+		}
+	}
+	return $out;
+}
+
+/**
+ * One home-page door panel with a list of links.
+ *
+ * @param string $num        Roman numeral.
+ * @param string $title      Heading.
+ * @param string $intro      Short description.
+ * @param array  $links      From clc_links().
+ * @param string $more_url   Button link.
+ * @param string $more_label Button text.
+ */
+function clc_door( $num, $title, $intro, $links, $more_url, $more_label ) {
+	echo '<article class="panel"><span class="num" aria-hidden="true">' . esc_html( $num ) . '</span>';
+	echo '<h2>' . esc_html( $title ) . '</h2><p>' . esc_html( $intro ) . '</p>';
+	if ( $links ) {
+		echo '<ul>';
+		foreach ( $links as $link ) {
+			echo '<li><a href="' . esc_url( $link['url'] ) . '">' . esc_html( $link['label'] ) . '</a>';
+			if ( $link['note'] ) {
+				echo '<span class="note">, ' . esc_html( $link['note'] ) . '</span>';
+			}
+			echo '</li>';
+		}
+		echo '</ul>';
+	}
+	if ( $more_url ) {
+		echo '<div class="foot"><a class="button ghost" href="' . esc_url( $more_url ) . '">' . esc_html( $more_label ) . '</a></div>';
+	}
+	echo '</article>';
+}
+
+/**
+ * The opening Bible verse of a devotion, e.g. "Surely, I come quickly..." and "Revelation 22:20".
+ * Devotions start with the verse, then an en dash and the reference.
+ *
+ * @param WP_Post $post Devotion.
+ * @return array{text:string,ref:string}|null
+ */
+function clc_devotion_verse( $post ) {
+	$text = trim( html_entity_decode( wp_strip_all_tags( strip_shortcodes( (string) $post->post_content ) ), ENT_QUOTES, 'UTF-8' ) );
+	$text = preg_replace( '/\s+/u', ' ', $text );
+	if ( ! preg_match( '/^(.{10,300}?)\s+[–—-]\s+((?:[1-3I]{1,3}\s)?[A-Z][A-Za-z.]+(?:\s[A-Z][a-z]+)*\s\d+:\d+(?:[-–,]\s?\d+(?::\d+)?)*)\.?/u', $text, $m ) ) {
+		return null;
+	}
+	return array(
+		'text' => trim( $m[1], " \t\n\r\0\x0B\"“”" ),
+		'ref'  => $m[2],
+	);
+}
