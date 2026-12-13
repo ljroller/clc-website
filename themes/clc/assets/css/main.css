@@ -346,3 +346,20 @@ a:hover { color: var(--burgundy); }
 .devotion-more li { padding: 0.2rem 0; }
 .devotion-more .when { font: 400 0.85rem var(--sans); color: var(--ink-soft); }
 .devotion-links { font: 400 0.95rem var(--sans); }
+
+/* Editing (task 3.8) */
+.home-notice { background: var(--white); border-bottom: 1px solid var(--rule); padding-block: 1rem; text-align: center; }
+.home-notice p { margin: 0; font: 400 1.05rem/1.5 var(--serif); }
+.nd { padding-block: clamp(1.75rem, 5vw, 3rem) clamp(2.5rem, 6vw, 4rem); }
+.nd-form label { display: block; font: 600 0.85rem var(--sans); letter-spacing: 0.04em; margin-bottom: 0.3rem; }
+.nd-form input[type=text], .nd-form input[type=date], .nd-form select, .nd-form textarea { width: 100%; font: 400 1rem var(--serif); padding: 0.5rem 0.6rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--white); color: var(--ink); box-sizing: border-box; }
+.nd-form small { display: block; font: 400 0.8rem var(--sans); color: var(--ink-soft); margin-top: 0.25rem; }
+.nd-row { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; }
+@media (max-width: 40rem) { .nd-row { grid-template-columns: 1fr; } }
+.nd-body { margin-bottom: 1rem; }
+.nd-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.nd-notice { border: 1px solid var(--rule); border-left: 4px solid var(--navy); background: var(--white); padding: 0.75rem 1rem; margin-bottom: 1.5rem; }
+.nd-notice.error { border-left-color: var(--burgundy); }
+.nd-notice p { margin: 0.2rem 0; }
+.nd-upcoming { margin-top: 2.5rem; }
+.nd-upcoming h2 { font: 600 0.85rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 0.5rem; }
