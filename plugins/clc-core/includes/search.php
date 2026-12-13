@@ -140,6 +140,38 @@ function clc_search_index_post( $post ) {
 		return;
 	}
 	clc_search_put( $post->ID, 'post', html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ), clc_search_plain( $post->post_content ) );
+	clc_search_link_pdfs( $post );
+}
+
+/**
+ * Give PDFs that no page offered yet a home in this post, when its content links to them.
+ * Search shows only PDFs that a published post or page offers to readers.
+ *
+ * @param WP_Post $post Published post or page.
+ */
+function clc_search_link_pdfs( $post ) {
+	global $wpdb;
+	if ( ! preg_match_all( '#/wp-content/uploads/([^"\'\s?\#<>]+\.pdf)#i', (string) $post->post_content, $matches ) ) {
+		return;
+	}
+	$files = array_slice( array_unique( array_map( 'rawurldecode', $matches[1] ) ), 0, 200 );
+	$table = clc_search_table();
+	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table; values are prepared.
+	$ids = $wpdb->get_col(
+		$wpdb->prepare(
+			"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND meta_value IN (" . implode( ',', array_fill( 0, count( $files ), '%s' ) ) . ')',
+			$files
+		)
+	);
+	if ( $ids ) {
+		$wpdb->query(
+			$wpdb->prepare(
+				"UPDATE {$table} SET link_post = %d WHERE kind = 'pdf' AND link_post = 0 AND object_id IN (" . implode( ',', array_map( 'intval', $ids ) ) . ')',
+				$post->ID
+			)
+		);
+	}
+	// phpcs:enable
 }
 
 /**
@@ -302,6 +334,15 @@ function clc_search_build( $seconds = 20 ) {
 		"DELETE s FROM {$table} s LEFT JOIN {$wpdb->posts} p ON p.ID = s.object_id
 		WHERE s.kind = 'post' AND ( p.ID IS NULL OR p.post_status <> 'publish' )"
 	);
+	// A PDF whose page was unpublished or deleted: look for another page that offers it.
+	$moved = $wpdb->get_col(
+		"SELECT s.object_id FROM {$table} s LEFT JOIN {$wpdb->posts} p ON p.ID = s.link_post
+		WHERE s.kind = 'pdf' AND s.link_post > 0 AND ( p.ID IS NULL OR p.post_status <> 'publish' ) LIMIT 200"
+	);
+	foreach ( $moved as $id ) {
+		$file = get_attached_file( (int) $id );
+		$wpdb->update( $table, array( 'link_post' => clc_search_pdf_home( (int) $id, $file ? $file : '' ) ), array( 'object_id' => (int) $id ), array( '%d' ), array( '%d' ) );
+	}
 	// A PDF left "working" for an hour stopped the run that read it: record it as unreadable.
 	$wpdb->query( "UPDATE {$table} SET status = 'error' WHERE status = 'working' AND indexed_at < UTC_TIMESTAMP() - INTERVAL 1 HOUR" );
 
@@ -438,7 +479,15 @@ function clc_search( $query, $args = array() ) {
 	$table   = clc_search_table();
 
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table; values are prepared.
-	$where  = $wpdb->prepare( "status = 'ok' AND MATCH(title, body) AGAINST (%s IN BOOLEAN MODE)", $boolean );
+	$where = $wpdb->prepare( "status = 'ok' AND MATCH(title, body) AGAINST (%s IN BOOLEAN MODE)", $boolean );
+	/**
+	 * Whether search lists PDFs that no published post or page offers (loose uploads and duplicates).
+	 *
+	 * @param bool $show Default false.
+	 */
+	if ( ! apply_filters( 'clc_search_show_unlinked_pdfs', false ) ) {
+		$where .= " AND ( kind = 'post' OR link_post > 0 )";
+	}
 	$counts = $wpdb->get_results( "SELECT kind, COUNT(*) AS n FROM {$table} WHERE {$where} GROUP BY kind", OBJECT_K );
 	foreach ( array( 'post', 'pdf' ) as $kind ) {
 		$result['counts'][ $kind ] = isset( $counts[ $kind ] ) ? (int) $counts[ $kind ]->n : 0;
@@ -534,7 +583,10 @@ function clc_search_stats() {
 		WHERE p.post_type = 'attachment' AND p.post_mime_type = 'application/pdf' AND s.object_id IS NULL"
 	);
 	// phpcs:enable
-	$stats = array( 'pdfs_left' => $left );
+	$stats = array(
+		'pdfs_left'  => $left,
+		'pdf:hidden' => (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table} WHERE kind = 'pdf' AND status = 'ok' AND link_post = 0" ), // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table.
+	);
 	foreach ( $rows as $row ) {
 		$stats[ $row->kind . ':' . $row->status ] = (int) $row->n;
 	}
