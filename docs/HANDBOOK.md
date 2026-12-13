@@ -125,6 +125,11 @@ task says so. Never upload code with `novamira/write-file` outside the sandbox.
 ## 8. Things that will bite you
 
 - The WordPress installer empties `wp-content/upgrade/` before unpacking; never put a package there.
+- In `execute-php`, **do not call closures or functions through variables** (`$fn()`, `call_user_func`), even
+  in read-only code: Novamira cannot check them in advance, so the call waits for the owner's approval. Write
+  loops and helpers out inline instead.
+- The new theme `clc` can be previewed before it is activated: add `?clc_preview=<key>` to any staging address
+  (the key is in the task board skill on the site, never in this repo).
 - Staging content stops at the 12 Dec 2026 backup. The live site still gets a devotion every day, so a fresh
   content catch-up is needed just before switch-over (task board, Phase 4).
 - The Hostinger CDN caches files; add `?v=N` when checking a changed file from outside.
