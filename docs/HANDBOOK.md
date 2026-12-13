@@ -135,3 +135,19 @@ task says so. Never upload code with `novamira/write-file` outside the sandbox.
 - The Hostinger CDN caches files; add `?v=N` when checking a changed file from outside.
 - Links inside post content were rewritten from the old domain to `https://conference.stlukes-clc.com` on
   import; they must be rewritten to the final domain at switch-over.
+
+## 9. Save tokens: use smaller models where they fit
+
+The owner asked (2026-12-13) that both Claude Code and Claude Duet hand suitable sub-work to cheaper models.
+If your environment can start sub-agents or choose a model, use this guide; if it cannot, just work efficiently.
+
+| Model | Good for | Examples in this project |
+|---|---|---|
+| **Haiku** | Mechanical or read-only work with a clear, checkable output | Check a list of old URLs returns 200 or redirects; list posts in a category; count posts per section; pull the opening verse from 50 devotions; screenshot/overflow sweeps |
+| **Sonnet** | Well-specified building that follows an existing pattern | A new listing template modelled on `index.php`; CSS fixes; applying the approved mapping section by section; writing docs; reviewing a small pull request |
+| **Main model (Opus)** | Judgement and anything risky | Planning, design decisions, talking with the owner, anything that bulk-changes or deletes content, security, confusing bugs |
+
+Rules: give the smaller model a complete brief (it knows nothing of this conversation: paste the relevant
+handbook rules, ids and the exact expected output), check what it returns before reporting it as done, and
+do not delegate tiny tasks where explaining costs more than doing. A sub-agent follows the same ground rules
+(section 3): staging only, no deleting without the owner, no approving its own requests.
