@@ -363,3 +363,13 @@ a:hover { color: var(--burgundy); }
 .nd-notice p { margin: 0.2rem 0; }
 .nd-upcoming { margin-top: 2.5rem; }
 .nd-upcoming h2 { font: 600 0.85rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 0.5rem; }
+
+/* Search results (3.7) */
+.search-help { font: 400 0.9rem/1.45 var(--sans); color: var(--ink-soft); margin-top: -0.5rem; max-width: 60ch; }
+.search-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; font: 600 0.9rem var(--sans); }
+.search-tabs a { padding: 0.4rem 0.8rem; border: 1px solid var(--rule); border-radius: 3px; text-decoration: none; background: var(--white); color: var(--ink); }
+.search-tabs a[aria-current="page"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.search-tabs .count { font-weight: 400; opacity: 0.75; margin-left: 0.2rem; }
+.search-results .summary { margin: 0.5rem 0 0; color: var(--ink-soft); }
+.search-results mark { background: #f6e7b0; color: inherit; padding: 0 0.1em; border-radius: 2px; }
+.search-results .is-pdf .eyebrow { color: var(--navy); }
