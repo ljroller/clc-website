@@ -25,6 +25,9 @@ function clc_core_maybe_redirect() {
 		return;
 	}
 	$target = clc_core_redirect_target( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only parsed and compared.
+	if ( ! $target ) {
+		$target = clc_core_dated_post_target();
+	}
 	if ( $target ) {
 		wp_safe_redirect( $target, 301, 'CLC Core' );
 		exit;
@@ -68,4 +71,34 @@ function clc_core_redirect_target( $uri ) {
 		return preg_match( '#^https?://#i', $to ) ? $to : home_url( '/' . ltrim( $to, '/' ) );
 	}
 	return '';
+}
+
+/**
+ * A post address whose date part is wrong, e.g. /2010/02/20/the-brief-statement-of-1932/ for a post
+ * now dated 2022. Old links inside articles were written that way when posts were re-dated, and
+ * WordPress's own guess only looks within the date in the address. Send such a request to the one
+ * published post with exactly that slug; do nothing when there is none or more than one.
+ *
+ * @return string Permalink, or ''.
+ */
+function clc_core_dated_post_target() {
+	$name = (string) get_query_var( 'name' );
+	if ( '' === $name || ! get_query_var( 'year' ) ) {
+		return '';
+	}
+	$ids = get_posts(
+		array(
+			'name'             => $name,
+			'post_type'        => 'post',
+			'post_status'      => 'publish',
+			'posts_per_page'   => 2,
+			'fields'           => 'ids',
+			'no_found_rows'    => true,
+			'suppress_filters' => true,
+		)
+	);
+	if ( 1 !== count( $ids ) ) {
+		return '';
+	}
+	return (string) get_permalink( $ids[0] );
 }
