@@ -1,0 +1,142 @@
+{
+ "status": "proposed (task 2.1), awaiting owner approval (task 2.2)",
+ "sections": {
+  "devotions": {
+   "name": "Daily Devotions",
+   "term_id": 16,
+   "slug": "devotions",
+   "from_roots": [
+    16
+   ]
+  },
+  "concordia-lutheran": {
+   "name": "The Concordia Lutheran",
+   "term_id": 342,
+   "slug": "cl-issues",
+   "from_roots": [
+    342,
+    409
+   ]
+  },
+  "outlines": {
+   "name": "Outlines of Doctrinal Theology",
+   "term_id": 338,
+   "slug": "graebners-outlines",
+   "from_roots": [
+    338
+   ]
+  },
+  "hymnal": {
+   "name": "The Lutheran Hymnal",
+   "term_id": 362,
+   "slug": "the-lutheran-hymnal-tlh",
+   "from_roots": [
+    362
+   ]
+  },
+  "doctrine": {
+   "name": "Doctrine & Confession",
+   "term_id": 2,
+   "slug": "doctrine",
+   "from_roots": [
+    2,
+    366
+   ]
+  },
+  "history": {
+   "name": "History & Conventions",
+   "term_id": 20,
+   "slug": "history",
+   "from_roots": [
+    20
+   ]
+  },
+  "seminary": {
+   "name": "Seminary",
+   "term_id": 95,
+   "slug": "seminary",
+   "from_roots": [
+    95
+   ]
+  },
+  "congregations": {
+   "name": "Congregations",
+   "term_id": 8,
+   "slug": "directory",
+   "from_roots": [
+    8
+   ]
+  },
+  "meditations": {
+   "name": "Meditations & Bible Studies",
+   "term_id": null,
+   "slug": "meditations",
+   "from_roots": []
+  },
+  "news": {
+   "name": "News & Announcements",
+   "term_id": null,
+   "slug": "news",
+   "from_roots": []
+  }
+ },
+ "rule": "A post goes to every section whose from_roots contains an ancestor (or itself) of any of its categories. Uncategorized (1) is dropped once a post has a section. Posts only in Uncategorized use uncategorized_posts below.",
+ "remove_categories_without_posts": [
+  368
+ ],
+ "uncategorized_posts": {
+  "12": "news",
+  "15": "history",
+  "30": "OWNER",
+  "2453": "meditations",
+  "2577": "OWNER",
+  "2684": "OWNER",
+  "3105": "OWNER",
+  "5187": "devotions",
+  "5329": "meditations",
+  "7039": "doctrine",
+  "7688": "news",
+  "7694": "doctrine",
+  "8815": "OWNER",
+  "9865": "meditations",
+  "10225": "concordia-lutheran",
+  "10410": "meditations",
+  "10461": "concordia-lutheran",
+  "10728": "meditations",
+  "10781": "meditations",
+  "10904": "news",
+  "10932": "meditations",
+  "11002": "OWNER",
+  "11068": "news"
+ },
+ "owner_suggestions": {
+  "30": "keep draft, retitle 'Christian Dogmatics (Mueller, 1934)'",
+  "2577": "retitle '§ 124 Christ Our Only High Priest', doctrine",
+  "2684": "unpublish",
+  "3105": "delete (empty)",
+  "8815": "unpublish",
+  "11002": "delete (empty draft)"
+ },
+ "tags_remove": [
+  "PEK",
+  "BOD",
+  "HDM",
+  "COR",
+  "dev",
+  "DPM",
+  "DJM",
+  "WAM",
+  "MLN",
+  "PEB",
+  "DTM",
+  "PRB",
+  "RJL",
+  "EJW",
+  "WELS - Wisconsin Synod",
+  "OLC - Orthodox Lutheran Conference",
+  "Definitions/Encyclopedia",
+  "PDF Available",
+  "Comparative Symbolics",
+  "Apologetics"
+ ]
+}
