@@ -301,15 +301,16 @@ function clc_devotion_verse( $post ) {
 	);
 }
 
-add_action( 'wp_head', 'clc_meta_description', 2 );
 /**
- * A short description for search engines and link previews.
+ * A short description of the current page for search engines and link previews.
  * Home: the conference's own sentence. Posts and pages: the excerpt or the opening words.
- * Sections: the section's description, or a plain line naming it. Search and 404 pages get none.
+ * Sections: the section's description, or a plain line naming it. Search, 404 and later list pages get none.
+ *
+ * @return string Plain text, at most 155 characters, or ''.
  */
-function clc_meta_description() {
+function clc_get_meta_description() {
 	if ( is_search() || is_404() || is_paged() ) {
-		return;
+		return '';
 	}
 	$desc = '';
 	if ( is_front_page() ) {
@@ -336,8 +337,100 @@ function clc_meta_description() {
 	$desc = preg_replace( '/\[[^\]]*\]/', ' ', $desc ); // Leftover shortcodes from old plugins.
 	$desc = html_entity_decode( wp_strip_all_tags( $desc, true ), ENT_QUOTES, 'UTF-8' );
 	$desc = trim( preg_replace( '/\s+/u', ' ', $desc ) );
-	if ( '' === $desc ) {
+	return '' === $desc ? '' : wp_html_excerpt( $desc, 155, '…' );
+}
+
+/**
+ * Title, address and picture for link previews (Open Graph), or null where the page gets none.
+ *
+ * @return array{title:string,url:string,type:string,image:string}|null
+ */
+function clc_share_details() {
+	if ( is_search() || is_404() || is_paged() ) {
+		return null;
+	}
+	$image = '';
+	if ( is_front_page() ) {
+		$title = get_bloginfo( 'name' );
+		$url   = home_url( '/' );
+		$type  = 'website';
+	} elseif ( is_singular() ) {
+		$post  = get_queried_object();
+		$title = wp_strip_all_tags( get_the_title( $post ) );
+		$url   = (string) wp_get_canonical_url( $post );
+		$type  = 'article';
+		if ( has_post_thumbnail( $post ) ) {
+			$image = (string) get_the_post_thumbnail_url( $post, 'large' );
+		}
+	} elseif ( is_category() || is_tag() || is_tax() ) {
+		$term  = get_queried_object();
+		$title = single_term_title( '', false );
+		$url   = $term instanceof WP_Term ? get_term_link( $term ) : '';
+		$type  = 'website';
+		$year  = absint( get_query_var( 'cl_year' ) );
+		if ( $year && is_category( 'cl-issues' ) && is_string( $url ) ) {
+			/* translators: 1: The Concordia Lutheran, 2: year */
+			$title = sprintf( __( '%1$s, %2$d', 'clc' ), $title, $year );
+			$url   = add_query_arg( 'cl_year', $year, $url );
+		}
+	} else {
+		return null;
+	}
+	if ( ! is_string( $url ) || '' === $url || '' === $title ) {
+		return null;
+	}
+	if ( '' === $image ) {
+		// The conference lamp, at a size link previews accept.
+		$image = content_url( '/uploads/2015/10/cropped-lge_conf_logo1-450x450.png' );
+	}
+	return array(
+		'title' => $title,
+		'url'   => $url,
+		'type'  => $type,
+		'image' => $image,
+	);
+}
+
+add_action( 'wp_head', 'clc_meta_description', 2 );
+/**
+ * Meta description plus Open Graph tags, so shared links show a title, a line of text and the lamp.
+ */
+function clc_meta_description() {
+	$desc = clc_get_meta_description();
+	if ( '' !== $desc ) {
+		echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
+	}
+	$share = clc_share_details();
+	if ( ! $share ) {
 		return;
 	}
-	echo '<meta name="description" content="' . esc_attr( wp_html_excerpt( $desc, 155, '…' ) ) . '">' . "\n";
+	$tags = array(
+		'og:site_name' => get_bloginfo( 'name' ),
+		'og:type'      => $share['type'],
+		'og:title'     => $share['title'],
+		'og:url'       => $share['url'],
+		'og:image'     => $share['image'],
+	);
+	if ( '' !== $desc ) {
+		$tags['og:description'] = $desc;
+	}
+	foreach ( $tags as $property => $content ) {
+		$value = in_array( $property, array( 'og:url', 'og:image' ), true ) ? esc_url( $content ) : esc_attr( $content );
+		echo '<meta property="' . esc_attr( $property ) . '" content="' . $value . '">' . "\n"; // Escaped above.
+	}
+	echo '<meta name="twitter:card" content="summary">' . "\n";
+}
+
+add_action( 'wp_head', 'clc_icon_fallback', 3 );
+/**
+ * Browser tab and home-screen icons from the conference lamp, until a Site Icon is chosen in the Customizer.
+ */
+function clc_icon_fallback() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	$base = content_url( '/uploads/2015/10/cropped-lge_conf_logo1' );
+	printf( '<link rel="icon" href="%s" sizes="32x32">' . "\n", esc_url( $base . '-32x32.png' ) );
+	printf( '<link rel="icon" href="%s" sizes="192x192">' . "\n", esc_url( $base . '-192x192.png' ) );
+	printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $base . '-180x180.png' ) );
 }
