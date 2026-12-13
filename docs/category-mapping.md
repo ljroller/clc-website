@@ -1,7 +1,6 @@
 # Category mapping (task 2.1)
 
-Produced 2026-12-13 by Claude Code from the staging database. **Status: waiting for the owner's approval
-(task 2.2). Nothing has been moved yet.** Machine-readable version: `category-mapping.json`.
+Produced 2026-12-13 by Claude Code from the staging database. **Status: APPROVED by the owner on 2026-12-13 (task 2.2).** The six "Owner decides" posts are settled and applied on staging (see the table). Section moves (task 2.4) not done yet. Machine-readable version: `category-mapping.json`.
 
 ## Summary
 
@@ -37,17 +36,17 @@ The empty category "CLCA" (id 368, no posts) is removed.
 |---|---|---|---|---|
 | 12 | draft | Scriptural Publications Catalog | News & Announcements (stays draft) | Link to the Fall 2014 catalog PDF |
 | 15 | draft | Archives | History & Conventions (stays draft) | Index of archive files |
-| **30** | draft | **test** | **Owner decides** | Actually 9,483 words of Mueller's *Christian Dogmatics* (1934). Suggest: keep as draft, retitle |
+| **30** | draft | **test** | **Done:** kept as draft, retitled, Doctrine & Confession | Actually 9,483 words of Mueller's *Christian Dogmatics* (1934). Suggest: keep as draft, retitle |
 | 2453 | publish | 1/1 - Family Altar | Meditations & Bible Studies | Family Altar reading |
-| **2577** | publish | **test** | **Owner decides** | 565 words: "§ 124 Christ Our Only High Priest" (doctrinal outline). Suggest: retitle, Doctrine & Confession |
-| 2684 | publish | CLCA | **Owner decides** | Only "HMD PRO PEK BOD" (5 words). Suggest: unpublish |
-| 3105 | publish | (no title) | **Owner decides** | Empty. Suggest: delete |
+| **2577** | publish | **test** | **Done:** retitled "§ 124 – Christ Our Only High Priest", Doctrine & Confession | 565 words: "§ 124 Christ Our Only High Priest" (doctrinal outline). Suggest: retitle, Doctrine & Confession |
+| 2684 | publish | CLCA | **Done:** unpublished (draft) | Only "HMD PRO PEK BOD" (5 words). Suggest: unpublish |
+| 3105 | publish | (no title) | **Done:** unpublished (draft) | Not empty: a thumbnail link to the Easter Week – Thursday PDF |
 | 5187 | draft | (no title) | Daily Devotions (stays draft) | Epiphany (January 6) devotion text |
 | 5329 | publish | FA - 1/15 - 1/21 | Meditations & Bible Studies | Family Altar week |
 | 7039 | publish | Sample Questions for Confirmation Examination | Doctrine & Confession | |
 | 7688 | publish | Installation at St. Mark's | News & Announcements | |
 | 7694 | publish | Why the Doctrine of the Trinity Is Fundamental to Salvation | Doctrine & Confession | Essay by Rev. E. J. Worley (2003) |
-| **8815** | publish | **test** | **Owner decides** | 498-word devotion on 1 Corinthians 2:13 starting "test here." Suggest: unpublish |
+| **8815** | publish | **test** | **Done:** unpublished (draft); test copy of #5204 | 498-word devotion on 1 Corinthians 2:13 starting "test here." Suggest: unpublish |
 | 9865 | draft | Family Devotions and Prayers | Meditations & Bible Studies (stays draft) | |
 | 10225 | publish | Rightly Judging the Lutheran Church— Missouri Synod - CL Sept-Oct 2006 | The Concordia Lutheran | CL issue article |
 | 10410 | publish | The Tabellary Harmony of the Gospel Story | Meditations & Bible Studies | Kretzmann gospel harmony |
@@ -56,7 +55,7 @@ The empty category "CLCA" (id 368, no posts) is removed.
 | 10781 | publish | Psalm 1 | Meditations & Bible Studies | |
 | 10904 | publish | Reel-To-Reel Project | News & Announcements | |
 | 10932 | publish | Advent | Meditations & Bible Studies | Advent sermon (1969) with audio and study guide |
-| 11002 | draft | Calendar | **Owner decides** | Empty draft. Suggest: delete |
+| 11002 | draft | Calendar | **Done:** trashed | Empty draft. Suggest: delete |
 | 11068 | draft | (no title) | News & Announcements (stays draft) | Embeds the December 2025 PDF with the old PDF-viewer shortcode |
 
 ## Tags
