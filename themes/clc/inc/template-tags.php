@@ -136,9 +136,17 @@ function clc_post_eyebrow() {
 }
 
 /**
- * Byline: date and author.
+ * Byline: date and author. Devotions show the date only.
  */
 function clc_post_meta() {
+	if ( clc_is_devotion() ) {
+		printf(
+			'<p class="post-meta"><time datetime="%1$s">%2$s</time></p>',
+			esc_attr( get_the_date( 'c' ) ),
+			esc_html( get_the_date( 'l, F j, Y' ) )
+		);
+		return;
+	}
 	printf(
 		'<p class="post-meta"><time datetime="%1$s">%2$s</time><span class="sep" aria-hidden="true">&middot;</span><span class="author">%3$s</span></p>',
 		esc_attr( get_the_date( 'c' ) ),
