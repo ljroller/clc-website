@@ -267,3 +267,30 @@ a:hover { color: var(--burgundy); }
 	.book-nav .next { text-align: left; }
 	.book-nav .toc { order: 3; }
 }
+
+/* The Concordia Lutheran library */
+.cl-decade-jump, .cl-yearnav { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; margin-top: 1.25rem; font: 600 0.9rem var(--sans); }
+.cl-decade-jump a, .cl-yearnav a { text-decoration: none; border: 1px solid var(--rule); border-radius: 3px; padding: 0.35rem 0.7rem; background: var(--paper); }
+.cl-decade-jump a:hover, .cl-yearnav a:hover { border-color: var(--navy); }
+.cl-body { padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem); max-width: 60rem; }
+.cl-notice { padding: 0.8rem 1rem; background: var(--paper-deep); border-left: 3px solid var(--burgundy); margin-bottom: 1.5rem; }
+.cl-decade { scroll-margin-top: 1rem; }
+.cl-decade + .cl-decade { margin-top: 2.25rem; }
+.cl-decade-head, .cl-issue-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--navy); margin-bottom: 0.9rem; }
+.cl-decade-head h2 { font-size: 1.6rem; font-weight: 600; }
+.cl-years { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.6rem; }
+.cl-years a { display: block; text-decoration: none; background: var(--white); border: 1px solid var(--rule); border-radius: 3px; padding: 0.6rem 0.8rem; height: 100%; }
+.cl-years a:hover { border-color: var(--navy); }
+.cl-years .y { display: block; font: 600 1.35rem/1.2 var(--serif); color: var(--ink); }
+.cl-years .c { display: block; font: 400 0.82rem/1.35 var(--sans); color: var(--ink-soft); margin-top: 0.15rem; }
+.cl-issue + .cl-issue { margin-top: 2rem; }
+.cl-issue-head { border-bottom-width: 1px; border-bottom-color: var(--rule); }
+.cl-issue-head h2 { font-size: 1.4rem; font-weight: 600; }
+.cl-issue-head .button { font-size: 0.85rem; padding: 0.4rem 0.8rem; }
+.cl-articles { list-style: none; margin: 0; padding: 0; }
+.cl-articles li { padding: 0.35rem 0; line-height: 1.35; border-bottom: 1px dotted var(--rule); }
+.cl-articles a { text-decoration: none; }
+.cl-articles a:hover { text-decoration: underline; }
+.cl-pdf-only { font: italic 400 1rem var(--serif); color: var(--ink-soft); }
+.cl-from { font: 400 0.92rem/1.4 var(--sans); color: var(--ink-soft); margin-top: 0.35rem; }
+.cl-from a { color: inherit; }

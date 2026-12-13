@@ -39,6 +39,7 @@ get_header();
 						<?php clc_post_eyebrow(); ?>
 						<h1><?php the_title(); ?></h1>
 						<?php clc_post_meta(); ?>
+						<?php clc_cl_from_line(); ?>
 					<?php endif; ?>
 				</div>
 			</header>
