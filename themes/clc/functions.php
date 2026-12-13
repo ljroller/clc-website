@@ -9,12 +9,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CLC_VERSION', '0.6.1' );
+define( 'CLC_VERSION', '0.7.0' );
 
 require_once get_template_directory() . '/inc/church-year.php';
 require_once get_template_directory() . '/inc/template-tags.php';
 require_once get_template_directory() . '/inc/outlines.php';
 require_once get_template_directory() . '/inc/cl-library.php';
+require_once get_template_directory() . '/inc/search.php';
 require_once get_template_directory() . '/inc/sections.php';
 require_once get_template_directory() . '/inc/devotions.php';
 require_once get_template_directory() . '/inc/new-devotion.php';
