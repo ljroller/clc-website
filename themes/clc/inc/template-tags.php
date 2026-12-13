@@ -442,3 +442,36 @@ function clc_icon_fallback() {
 	printf( '<link rel="icon" href="%s" sizes="192x192">' . "\n", esc_url( $base . '-192x192.png' ) );
 	printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $base . '-180x180.png' ) );
 }
+
+/**
+ * Tidy leftover empty lines in post text.
+ *
+ * Old posts often hold several empty paragraphs in a row, used as spacers.
+ * Keep one where there were several, so a single blank line (such as the
+ * break between hymn stanzas) stays, and drop empty lines at the very start
+ * and end. The stored text is not changed.
+ *
+ * @param string $html Post text after formatting.
+ * @return string
+ */
+function clc_tidy_empty_paragraphs( $html ) {
+	if ( ! is_string( $html ) || false === stripos( $html, '<p' ) ) {
+		return $html;
+	}
+	$blank = '(?:\s|&nbsp;|&#160;|\x{00A0}|<br\s*/?>)';
+	$empty = '<p[^>]*>(?:' . $blank . '|<(?:strong|em|b|i|span)[^>]*>' . $blank . '*</(?:strong|em|b|i|span)>)*</p>';
+	$out   = preg_replace_callback(
+		'~(' . $empty . ')(?:\s*' . $empty . ')+~iu',
+		static function ( $m ) {
+			return $m[1];
+		},
+		$html
+	);
+	if ( null === $out ) {
+		return $html;
+	}
+	$out = preg_replace( '~^(?:\s*' . $empty . ')+~iu', '', $out );
+	$out = preg_replace( '~(?:' . $empty . '\s*)+$~iu', '', (string) $out );
+	return null === $out ? $html : $out;
+}
+add_filter( 'the_content', 'clc_tidy_empty_paragraphs', 20 );
