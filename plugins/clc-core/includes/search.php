@@ -10,6 +10,9 @@
  *   Each PDF row records a status: ok, empty (no readable text, e.g. a scanned image), scan (no fonts
  *   and no compressed object streams), missing (file not on the server), error (the library could not read it) or too-big.
  *
+ * Byte-identical copies of a PDF (the same issue uploaded twice) are listed once: each PDF row keeps
+ * an MD5 of its file, and search shows the copy that a post or page links to, else the oldest.
+ *
  * The theme shows results with clc_search(); clc_search_stats() reports how far indexing has got.
  *
  * @package CLC_Core
@@ -19,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const CLC_SEARCH_DB_VERSION = '3';
+const CLC_SEARCH_DB_VERSION = '4';
 const CLC_SEARCH_MAX_PDF_MB = 60;
 const CLC_SEARCH_MAX_CHARS  = 2000000;
 
@@ -67,8 +70,11 @@ function clc_search_install() {
 			body longtext NOT NULL,
 			status varchar(12) NOT NULL DEFAULT 'ok',
 			indexed_at datetime NOT NULL,
+			file_hash char(32) NOT NULL DEFAULT '',
+			linked tinyint(1) NOT NULL DEFAULT 0,
 			PRIMARY KEY  (object_id),
 			KEY kind (kind),
+			KEY file_hash (file_hash),
 			FULLTEXT KEY title (title),
 			FULLTEXT KEY title_body (title,body)
 		) {$charset};"
@@ -77,6 +83,10 @@ function clc_search_install() {
 		// Version 1 marked PDFs whose fonts sit in compressed object streams as scans without reading
 		// them. Forget those rows so the next batch reads them again.
 		$wpdb->query( "DELETE FROM {$table} WHERE kind = 'pdf' AND status = 'scan'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table, no user input.
+		clc_search_schedule_soon();
+	}
+	if ( $installed && version_compare( $installed, '4', '<' ) ) {
+		// Version 4 adds file_hash and linked; the next batches fill them in for rows already stored.
 		clc_search_schedule_soon();
 	}
 	if ( in_array( $installed, array( '1', '2' ), true ) ) {
@@ -251,6 +261,40 @@ function clc_search_pdf_home( $attachment_id, $file ) {
 }
 
 /**
+ * Store a PDF row's file hash and whether a published post or page links to that exact file.
+ *
+ * @param int    $attachment_id Attachment id.
+ * @param string $file          File path.
+ */
+function clc_search_pdf_fingerprint( $attachment_id, $file ) {
+	global $wpdb;
+	$hash = ( $file && is_readable( $file ) ) ? md5_file( $file ) : false;
+	$hash = $hash ? $hash : 'none';
+	$linked   = 0;
+	$uploads  = wp_get_upload_dir();
+	$relative = $file ? ltrim( str_replace( wp_normalize_path( $uploads['basedir'] ), '', wp_normalize_path( $file ) ), '/' ) : '';
+	if ( '' !== $relative ) {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- one lookup while indexing.
+		$linked = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ('post','page') AND post_content LIKE %s LIMIT 1",
+				'%' . $wpdb->esc_like( '/' . $relative ) . '%'
+			)
+		) ? 1 : 0;
+	}
+	$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- own table.
+		clc_search_table(),
+		array(
+			'file_hash' => $hash,
+			'linked'    => $linked,
+		),
+		array( 'object_id' => (int) $attachment_id ),
+		array( '%s', '%d' ),
+		array( '%d' )
+	);
+}
+
+/**
  * Whether a PDF file may contain a font (a scan without a text layer has none).
  *
  * Since PDF 1.5 the font objects can sit inside compressed object streams, where '/Font' is not
@@ -318,6 +362,7 @@ function clc_search_index_pdf( $attachment_id ) {
 	$letters = (int) preg_match_all( '/\p{L}/u', $text );
 	$status  = $letters >= 100 ? 'ok' : 'empty';
 	clc_search_put( $attachment_id, 'pdf', $title, 'ok' === $status ? $text : '', $status, $home );
+	clc_search_pdf_fingerprint( $attachment_id, $file );
 	return $status;
 }
 
@@ -374,7 +419,15 @@ function clc_search_build( $seconds = 20 ) {
 		clc_search_index_pdf( (int) $id );
 		++$done['pdfs'];
 	}
-	$done['pdfs_left'] = (int) $wpdb->get_var( "SELECT COUNT(*) {$pdf_sql}" );
+	// Rows stored before version 4 have no file hash yet: fill those in with the time that is left.
+	$unhashed = "FROM {$table} WHERE kind = 'pdf' AND status = 'ok' AND file_hash = ''";
+	foreach ( $wpdb->get_col( "SELECT object_id {$unhashed} LIMIT 500" ) as $id ) {
+		if ( microtime( true ) - $start > $seconds ) {
+			break;
+		}
+		clc_search_pdf_fingerprint( (int) $id, (string) get_attached_file( (int) $id ) );
+	}
+	$done['pdfs_left'] = (int) $wpdb->get_var( "SELECT COUNT(*) {$pdf_sql}" ) + (int) $wpdb->get_var( "SELECT COUNT(*) {$unhashed}" );
 	// phpcs:enable
 	return $done;
 }
@@ -503,9 +556,17 @@ function clc_search( $query, $args = array() ) {
 	 *
 	 * @param bool $show Default false.
 	 */
+	$visible = '';
 	if ( ! apply_filters( 'clc_search_show_unlinked_pdfs', false ) ) {
-		$where .= " AND ( kind = 'post' OR link_post > 0 )";
+		$where  .= " AND ( kind = 'post' OR link_post > 0 )";
+		$visible = ' AND d.link_post > 0';
 	}
+	// List identical copies of a PDF once: hide a copy when another listed copy is linked from a page
+	// and this one is not, or both are alike and the other is older.
+	$where .= " AND NOT ( kind = 'pdf' AND file_hash NOT IN ('', 'none') AND EXISTS (
+		SELECT 1 FROM {$table} d WHERE d.file_hash = {$table}.file_hash AND d.object_id <> {$table}.object_id
+		AND d.kind = 'pdf' AND d.status = 'ok'{$visible}
+		AND ( d.linked > {$table}.linked OR ( d.linked = {$table}.linked AND d.object_id < {$table}.object_id ) ) ) )";
 	$counts = $wpdb->get_results( "SELECT kind, COUNT(*) AS n FROM {$table} WHERE {$where} GROUP BY kind", OBJECT_K );
 	foreach ( array( 'post', 'pdf' ) as $kind ) {
 		$result['counts'][ $kind ] = isset( $counts[ $kind ] ) ? (int) $counts[ $kind ]->n : 0;
