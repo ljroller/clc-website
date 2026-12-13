@@ -529,7 +529,12 @@ function clc_devotion_more( $post_id ) {
 		}
 		echo '</ul>';
 	}
-	echo '<p class="devotion-links"><a href="' . esc_url( home_url( '/today/' ) ) . '">' . esc_html__( 'Today’s devotion', 'clc' ) . '</a>';
+	echo '<p class="devotion-links">';
+	$print = clc_devotion_print_pdf( $post_id );
+	if ( $print ) {
+		echo '<a class="print-pdf" href="' . esc_url( $print ) . '">' . esc_html__( 'Print edition (PDF)', 'clc' ) . '</a> <span class="sep" aria-hidden="true">&middot;</span> ';
+	}
+	echo '<a href="' . esc_url( home_url( '/today/' ) ) . '">' . esc_html__( 'Today’s devotion', 'clc' ) . '</a>';
 	if ( $day ) {
 		$week = get_term( $day->parent, 'church_year' );
 		if ( $week instanceof WP_Term ) {
@@ -538,6 +543,49 @@ function clc_devotion_more( $post_id ) {
 	}
 	echo ' <span class="sep" aria-hidden="true">&middot;</span> <a href="' . esc_url( clc_cy_browse_url() ) . '">' . esc_html__( 'The church year', 'clc' ) . '</a></p>';
 	echo '</aside>';
+}
+
+/**
+ * The print-edition PDF of a devotion that has one attached but doesn't link it in its text.
+ * About 180 older devotions carry their print PDF only as an attachment. The link is offered only
+ * when the post has exactly one attached PDF, its text links no PDF of its own, and (where CLC Core's
+ * search index knows the file) the file was read without trouble, so damaged or locked files stay out.
+ *
+ * @param int $post_id Devotion post id.
+ * @return string PDF URL, or ''.
+ */
+function clc_devotion_print_pdf( $post_id ) {
+	if ( false !== stripos( (string) get_post_field( 'post_content', $post_id ), '.pdf' ) ) {
+		return '';
+	}
+	$ids = get_posts(
+		array(
+			'post_type'      => 'attachment',
+			'post_status'    => 'inherit',
+			'post_parent'    => (int) $post_id,
+			'post_mime_type' => 'application/pdf',
+			'posts_per_page' => 2,
+			'fields'         => 'ids',
+			'no_found_rows'  => true,
+		)
+	);
+	if ( 1 !== count( $ids ) ) {
+		return '';
+	}
+	$id   = (int) $ids[0];
+	$file = get_attached_file( $id );
+	if ( ! $file || ! is_readable( $file ) ) {
+		return '';
+	}
+	if ( function_exists( 'clc_search_table' ) ) {
+		global $wpdb;
+		$table  = clc_search_table();
+		$status = $wpdb->get_var( $wpdb->prepare( "SELECT status FROM {$table} WHERE kind = 'pdf' AND object_id = %d", $id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.DirectDatabaseQuery -- table name from CLC Core.
+		if ( null !== $status && 'ok' !== $status ) {
+			return '';
+		}
+	}
+	return (string) wp_get_attachment_url( $id );
 }
 
 /**
