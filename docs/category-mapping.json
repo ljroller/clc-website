@@ -1,5 +1,5 @@
 {
- "status": "proposed (task 2.1), awaiting owner approval (task 2.2)",
+ "status": "APPROVED by owner 2026-12-13 (task 2.2). Owner decisions on the 6 OWNER posts applied on staging.",
  "sections": {
   "devotions": {
    "name": "Daily Devotions",
@@ -87,17 +87,17 @@
  "uncategorized_posts": {
   "12": "news",
   "15": "history",
-  "30": "OWNER",
+  "30": "doctrine (draft, retitled - done)",
   "2453": "meditations",
-  "2577": "OWNER",
-  "2684": "OWNER",
-  "3105": "OWNER",
+  "2577": "doctrine (published, retitled, stray link removed - done)",
+  "2684": "stays draft (unpublished - done)",
+  "3105": "stays draft (unpublished - done; it is a thumbnail link to the Easter Week Thursday PDF, not empty)",
   "5187": "devotions",
   "5329": "meditations",
   "7039": "doctrine",
   "7688": "news",
   "7694": "doctrine",
-  "8815": "OWNER",
+  "8815": "stays draft (unpublished - done; test copy of #5204)",
   "9865": "meditations",
   "10225": "concordia-lutheran",
   "10410": "meditations",
@@ -106,16 +106,8 @@
   "10781": "meditations",
   "10904": "news",
   "10932": "meditations",
-  "11002": "OWNER",
+  "11002": "trashed (done)",
   "11068": "news"
- },
- "owner_suggestions": {
-  "30": "keep draft, retitle 'Christian Dogmatics (Mueller, 1934)'",
-  "2577": "retitle '§ 124 Christ Our Only High Priest', doctrine",
-  "2684": "unpublish",
-  "3105": "delete (empty)",
-  "8815": "unpublish",
-  "11002": "delete (empty draft)"
  },
  "tags_remove": [
   "PEK",
@@ -138,5 +130,10 @@
   "PDF Available",
   "Comparative Symbolics",
   "Apologetics"
- ]
+ ],
+ "owner_decisions": {
+  "duplicates": "keep all duplicate devotions for now (2026-12-13)",
+  "theme": "clc design accepted for now (2026-12-13)",
+  "low_confidence_church_year_matches": "owner will review later"
+ }
 }
