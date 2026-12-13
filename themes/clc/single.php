@@ -87,7 +87,7 @@ get_header();
 					clc_outline_nav( get_the_ID() );
 				} elseif ( clc_is_hymn() ) {
 					clc_hymn_nav( get_the_ID() );
-				} else {
+				} elseif ( ! ( clc_is_devotion() && clc_devotion_nav( get_the_ID() ) ) ) {
 					the_post_navigation(
 					array(
 						'prev_text'    => '<span class="label">' . esc_html__( 'Previous', 'clc' ) . '</span> %title',
