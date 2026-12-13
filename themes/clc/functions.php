@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CLC_VERSION', '0.7.8' );
+define( 'CLC_VERSION', '0.7.9' );
 
 require_once get_template_directory() . '/inc/church-year.php';
 require_once get_template_directory() . '/inc/template-tags.php';
@@ -64,6 +64,9 @@ function clc_assets() {
 	wp_add_inline_script( 'bibly', "window.bibly = window.bibly || {}; bibly.startNodeId = ''; bibly.enablePopups = true; bibly.popupVersion = 'KJV'; bibly.linkVersion = 'KJV'; bibly.linkUrl = function (ref) { return 'https://www.blueletterbible.org/search/preSearch.cfm?Criteria=' + encodeURIComponent(ref) + '&t=KJV'; };", 'before' );
 
 	wp_enqueue_script( 'clc-nav', $uri . '/js/nav.js', array(), CLC_VERSION, true );
+	if ( is_singular() ) {
+		wp_enqueue_script( 'clc-content', $uri . '/js/content.js', array(), CLC_VERSION, true );
+	}
 }
 
 add_action( 'wp_head', 'clc_preload_fonts', 1 );

@@ -458,7 +458,7 @@ function clc_tidy_empty_paragraphs( $html ) {
 	if ( ! is_string( $html ) || false === stripos( $html, '<p' ) ) {
 		return $html;
 	}
-	$blank = '(?:\s|&nbsp;|&#160;|\x{00A0}|<br\s*/?>)';
+	$blank = '(?:\s|&nbsp;|&#160;|\x{00A0}|<br\s*/?>|<!--.*?-->)';
 	$empty = '<p[^>]*>(?:' . $blank . '|<(?:strong|em|b|i|span)[^>]*>' . $blank . '*</(?:strong|em|b|i|span)>)*</p>';
 	$out   = preg_replace_callback(
 		'~(' . $empty . ')(?:\s*' . $empty . ')+~iu',
@@ -475,3 +475,30 @@ function clc_tidy_empty_paragraphs( $html ) {
 	return null === $out ? $html : $out;
 }
 add_filter( 'the_content', 'clc_tidy_empty_paragraphs', 20 );
+
+/**
+ * Pictures in post text.
+ *
+ * A picture from another website gets referrerpolicy="no-referrer", because
+ * some sites refuse pictures shown on other sites when told where they are
+ * shown. A picture with no alt attribute at all gets alt="", so screen
+ * readers skip it instead of reading out its file name. Stored text is not
+ * changed, and an existing alt text is left as it is.
+ *
+ * @param string $tag     The img tag.
+ * @param string $context Where it is shown.
+ * @return string
+ */
+function clc_content_img_tag( $tag, $context = '' ) {
+	if ( ! preg_match( '/\\balt\s*=/i', $tag ) ) {
+		$tag = preg_replace( '/^<img\b/i', '<img alt=""', $tag, 1 );
+	}
+	if ( preg_match( '/\\bsrc\s*=\s*["\']https?:\/\/([^\/"\']+)/i', $tag, $m ) ) {
+		$own = wp_parse_url( home_url(), PHP_URL_HOST );
+		if ( strtolower( $m[1] ) !== strtolower( (string) $own ) && ! preg_match( '/\\breferrerpolicy\s*=/i', $tag ) ) {
+			$tag = preg_replace( '/^<img\b/i', '<img referrerpolicy="no-referrer"', $tag, 1 );
+		}
+	}
+	return $tag;
+}
+add_filter( 'wp_content_img_tag', 'clc_content_img_tag', 10, 2 );
