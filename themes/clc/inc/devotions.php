@@ -142,6 +142,7 @@ function clc_today_devotion() {
 		)
 	);
 	if ( $today ) {
+		$GLOBALS['clc_today_devotion_match'] = 'date';
 		return $today[0];
 	}
 	// The last week before Septuagesima looks in "Last Week after Epiphany" first, then in its numbered week.
@@ -164,10 +165,12 @@ function clc_today_devotion() {
 			)
 		);
 		if ( $same_day ) {
+			$GLOBALS['clc_today_devotion_match'] = 'day';
 			return $same_day[0];
 		}
 	}
 	$latest = get_posts( $base );
+	$GLOBALS['clc_today_devotion_match'] = 'newest';
 	return $latest ? $latest[0] : null;
 }
 

@@ -90,7 +90,7 @@ foreach ( get_posts(
 					<div class="cl-issue-head">
 						<h2><?php echo esc_html( $clc_group['label'] ); ?></h2>
 						<?php if ( $clc_group['url'] ) : ?>
-							<a class="button ghost" href="<?php echo esc_url( $clc_group['url'] ); ?>"><?php esc_html_e( 'Full issue (PDF)', 'clc' ); ?></a>
+							<a class="button ghost" href="<?php echo esc_url( $clc_group['url'] ); ?>"><?php esc_html_e( 'Full issue (PDF)', 'clc' ); ?><span class="screen-reader-text">, <?php echo esc_html( $clc_group['label'] ); ?></span></a>
 						<?php endif; ?>
 					</div>
 					<?php if ( $clc_group['articles'] ) : ?>
