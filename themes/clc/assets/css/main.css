@@ -132,7 +132,7 @@ form.search button { border: 0; background: var(--navy); color: #fff; font: 600 
 	.masthead-aside strong::after { content: " \00B7 "; font-weight: 400; }
 	.nav a { font-size: 0.8rem; letter-spacing: 0.04em; }
 	.masthead-aside { margin-left: 0; text-align: left; width: 100%; }
-	.search input { width: 100%; }
+	form.search input { width: 100%; }
 	.four { grid-template-columns: 1fr; }
 	.nav ul { justify-content: flex-start; gap: 0.15rem 1rem; padding-block: 0.55rem; }
 	.site-footer .cols { grid-template-columns: 1fr; }
