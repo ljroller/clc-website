@@ -1,0 +1,49 @@
+# Packages each theme in themes/ and each plugin in plugins/ as an installable zip and publishes it as a
+# GitHub release whenever its "Version:" header changes (style.css for themes, <slug>/<slug>.php for plugins). Staging installs these release zips through Novamira.
+name: Release packages
+
+on:
+  push:
+    branches: [main]
+    paths: ["themes/**", "plugins/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check PHP syntax
+        run: |
+          find themes plugins -name '*.php' -print0 2>/dev/null | xargs -0 -r -n1 php -l
+
+      - name: Build and publish changed theme versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          release() { # $1 = kind dir (themes|plugins), $2 = slug, $3 = header file
+            local kind=$1 slug=$2 header=$3 version tag
+            version=$(grep -m1 -E '^[[:space:]*]*Version:' "$header" | sed -E 's/^[[:space:]*]*Version:[[:space:]]*//' | tr -d '\r')
+            if [ -z "$version" ]; then echo "No Version header in $header"; exit 1; fi
+            tag="${slug}-v${version}"
+            if gh release view "$tag" >/dev/null 2>&1; then echo "$tag already released, skipping"; return; fi
+            (cd "$kind" && zip -qr "../${slug}.zip" "$slug" -x '*.DS_Store')
+            sha256sum "${slug}.zip" | cut -d' ' -f1 > "${slug}.zip.sha256"
+            gh release create "$tag" "${slug}.zip" "${slug}.zip.sha256" \
+              --title "$slug $version" \
+              --notes "Installable WordPress package for $slug $version. Built from ${GITHUB_SHA}."
+            echo "Released $tag"
+          }
+          for dir in themes/*/; do
+            [ -d "$dir" ] || continue
+            slug=$(basename "$dir"); release themes "$slug" "$dir/style.css"
+          done
+          for dir in plugins/*/; do
+            [ -d "$dir" ] || continue
+            slug=$(basename "$dir"); release plugins "$slug" "$dir/$slug.php"
+          done

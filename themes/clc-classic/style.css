@@ -1,0 +1,13 @@
+/*
+Theme Name: CLC Classic
+Description: Recreates the look of the Concordia Lutheran Conference website as it appeared with the Responsive theme (v3.40), rebuilt with current, PHP 8 compatible code. The original Responsive stylesheets are bundled in assets/css (GPL, CyberChimps).
+Version: 1.0.2
+Requires at least: 6.5
+Requires PHP: 8.1
+Author: Concordia Lutheran Conference
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: clc-classic
+*/
+
+/* All visual rules live in assets/css (original Responsive styles) and assets/css/clc.css (site-specific). */

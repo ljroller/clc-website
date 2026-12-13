@@ -1,0 +1,350 @@
+/* Customizer output of the old Responsive theme, copied verbatim from the live site (style id "responsive-style-inline-css"). */
+.has-button-color-color { color: #1874cd; }.has-button-color-background-color { background-color: #1874cd; }.has-button-hover-color-color { color: #7db7f0; }.has-button-hover-color-background-color { background-color: #7db7f0; }.has-button-hover-text-color-color { color: #333333; }.has-button-hover-text-color-background-color { background-color: #333333; }.has-button-text-color-color { color: #ffffff; }.has-button-text-color-background-color { background-color: #ffffff; }.has-responsive-container-background-color-color { color: #ffffff; }.has-responsive-container-background-color-background-color { background-color: #ffffff; }
+
+		body {
+			font-family: Arial, Helvetica, sans-serif;
+			text-transform: inherit;
+			letter-spacing: 0px;
+			color: #575757;
+			font-weight: 400;
+			line-height: 1.8;
+			font-style: normal;
+			box-sizing: border-box;
+			font-size: 14px;
+		}
+		h1,h2,h3,h4,h5,h6,
+		.theme-heading,
+		.widget-title,
+		.responsive-widget-recent-posts-title,
+		.comment-reply-title,
+		.entry-title a,
+		entry-title,
+		.sidebar-box,
+		.widget-title,
+		.site-title a, .site-description {
+			font-family: Arial, Helvetica, sans-serif;
+			text-transform: inherit;
+			letter-spacing: 0px;
+			color: #333333;
+			font-weight: 700;
+			line-height: 1.4;
+			font-style: normal;
+		}
+		a, .post-meta {
+			color: #0066cc;
+		}
+		a:hover, post-meta:hover {
+			color: #10659c;
+		}
+
+		input[type=text], input[type=email], input[type=password], input[type=search], .widget-wrapper input[type=search], .widget-wrapper input[type=email], .widget-wrapper input[type=password], .widget-wrapper input[type=text], .widget-wrapper select {
+			color: #333333;
+			background-color: #ffffff;
+			border: 1px solid #eaeaea;
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 14px;
+			font-weight: 400;
+			line-height: 1.8;
+			font-style: normal;
+			letter-spacing: 0px;
+		}
+		input:focus, input[type=text]:focus {
+			background-color: #ffffff;
+			border-color: #eaeaea;
+		}
+		div.wpforms-container-full .wpforms-form .wpforms-field-label{
+			font-family: Arial, Helvetica, sans-serif;
+			text-transform: inherit;
+			letter-spacing: 0px;
+			color: #10659c;
+			font-weight: 400;
+			line-height: 1.8;
+			font-style: normal;
+			box-sizing: border-box;
+			font-size: 14px;
+		}
+		div.wpforms-container-full .wpforms-form input[type=email], div.wpforms-container-full .wpforms-form input[type=number], div.wpforms-container-full .wpforms-form input[type=password], div.wpforms-container-full .wpforms-form input[type=search], div.wpforms-container-full .wpforms-form input[type=tel], div.wpforms-container-full .wpforms-form input[type=text], div.wpforms-container-full .wpforms-form select, div.wpforms-container-full .wpforms-form textarea{
+			color: #333333;
+			background-color: #ffffff;
+			border-color: #eaeaea;
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 14px;
+			font-weight: 400;
+			line-height: 1.8;
+			font-style: normal;
+			letter-spacing: 0px;
+		}
+		div.wpforms-container-full .wpforms-form input[type=submit], div.wpforms-container-full .wpforms-form button[type=submit], div.wpforms-container-full .wpforms-form .wpforms-page-button{
+			color: #ffffff;
+			background-color: #1874cd;
+			border-radius: 2px;
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 14px;
+			font-weight: 400;
+			line-height: 1.8;
+			font-style: normal;
+			letter-spacing: 0px;
+		}
+		div.wpforms-container-full .wpforms-form input[type=submit]:hover, div.wpforms-container-full .wpforms-form input[type=submit]:active, div.wpforms-container-full .wpforms-form button[type=submit]:hover, div.wpforms-container-full .wpforms-form button[type=submit]:focus, div.wpforms-container-full .wpforms-form button[type=submit]:active, div.wpforms-container-full .wpforms-form .wpforms-page-button:hover, div.wpforms-container-full .wpforms-form .wpforms-page-button:active, div.wpforms-container-full .wpforms-form .wpforms-page-button:focus{
+			background-color: #7db7f0;
+			color: #ffffff;
+		}
+
+		#content-woocommerce .product .single_add_to_cart_button, .added_to_cart.wc-forward, .woocommerce ul.products li.product .button,
+		input[type='submit'], input[type=button], a.button, .button, .call-to-action a.button, button, .woocommerce a.button, .woocommerce button.button, .woocommerce input.button,
+		.woocommerce #respond input#submit, .woocommerce .cart .button, .woocommerce .cart input.button, .woocommerce #respond input#submit.alt, .woocommerce a.button.alt, .woocommerce button.button.alt, .woocommerce input.button.alt, #searchsubmit, #footer_widget #searchsubmit {
+			color: #ffffff;
+			background-color: #1874cd;
+			border-radius: 2px;
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 14px;
+			font-weight: 400;
+			line-height: 1.8;
+			font-style: normal;
+			letter-spacing: 0px;
+		}
+		input#searchsubmit{
+			background-image: none;
+		}
+		.wp-block-button .wp-block-button__link:hover,.wp-block-button .wp-block-button__link.has-button-hover-color-color:hover, button:hover, input[type='submit']:hover, input[type=button]:hover, a.button:hover, .button:hover, .woocommerce a.button:hover, .woocommerce input.button:hover , .call-to-action a.button:hover,
+		#content-woocommerce .product .single_add_to_cart_button:hover, #content-woocommerce .product .single_add_to_cart_button:focus, .added_to_cart.wc-forward:hover, .added_to_cart.wc-forward:focus, .woocommerce ul.products li.product .button:hover, .woocommerce ul.products li.product .button:focus,
+		.woocommerce #respond input#submit:hover, .woocommerce #respond input#submit:hover, .woocommerce a.button:hover, .woocommerce button.button:hover, .woocommerce input.button:hover, #searchsubmit:hover, #footer_widget #searchsubmit:hover {
+				background-color: #7db7f0;
+				color: #ffffff;
+		}
+		.woocommerce a.button:disabled, .woocommerce a.button.disabled, .woocommerce a.button:disabled[disabled],
+		.woocommerce button.button:disabled,
+		.woocommerce button.button.disabled,
+		.woocommerce button.button:disabled[disabled],
+		.woocommerce input.button:disabled,
+		.woocommerce input.button.disabled,
+		.woocommerce input.button:disabled[disabled],
+		.woocommerce #respond input#submit:disabled,
+		.woocommerce #respond input#submit.disabled,
+		.woocommerce #respond input#submit:disabled[disabled] {
+			color: #ffffff;
+			background-color: #1874cd;
+		}
+
+		.woocommerce a.button.alt.disabled, .woocommerce a.button.alt:disabled, .woocommerce a.button.alt:disabled[disabled], .woocommerce a.button.alt.disabled:hover, .woocommerce a.button.alt:disabled:hover, .woocommerce a.button.alt:disabled[disabled]:hover,
+		.woocommerce button.button.alt.disabled,
+		.woocommerce button.button.alt:disabled,
+		.woocommerce button.button.alt:disabled[disabled],
+		.woocommerce button.button.alt.disabled:hover,
+		.woocommerce button.button.alt:disabled:hover,
+		.woocommerce button.button.alt:disabled[disabled]:hover,
+		.woocommerce input.button.alt.disabled,
+		.woocommerce input.button.alt:disabled,
+		.woocommerce input.button.alt:disabled[disabled],
+		.woocommerce input.button.alt.disabled:hover,
+		.woocommerce input.button.alt:disabled:hover,
+		.woocommerce input.button.alt:disabled[disabled]:hover,
+		.woocommerce #respond input#submit.alt.disabled,
+		.woocommerce #respond input#submit.alt:disabled,
+		.woocommerce #respond input#submit.alt:disabled[disabled],
+		.woocommerce #respond input#submit.alt.disabled:hover,
+		.woocommerce #respond input#submit.alt:disabled:hover,
+		.woocommerce #respond input#submit.alt:disabled[disabled]:hover{
+		background-color: #7db7f0;
+		color: #ffffff;
+		}
+		label {
+			color: #10659c;
+		}
+		.fullwidth-layout
+		.container, div#container {
+			width: 960px;
+			max-width: 100%;
+		}
+
+		.boxed-layout
+		.content-area, body.default-layout #content-outer, body.full-width-layout #content-outer, body.full-width-no-box #content-outer, .menu, #footer {
+			max-width: 960px;
+		}
+
+		.full-width-layout .grid.col-940 .alignwide,
+		.full-width-no-box .grid.col-940 .alignwide {
+			padding-left: calc((100vw - 960px)/4);
+			padding-right: calc((100vw - 960px)/4);
+		}
+
+		.woocommerce ul.products li.product .onsale.circle-outline, .woocommerce ul.products li.product .onsale.square-outline, .woocommerce div.product .onsale.circle-outline, .woocommerce div.product .onsale.square-outline {
+			background: #ffffff;
+			border: 2px solid #0066cc;
+			color: #0066cc;
+		}
+		.woocommerce ul.products li.product .onsale, .woocommerce span.onsale {
+			background-color: #0066cc;
+			color: #ffffff;
+		}
+		@media (min-width: 768px) {
+			.main-nav {
+				padding: 0px 0px 0px 0px;
+			}
+		}
+		@media (min-width: 480px) and (max-width: 768px) {
+			.js .main-nav a#responsive_menu_button {
+				margin: 0px 0px 0px 0px;
+			}
+			.main-nav > .menu {
+				margin: calc(0px + 1em) -0px -0px -0px;
+			}
+			.main-nav {
+				padding: 0px 0px 0px 0px;
+			}
+		}
+		@media (max-width: 480px){
+			.js .main-nav a#responsive_menu_button {
+				margin: 0px 0px 0px 0px;
+			}
+			.main-nav > .menu {
+				margin: calc(0px + 1em) -0px -0px -0px;
+			}
+			.main-nav {
+				padding: 0px 0px 0px 0px;
+			}
+		}
+		.single-product div.product .entry-title {
+			color: #585858;
+		}.single-product div.product .woocommerce-product-details__short-description, .single-product div.product .product_meta, .single-product div.product .entry-content {
+			color: #585858;
+		}.single-product div.product p.price, .single-product div.product span.price {
+			color: #585858;
+		}.woocommerce ul.products li.product .woocommerce-loop-product__title, .woocommerce-page ul.products li.product .woocommerce-loop-product__title {
+			color: #585858;
+		}.woocommerce ul.products li.product .price, .woocommerce-page ul.products li.product .price {
+			color: #585858;
+		}.woocommerce .star-rating, .woocommerce .comment-form-rating .stars a, .woocommerce .star-rating::before {
+			color: #585858;
+		}.single-product .woocommerce-breadcrumb, .single-product .woocommerce-breadcrumb a {
+			color: #585858;
+		}.woocommerce ul.products li.product .responsive-woo-product-category, .woocommerce-page ul.products li.product .responsive-woo-product-category, .woocommerce ul.products li.product .responsive-woo-shop-product-description, .woocommerce-page ul.products li.product .responsive-woo-shop-product-description {
+			color: #585858;
+		}#widgets .widget-wrapper {
+			background-color: #f9f9f9;
+		}@media (max-width: 768px){
+			#widgets .widget-wrapper {
+				padding:0px
+			}
+		}@media (max-width: 480px){
+			#widgets .widget-wrapper {
+				padding:0px
+			}
+		}#widgets .widget-wrapper {
+			border-radius: px;
+		}.full-width-no-box .site-name a, .site-name a{
+			color: #000000;
+		}.section-blog-2-col, .section-blog-3-col, .section-blog-4-col {
+			background-color: #ffffff;
+		}
+		.page div#content, .post-entry {
+			background-color: #ffffff;
+    		padding: 10px;
+		}
+		@media (max-width: 768px){
+			#content-outer{
+				padding:0px
+			}
+		}@media (max-width: 480px){
+			#content-outer{
+				padding:0px
+			}
+		}.woocommerce .widget_price_filter .ui-slider .ui-slider-range, .woocommerce .widget_price_filter .ui-slider .ui-slider-handle {
+			background-color: #1874cd;
+		}.price_slider.ui-slider.ui-slider-horizontal.ui-widget.ui-widget-content.ui-corner-all {
+			background-color: #7db7f0;
+		}body.home #wrapper, #wrapper{
+			background-color: #6b97bf;
+		}@media (max-width: 768px){
+			#footer, body.full-width-no-box div#footer {
+				padding:0px
+			}
+		}@media (max-width: 480px){
+			#footer, body.full-width-no-box div#footer{
+				padding:0px
+			}
+		}#scroll {
+			border-radius: %;
+		}@media screen and (max-width: 768px){
+		.js .main-nav {
+            position: relative;
+            background-color: #585858;
+            background-image: -webkit-gradient(linear,left top,left bottom,from(#585858),to(#3d3d3d));
+            background-image: -webkit-linear-gradient(top,#585858,#3d3d3d);
+            background-image: -moz-linear-gradient(top,#585858,#3d3d3d);
+            background-image: -ms-linear-gradient(top,#585858,#3d3d3d);
+            background-image: -o-linear-gradient(top,#585858,#3d3d3d);
+            background-image: linear-gradient(to top,#585858,#3d3d3d);
+            clear: both;
+            margin: 0 auto
+        }
+        .js .main-nav .menu {
+            display: none;
+            position: absolute;
+            width: 100%;
+            top: 30px;
+            z-index: 1000
+        }
+        .js .main-nav #responsive_current_menu_item {
+            display: block;
+            padding: 5px 40px 5px 10px;
+            font-weight: 700;
+			color: ;
+            cursor: pointer
+        }
+        .js .main-nav a#responsive_menu_button {
+            position: absolute;
+            display: block;
+            top: 0.17em;
+            right: 0;
+            height: 1em;
+            width: 1em;
+            cursor: pointer;
+            font-size: 2em;
+            line-height: 1;
+            text-align: center
+        }
+        .js .main-nav, #header #content-outer.responsive-header #logo {
+		    width: 100%
+	    }
+	    #header .responsive-header {
+		    display: inline-block;
+	    }
+	    .header-logo-left .main-nav ul li {
+		    display: block;
+	    }
+	    body header #content-outer {
+	        width: 100%;
+	    }
+
+	}@media screen and (min-width: 768px){
+		#responsive_menu_button {
+            display: none
+        }
+    }@media screen and (max-width: 768px){
+            .js .responsive-mobile-fullscreen #mobile-fullscreen .main-nav .menu {
+                display: block;
+                position: relative;
+            }
+            .js .responsive-mobile-fullscreen #mobile-fullscreen .main-nav {
+                background-image: none;
+                background-color: #ffffff;
+            }
+            .js .responsive-mobile-fullscreen #mobile-fullscreen .main-nav .current_page_item a {
+                background-color: #D3D3D3;
+            }
+	    }.menu li:hover > ul {
+			border-top: px solid;
+		} .menu li:hover > ul {
+			border-right: px solid;
+		} .menu li:hover > ul {
+			border-bottom: px solid;
+		} .menu li:hover > ul{
+			border-left: px solid;
+		} .menu li:hover > ul {
+			border-color: #e5e5e5;
+		} .menu li li {
+			border-bottom-color: #e5e5e5;
+		} .menu li li {
+			background-color: ;
+		}
