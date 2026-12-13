@@ -203,8 +203,12 @@ function clc_emblem() {
 		echo wp_get_attachment_image( $logo_id, array( 64, 64 ), false, array( 'class' => 'emblem', 'alt' => '' ) );
 		return;
 	}
-	$src = content_url( '/uploads/2015/10/cropped-lge_conf_logo1.png' );
-	echo '<img class="emblem" src="' . esc_url( $src ) . '" alt="" width="64" height="64">';
+	// The lamp's smaller saved copies (100, 150 and 200px) instead of the 512px original.
+	$base = esc_url( content_url( '/uploads/2015/10/cropped-lge_conf_logo1' ) );
+	printf(
+		'<img class="emblem" src="%1$s-150x150.png" srcset="%1$s-100x100.png 100w, %1$s-150x150.png 150w, %1$s-200x200.png 200w" sizes="64px" alt="" width="64" height="64">',
+		$base // Already escaped above.
+	);
 }
 
 /**
@@ -295,4 +299,45 @@ function clc_devotion_verse( $post ) {
 		'text' => trim( $m[1], " \t\n\r\0\x0B\"“”" ),
 		'ref'  => $m[2],
 	);
+}
+
+add_action( 'wp_head', 'clc_meta_description', 2 );
+/**
+ * A short description for search engines and link previews.
+ * Home: the conference's own sentence. Posts and pages: the excerpt or the opening words.
+ * Sections: the section's description, or a plain line naming it. Search and 404 pages get none.
+ */
+function clc_meta_description() {
+	if ( is_search() || is_404() || is_paged() ) {
+		return;
+	}
+	$desc = '';
+	if ( is_front_page() ) {
+		$desc = __( 'The Concordia Lutheran Conference: an organization of local congregations bound together in God-pleasing fellowship, in complete unity of faith and confession.', 'clc' );
+	} elseif ( is_singular() ) {
+		$post = get_queried_object();
+		if ( $post instanceof WP_Post ) {
+			$desc = has_excerpt( $post ) ? $post->post_excerpt : $post->post_content;
+		}
+	} elseif ( is_category() || is_tag() || is_tax() ) {
+		$year = absint( get_query_var( 'cl_year' ) );
+		if ( $year && is_category( 'cl-issues' ) ) {
+			/* translators: %d: year */
+			$desc = sprintf( __( 'Issues of The Concordia Lutheran from %d, from the Concordia Lutheran Conference library.', 'clc' ), $year );
+		} else {
+			$desc = term_description();
+			if ( '' === trim( wp_strip_all_tags( $desc ) ) ) {
+				/* translators: %s: section name */
+				$desc = sprintf( __( '%s from the Concordia Lutheran Conference.', 'clc' ), single_term_title( '', false ) );
+			}
+		}
+	}
+	$desc = strip_shortcodes( (string) $desc );
+	$desc = preg_replace( '/\[[^\]]*\]/', ' ', $desc ); // Leftover shortcodes from old plugins.
+	$desc = html_entity_decode( wp_strip_all_tags( $desc, true ), ENT_QUOTES, 'UTF-8' );
+	$desc = trim( preg_replace( '/\s+/u', ' ', $desc ) );
+	if ( '' === $desc ) {
+		return;
+	}
+	echo '<meta name="description" content="' . esc_attr( wp_html_excerpt( $desc, 155, '…' ) ) . '">' . "\n";
 }
