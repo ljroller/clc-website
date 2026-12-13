@@ -156,7 +156,9 @@ function clc_breadcrumbs() {
 	}
 	$crumbs = array( '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'clc' ) . '</a>' );
 
-	if ( is_singular( 'post' ) ) {
+	if ( ! empty( $GLOBALS['clc_cy_browse'] ) ) {
+		$crumbs[] = '<span aria-current="page">' . esc_html__( 'The Church Year', 'clc' ) . '</span>';
+	} elseif ( is_singular( 'post' ) ) {
 		$section = clc_post_section();
 		if ( $section ) {
 			$crumbs[] = '<a href="' . esc_url( get_term_link( $section ) ) . '">' . esc_html( clc_section_name( $section ) ) . '</a>';
@@ -169,6 +171,9 @@ function clc_breadcrumbs() {
 		$crumbs[] = '<span aria-current="page">' . esc_html( get_the_title() ) . '</span>';
 	} elseif ( is_category() || is_tag() || is_tax() ) {
 		$term = get_queried_object();
+		if ( is_tax( 'church_year' ) ) {
+			$crumbs[] = '<a href="' . esc_url( home_url( '/church-year/' ) ) . '">' . esc_html__( 'The Church Year', 'clc' ) . '</a>';
+		}
 		if ( $term instanceof WP_Term ) {
 			foreach ( array_reverse( get_ancestors( $term->term_id, $term->taxonomy, 'taxonomy' ) ) as $ancestor_id ) {
 				$ancestor = get_term( $ancestor_id, $term->taxonomy );

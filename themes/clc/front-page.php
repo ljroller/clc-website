@@ -12,15 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-$clc_devotion = get_posts(
-	array(
-		'cat'              => 16,
-		'posts_per_page'   => 1,
-		'post_status'      => 'publish',
-		'suppress_filters' => false,
-	)
-);
-$clc_devotion = $clc_devotion ? $clc_devotion[0] : null;
+$clc_devotion = clc_today_devotion();
 $clc_verse    = $clc_devotion ? clc_devotion_verse( $clc_devotion ) : null;
 
 $clc_beliefs = clc_links(
