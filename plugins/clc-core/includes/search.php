@@ -530,18 +530,50 @@ function clc_search( $query, $args = array() ) {
 }
 
 /**
- * A short excerpt around the first match, HTML-escaped, with the search terms in <mark>.
+ * A short excerpt around the best match, HTML-escaped, with the search terms in <mark>.
+ *
+ * The excerpt starts near the place where the most different search terms sit close together, so
+ * "advent devotion" shows a passage about Advent rather than the first stray "devotion". The links
+ * that older devotions carry at the top (Past Devotions, Print Edition, the survey) are skipped.
  *
  * @param string   $body  Text.
  * @param string[] $terms Phrases and words.
  * @return string HTML.
  */
 function clc_search_snippet( $body, $terms ) {
-	$pos = false;
-	foreach ( $terms as $term ) {
-		$found = mb_stripos( $body, $term );
-		if ( false !== $found && ( false === $pos || $found < $pos ) ) {
-			$pos = $found;
+	$body = (string) preg_replace( '/^(?:\s|-|Past Devotions|Print Edition|Take the Daily Devotion Survey Here|Daily Devotion(?=\s))+/iu', '', $body );
+	$hits = array();
+	foreach ( $terms as $index => $term ) {
+		$offset = 0;
+		$count  = 0;
+		while ( $count < 40 ) {
+			$found = mb_stripos( $body, $term, $offset );
+			if ( false === $found ) {
+				break;
+			}
+			$hits[] = array( $found, $index );
+			$offset = $found + max( 1, mb_strlen( $term ) );
+			++$count;
+		}
+	}
+	usort(
+		$hits,
+		static function ( $a, $b ) {
+			return $a[0] - $b[0];
+		}
+	);
+	$pos  = false;
+	$best = 0;
+	foreach ( $hits as $hit ) {
+		$seen = array();
+		foreach ( $hits as $other ) {
+			if ( $other[0] >= $hit[0] && $other[0] <= $hit[0] + 180 ) {
+				$seen[ $other[1] ] = true;
+			}
+		}
+		if ( count( $seen ) > $best ) {
+			$best = count( $seen );
+			$pos  = $hit[0];
 		}
 	}
 	$start   = false === $pos ? 0 : max( 0, $pos - 110 );

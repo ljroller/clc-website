@@ -112,13 +112,16 @@ get_header();
 				<nav class="navigation pagination" aria-label="<?php esc_attr_e( 'More results', 'clc' ); ?>">
 					<div class="nav-links">
 						<?php
+						$clc_gap = false;
 						for ( $clc_i = 1; $clc_i <= $clc_pages; $clc_i++ ) {
 							if ( $clc_i > 2 && $clc_i < $clc_pages - 1 && abs( $clc_i - $clc_page ) > 1 ) {
-								if ( 3 === $clc_i || $clc_pages - 2 === $clc_i ) {
+								if ( ! $clc_gap ) {
 									echo '<span class="page-numbers dots">…</span>';
+									$clc_gap = true;
 								}
 								continue;
 							}
+							$clc_gap = false;
 							if ( $clc_i === $clc_page ) {
 								echo '<span aria-current="page" class="page-numbers current">' . esc_html( number_format_i18n( $clc_i ) ) . '</span>';
 							} else {
