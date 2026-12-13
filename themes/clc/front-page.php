@@ -69,7 +69,7 @@ $clc_visit = clc_links(
 						<?php if ( $clc_verse ) : ?>
 							<p class="q">“<?php echo esc_html( $clc_verse['text'] ); ?>” <?php echo esc_html( $clc_verse['ref'] ); ?></p>
 						<?php endif; ?>
-						<small><?php echo esc_html( get_the_date( 'l, F j', $clc_devotion ) ); ?></small>
+						<small><?php echo esc_html( isset( $GLOBALS['clc_today_devotion_match'] ) && 'newest' !== $GLOBALS['clc_today_devotion_match'] ? wp_date( 'l, F j' ) : get_the_date( 'l, F j', $clc_devotion ) ); ?></small>
 					</div>
 				<?php endif; ?>
 				<div class="foot">
