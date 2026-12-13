@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const CLC_SEARCH_DB_VERSION = '2';
+const CLC_SEARCH_DB_VERSION = '3';
 const CLC_SEARCH_MAX_PDF_MB = 60;
 const CLC_SEARCH_MAX_CHARS  = 2000000;
 
@@ -79,6 +79,10 @@ function clc_search_install() {
 		$wpdb->query( "DELETE FROM {$table} WHERE kind = 'pdf' AND status = 'scan'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table, no user input.
 		clc_search_schedule_soon();
 	}
+	if ( in_array( $installed, array( '1', '2' ), true ) ) {
+		// Join words split by a soft hyphen at a line break ("Coo- lidge"), as clc_search_put() now does.
+		$wpdb->query( "UPDATE {$table} SET body = REPLACE( REPLACE( body, X'C2AD20', '' ), X'C2AD', '' ) WHERE body LIKE CONCAT( '%', X'C2AD', '%' )" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- own table, no user input.
+	}
 	update_option( 'clc_search_db_version', CLC_SEARCH_DB_VERSION, false );
 }
 add_action( 'init', 'clc_search_install', 5 );
@@ -107,6 +111,9 @@ function clc_search_plain( $html ) {
  */
 function clc_search_put( $id, $kind, $title, $body, $status = 'ok', $link_post = 0 ) {
 	global $wpdb;
+	// A soft hyphen (U+00AD) marks where a word was broken at the end of a line; scanned issues have
+	// thousands of them, followed by a space. Remove both so the whole word can be found.
+	$body = (string) preg_replace( "/\xC2\xAD\s*/", '', (string) $body );
 	$wpdb->replace( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- own table.
 		clc_search_table(),
 		array(
