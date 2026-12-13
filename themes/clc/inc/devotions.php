@@ -181,7 +181,14 @@ function clc_cy_day_label( $term ) {
 	if ( false === $pos ) {
 		$pos = mb_strrpos( $name, ' - ' );
 	}
-	return false === $pos ? $name : trim( mb_substr( $name, $pos + 1 ), " -\t" );
+	$label = false === $pos ? $name : trim( mb_substr( $name, $pos + 1 ), " -\t" );
+	if ( preg_match( '/-(\d{1,2})-(\d{1,2})$/', $term->slug, $m ) && false === strpos( $label, '/' ) ) {
+		$month = (int) $m[1];
+		if ( $month >= 1 && $month <= 12 ) {
+			$label .= ' (' . date_i18n( 'M j', gmmktime( 12, 0, 0, $month, (int) $m[2], 2001 ) ) . ')';
+		}
+	}
+	return $label;
 }
 
 /**
@@ -513,4 +520,42 @@ function clc_devotion_more( $post_id ) {
 	}
 	echo ' <span class="sep" aria-hidden="true">&middot;</span> <a href="' . esc_url( clc_cy_browse_url() ) . '">' . esc_html__( 'The church year', 'clc' ) . '</a></p>';
 	echo '</aside>';
+}
+
+/**
+ * Newest devotion for a day term.
+ *
+ * @param int $term_id Day term id.
+ * @return WP_Post|null
+ */
+function clc_cy_first_devotion( $term_id ) {
+	$posts = clc_cy_devotions( $term_id );
+	return $posts ? $posts[0] : null;
+}
+
+/**
+ * Previous and next devotion in church-year order (the newest devotion of the neighbouring days).
+ * Returns false when the devotion has no Church Year day, so the caller can fall back.
+ *
+ * @param int $post_id Devotion.
+ * @return bool
+ */
+function clc_devotion_nav( $post_id ) {
+	$day = clc_devotion_day( $post_id );
+	if ( ! $day ) {
+		return false;
+	}
+	$pos  = clc_cy_day_position( $day->term_id );
+	$prev = $pos['prev'] ? clc_cy_first_devotion( $pos['prev']['id'] ) : null;
+	$next = $pos['next'] ? clc_cy_first_devotion( $pos['next']['id'] ) : null;
+	echo '<nav class="book-nav" aria-label="' . esc_attr__( 'Devotions by day', 'clc' ) . '"><div class="prev">';
+	if ( $prev ) {
+		echo '<a href="' . esc_url( get_permalink( $prev ) ) . '" rel="prev"><span class="label">' . esc_html__( 'Previous day', 'clc' ) . '</span> ' . esc_html( get_the_title( $prev ) ) . '</a>';
+	}
+	echo '</div><div class="toc"><a href="' . esc_url( get_term_link( $day ) ) . '">' . esc_html__( 'This day', 'clc' ) . '</a></div><div class="next">';
+	if ( $next ) {
+		echo '<a href="' . esc_url( get_permalink( $next ) ) . '" rel="next"><span class="label">' . esc_html__( 'Next day', 'clc' ) . '</span> ' . esc_html( get_the_title( $next ) ) . '</a>';
+	}
+	echo '</div></nav>';
+	return true;
 }
