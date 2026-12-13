@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CLC_VERSION', '0.6.0' );
+define( 'CLC_VERSION', '0.6.1' );
 
 require_once get_template_directory() . '/inc/church-year.php';
 require_once get_template_directory() . '/inc/template-tags.php';
