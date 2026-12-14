@@ -477,6 +477,53 @@ function clc_tidy_empty_paragraphs( $html ) {
 add_filter( 'the_content', 'clc_tidy_empty_paragraphs', 20 );
 
 /**
+ * Put the headings inside post text in order under the page title.
+ *
+ * The page title is the one main heading (h1). Old posts often start their own
+ * headings at h3, h5 or even h1, used for size rather than structure, which
+ * leaves gaps a screen reader announces. When the text's highest heading is not
+ * h2, every heading is moved up or down by the same number of levels so the
+ * highest becomes h2, and keeps its old size through a `clc-look-hN` class. The
+ * stored text is not changed.
+ *
+ * @param string $html Post text after formatting.
+ * @return string
+ */
+function clc_fix_heading_levels( $html ) {
+	if ( ! is_string( $html ) || ! is_singular() || ! in_the_loop() || ! is_main_query() ) {
+		return $html;
+	}
+	if ( ! preg_match_all( '~<h([1-6])(?=[\s>])~i', $html, $m ) ) {
+		return $html;
+	}
+	$shift = min( array_map( 'intval', $m[1] ) ) - 2;
+	if ( 0 === $shift ) {
+		return $html;
+	}
+	$out = preg_replace_callback(
+		'~<(/?)h([1-6])(\s[^>]*)?>~i',
+		static function ( $t ) use ( $shift ) {
+			$old = (int) $t[2];
+			$new = max( 2, min( 6, $old - $shift ) );
+			if ( '/' === $t[1] ) {
+				return '</h' . $new . '>';
+			}
+			$attr = isset( $t[3] ) ? $t[3] : '';
+			$look = 'clc-look-h' . $old;
+			if ( preg_match( '~\sclass=(["\'])~i', $attr ) ) {
+				$attr = preg_replace( '~(\sclass=(["\']))~i', '$1' . $look . ' ', $attr, 1 );
+			} else {
+				$attr .= ' class="' . $look . '"';
+			}
+			return '<h' . $new . $attr . '>';
+		},
+		$html
+	);
+	return null === $out ? $html : $out;
+}
+add_filter( 'the_content', 'clc_fix_heading_levels', 25 );
+
+/**
  * Pictures in post text.
  *
  * A picture from another website gets referrerpolicy="no-referrer", because
