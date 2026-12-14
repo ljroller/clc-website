@@ -273,7 +273,7 @@ function clc_search_pdf_decrypt( $file ) {
 	}
 	$out .= 'trailer << /Size ' . $size . ' /Root ' . $root[1] . ( $info ? ' /Info ' . $info : '' ) . " >>\nstartxref\n" . $xref . "\n%%EOF\n";
 
-	$tmp = wp_tempnam( 'clc-pdf' );
+	$tmp = tempnam( get_temp_dir(), 'clc-pdf' ); // wp_tempnam() lives in wp-admin and is missing in scheduled runs.
 	if ( ! $tmp || false === file_put_contents( $tmp, $out ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- temporary copy.
 		return '';
 	}
