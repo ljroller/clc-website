@@ -126,11 +126,20 @@ function clc_cy_day_term( $date = null, $numbered = false ) {
 /**
  * A day term kept for one calendar date, e.g. "4-advent-friday-12-25" for Christmas Day, whatever
  * week that date falls in this year. One whose weekday matches the date comes first.
+ * Thanksgiving Day (fourth Thursday of November) uses the term "thanksgiving-day".
  *
  * @param DateTimeImmutable $date Date (site time zone).
  * @return WP_Term|null
  */
 function clc_cy_dated_term( DateTimeImmutable $date ) {
+	// Thanksgiving Day, the fourth Thursday of November, has its own day term when there is one.
+	$day = (int) $date->format( 'j' );
+	if ( 11 === (int) $date->format( 'n' ) && 4 === (int) $date->format( 'w' ) && $day >= 22 && $day <= 28 ) {
+		$thanks = get_term_by( 'slug', 'thanksgiving-day', 'church_year' );
+		if ( $thanks instanceof WP_Term ) {
+			return $thanks;
+		}
+	}
 	$map = get_transient( 'clc_cy_dated' );
 	if ( ! is_array( $map ) ) {
 		$map   = array();
