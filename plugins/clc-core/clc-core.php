@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CLC Core
  * Description: Site features for the Concordia Lutheran Conference that must not depend on the theme: the Church Year index for devotions, permanent redirects for retired addresses, a stand-in for the old PDF viewer shortcode, a private theme preview, and site search over posts and the text of PDF files.
- * Version: 1.2.7
+ * Version: 1.2.8
  * Requires at least: 6.5
  * Requires PHP: 8.1
  * Author: Concordia Lutheran Conference
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CLC_CORE_VERSION', '1.2.7' );
+define( 'CLC_CORE_VERSION', '1.2.8' );
 define( 'CLC_CORE_DIR', plugin_dir_path( __FILE__ ) );
 
 require_once CLC_CORE_DIR . 'includes/church-year.php';
