@@ -182,6 +182,11 @@ form.search input { -webkit-appearance: none; appearance: none; }
 .entry-content > * + * { margin-top: 1.1em; }
 .entry-content h2, .entry-content h3, .entry-content h4 { font-weight: 600; line-height: 1.25; margin-top: 1.8em; }
 .entry-content h2 { font-size: 1.6rem; } .entry-content h3 { font-size: 1.35rem; } .entry-content h4 { font-size: 1.15rem; }
+/* Headings moved to a new level keep the size they had (see clc_fix_heading_levels). */
+.entry-content .clc-look-h1 { font-size: 2rem; font-weight: 600; }
+.entry-content .clc-look-h2 { font-size: 1.6rem; } .entry-content .clc-look-h3 { font-size: 1.35rem; } .entry-content .clc-look-h4 { font-size: 1.15rem; }
+.entry-content .clc-look-h5 { font-size: 0.83em; font-weight: 700; line-height: inherit; margin-top: 1.1em; }
+.entry-content .clc-look-h6 { font-size: 0.67em; font-weight: 700; line-height: inherit; margin-top: 1.1em; }
 .entry-content ul, .entry-content ol { padding-left: 1.4em; }
 .entry-content blockquote { border-left: 3px solid var(--burgundy); padding: 0.2em 0 0.2em 1.1em; font-style: italic; color: var(--navy-deep); }
 .entry-content img { border-radius: 2px; }
