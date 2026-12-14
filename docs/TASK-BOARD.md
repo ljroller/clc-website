@@ -45,3 +45,27 @@ Statuses: **To do** · **In progress (agent, date)** · **Waiting on owner** · 
 | 4.1 | Fresh backup of the live site; import content added since 12 Dec 2026 | To do | Server-side from the new backup; no old plugins |
 | 4.2 | Switch-over plan: domain, DNS, rewrite staging links to the final domain, redirects | To do | Owner decides timing |
 | 4.3 | Clean-up: delete backup zips, `clc-preview/`, Claude Code's local scratch database | To do | Ask owner first |
+
+## Phase 5: Membership area (copied from the St. Luke's church site)
+
+Plan, choices and porting rules: `docs/MEMBERSHIP-PLAN.md`. Lee chose the features on 2026-12-14.
+Tasks marked "needs Lee" wait on an answer or a setup step only Lee can do (see the plan and the questions
+asked on 2026-12-14).
+
+| # | Task | Status | Notes |
+|---|---|---|---|
+| 5.0 | Lee answers the planning questions (roles, member list, who joins, mailbox, Keycloak, Twilio, gallery add-on, code access) | Waiting on owner | Asked 2026-12-14 (Duet). Record the answers in the plan, section 3 |
+| 5.1 | Ultimate Member set up: install, login / register / account / password reset / logout pages (drafts), site roles (member, staff admin), sign-ups wait for approval, no wp-admin or top bar for members, menu items by role | To do | Settings through Novamira, not code. Set "Require Admin Review" on `subscriber` (the registration role). Turn registration on last. Needs 5.0 for role names |
+| 5.2 | `clc-mail`: send the site's mail through a real mailbox over SMTP | To do; needs Lee | Port `stlukes-mail`. Lee creates the mailbox and adds its settings to wp-config (give numbered steps). Before this, approval emails may land in spam |
+| 5.3 | `clc-members` part 1: member profiles, members-only directory, family links, households, verses, link profile to login, members edit their own profile, profile role list | To do (after 5.1) | Port `church-members` without the directory PDF. New route base `/members/` (plan section 3). Roles list from 5.0 |
+| 5.4 | `clc-members` part 2: Admin Dashboard hub page and its tools: people waiting to join, accounts and profiles, member profiles editor, households, roles, mail log | To do (after 5.3) | Phone first, clc colours. Staff admin role gets approvals but not account editing, as Church Admin does |
+| 5.5 | `clc-member-home`: Member Home page of cards, the yearly "is your information up to date?" card, everyone lands there after login | To do (after 5.3) | Port `stlukes-dashboard`. Login hook at priority 99 |
+| 5.6 | `clc-keycloak`: sign in through login.stlukes-clc.com, add approved members to Keycloak, "Change your password" button | To do; needs Lee | Port `keycloak-sso`. Lee makes the conference client and the user-manager client in Keycloak and puts their settings in wp-config. Test before turning on "replace the login page" |
+| 5.7 | `clc-events`: events, saved locations, a photo gallery per event that members can add to, photo approvals screen, Events card on Member Home | To do (after 5.4, 5.5); needs Lee for the gallery add-on | Port `stlukes-events` without signage. Needs FooGallery and FooGallery User Uploads |
+| 5.8 | `clc-potluck`: potluck and contest sign-ups on events | To do (after 5.7) | Port `church-potluck` without the Chili Challenge migration |
+| 5.9 | `clc-ushers`: usher teams and schedule, cleaning crews and schedule, attendance, calendar subscriptions, schedule cards on Member Home | To do (after 5.4, 5.5) | Port `church-ushers` without the communion feed and signage. Profile roles it reads (Usher, Scrub ...) come from 5.0 |
+| 5.10 | `clc-texts` part 1: text message opt-in on sign-up and account, consent record, one-time notice popup, Text Messages / Privacy Policy / Terms / SMS opt-in pages | To do (after 5.1) | Port `stlukes-texts`. Pages as drafts; conference wording. Staging already has a draft Privacy Policy (page 3): ask before replacing it |
+| 5.11 | `clc-texts` part 2: Twilio sending, STOP/START/HELP, delivery reports, text log, Text messages screen, "text every opted-in member" form, phone code check at sign-up | To do; needs Lee | Texting stays off until Lee's Twilio account and the conference's own texting registration (A2P 10DLC) are approved. The phone code check (Twilio Verify) can go on earlier |
+| 5.12 | Move the New devotion form (3.8) into the Admin Dashboard | To do (after 5.4) | Owner decision 2026-12-13 |
+| 5.13 | Full check with throwaway accounts: join, approval, login landing, directory, self-edit, staff admin limits, phone widths | To do | `@example.com` accounts, deleted afterwards; mail held during tests |
+| 5.14 | Lee reviews the membership area on staging | Waiting on owner (after 5.13) | |

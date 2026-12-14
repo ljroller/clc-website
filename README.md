@@ -11,6 +11,7 @@ https://conference.stlukes-clc.com.
 | `mockups/` | Static HTML design mockups (published at `/clc-preview/` on staging) |
 | `docs/HANDBOOK.md` | How to work on this project: decisions, rules, deploy steps |
 | `docs/TASK-BOARD.md` | Task list (the live copy is a Novamira skill on the staging site) |
+| `docs/MEMBERSHIP-PLAN.md` | Plan for the membership area copied from the St. Luke's church site (Phase 5) |
 
 Changing a theme or plugin: bump its `Version:` header, merge to `main`; the "Release packages" workflow
 publishes an installable zip as a GitHub release, which is installed on staging through Novamira

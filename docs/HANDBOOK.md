@@ -22,6 +22,7 @@ live site until the owner approves the switch-over.
 | Editing | Hybrid: coded theme for structure, a simple front-end form for posting devotions, editable home page areas |
 | Structure | Full reorganisation into 10 sections (below). **Every existing post address must keep working.** |
 | Code | Lives in the public GitHub repo **ljroller/clc-website**. No secrets in it, ever |
+| Membership area | Lee chose on 2026-12-14 which St. Luke's church site features to copy (accounts, approval, Keycloak, profiles and directory, roles, Member Home, text messages, front-end admin, events, potluck, ushers). Plan: `docs/MEMBERSHIP-PLAN.md`; tasks: Phase 5 |
 
 ### The 10 sections (approved category plan)
 
