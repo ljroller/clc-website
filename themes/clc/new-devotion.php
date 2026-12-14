@@ -38,6 +38,11 @@ $clc_map   = array();
 $clc_names = clc_cy_weekdays();
 for ( $clc_i = 0; $clc_i < 400; $clc_i++ ) {
 	$clc_d    = ( new DateTimeImmutable( 'today', $clc_tz ) )->modify( '+' . $clc_i . ' days' );
+	$clc_dated = clc_cy_dated_term( $clc_d );
+	if ( $clc_dated ) {
+		$clc_map[ $clc_d->format( 'Y-m-d' ) ] = (int) $clc_dated->term_id;
+		continue;
+	}
 	$clc_slug = clc_cy_week_slug( $clc_d ) . '-' . $clc_names[ (int) $clc_d->format( 'w' ) ];
 	if ( isset( $clc_slugs[ $clc_slug ] ) ) {
 		$clc_map[ $clc_d->format( 'Y-m-d' ) ] = $clc_slugs[ $clc_slug ];

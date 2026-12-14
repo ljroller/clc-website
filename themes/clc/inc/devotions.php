@@ -49,6 +49,10 @@ function clc_cy_week_slug( DateTimeImmutable $date, $numbered = false ) {
 	$christmas = new DateTimeImmutable( $year . '-12-25 12:00', $tz );
 	$advent4   = $christmas->modify( '-' . (int) $christmas->format( 'N' ) . ' days' );
 	$advent1   = $advent4->modify( '-21 days' );
+	// Christmas Day and the days after it belong to Christmas Week, even before its Sunday.
+	if ( $date >= $christmas ) {
+		return 'christmas-week';
+	}
 	if ( $sunday >= $advent1 && $sunday <= $advent4 ) {
 		return ( intdiv( $days( $sunday, $advent1 ), 7 ) + 1 ) . '-advent';
 	}
@@ -105,7 +109,11 @@ function clc_cy_week_slug( DateTimeImmutable $date, $numbered = false ) {
  * @return WP_Term|null
  */
 function clc_cy_day_term( $date = null, $numbered = false ) {
-	$date = $date ? $date : new DateTimeImmutable( 'now', wp_timezone() );
+	$date  = $date ? $date : new DateTimeImmutable( 'now', wp_timezone() );
+	$dated = clc_cy_dated_term( $date );
+	if ( $dated ) {
+		return $dated;
+	}
 	$week = clc_cy_week_slug( $date, $numbered );
 	if ( '' === $week ) {
 		return null;
@@ -113,6 +121,52 @@ function clc_cy_day_term( $date = null, $numbered = false ) {
 	$slug = $week . '-' . clc_cy_weekdays()[ (int) $date->format( 'w' ) ];
 	$term = get_term_by( 'slug', $slug, 'church_year' );
 	return $term instanceof WP_Term ? $term : null;
+}
+
+/**
+ * A day term kept for one calendar date, e.g. "4-advent-friday-12-25" for Christmas Day, whatever
+ * week that date falls in this year. One whose weekday matches the date comes first.
+ *
+ * @param DateTimeImmutable $date Date (site time zone).
+ * @return WP_Term|null
+ */
+function clc_cy_dated_term( DateTimeImmutable $date ) {
+	$map = get_transient( 'clc_cy_dated' );
+	if ( ! is_array( $map ) ) {
+		$map   = array();
+		$terms = get_terms(
+			array(
+				'taxonomy'   => 'church_year',
+				'hide_empty' => false,
+			)
+		);
+		if ( ! is_wp_error( $terms ) ) {
+			foreach ( $terms as $t ) {
+				if ( $t->parent && preg_match( '/-(\d{1,2})-(\d{1,2})$/', $t->slug, $m ) ) {
+					$map[ (int) $m[1] . '-' . (int) $m[2] ][] = (int) $t->term_id;
+				}
+			}
+		}
+		set_transient( 'clc_cy_dated', $map, DAY_IN_SECONDS );
+	}
+	$key = $date->format( 'n-j' );
+	if ( empty( $map[ $key ] ) ) {
+		return null;
+	}
+	$found = null;
+	foreach ( $map[ $key ] as $id ) {
+		$term = get_term( $id, 'church_year' );
+		if ( ! $term instanceof WP_Term ) {
+			continue;
+		}
+		if ( clc_cy_weekday_of( $term ) === (int) $date->format( 'w' ) ) {
+			return $term;
+		}
+		if ( ! $found ) {
+			$found = $term;
+		}
+	}
+	return $found;
 }
 
 /**
@@ -147,7 +201,7 @@ function clc_today_devotion() {
 	}
 	// The last week before Septuagesima looks in "Last Week after Epiphany" first, then in its numbered week.
 	$terms = array( clc_cy_day_term( $now ) );
-	if ( 'last-epiphany' === clc_cy_week_slug( $now ) ) {
+	if ( 'last-epiphany' === clc_cy_week_slug( $now ) && ! clc_cy_dated_term( $now ) ) {
 		$terms[] = clc_cy_day_term( $now, true );
 	}
 	foreach ( $terms as $term ) {
@@ -287,6 +341,7 @@ add_action( 'set_object_terms', 'clc_cy_flush' );
  */
 function clc_cy_flush() {
 	delete_transient( 'clc_cy_weeks' );
+	delete_transient( 'clc_cy_dated' );
 }
 
 /**
