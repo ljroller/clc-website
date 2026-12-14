@@ -233,6 +233,25 @@ add_action( 'add_attachment', 'clc_search_queue_pdf' );
 add_action( 'edit_attachment', 'clc_search_queue_pdf' );
 
 /**
+ * Typed-in text for a PDF changed: read the PDF again.
+ *
+ * A PDF that is only page pictures has no text to read. Its words can be stored in the post meta
+ * field `_clc_search_text` (for example from OCR), and search then uses them in place of the file.
+ *
+ * @param int    $meta_id   Meta id (unused).
+ * @param int    $object_id Post id.
+ * @param string $meta_key  Meta key.
+ */
+function clc_search_text_meta_changed( $meta_id, $object_id, $meta_key ) {
+	if ( '_clc_search_text' === $meta_key ) {
+		clc_search_queue_pdf( (int) $object_id );
+	}
+}
+add_action( 'added_post_meta', 'clc_search_text_meta_changed', 10, 3 );
+add_action( 'updated_post_meta', 'clc_search_text_meta_changed', 10, 3 );
+add_action( 'deleted_post_meta', 'clc_search_text_meta_changed', 10, 3 );
+
+/**
  * The post that offers a PDF to readers: its parent if published, else a published post or page
  * whose content links to the file.
  *
@@ -324,6 +343,38 @@ function clc_search_pdf_has_fonts( $file ) {
 }
 
 /**
+ * The text of a PDF file, unlocking a copy first when the file is locked only against changes.
+ *
+ * @param string $file Path.
+ * @return string|null Text, or null when the file can't be read.
+ */
+function clc_search_pdf_text( $file ) {
+	$config = new \Smalot\PdfParser\Config();
+	$config->setRetainImageContent( false );
+	$config->setDecodeMemoryLimit( 64 * 1048576 );
+	$parser = new \Smalot\PdfParser\Parser( array(), $config );
+	try {
+		return (string) $parser->parseFile( $file )->getText();
+	} catch ( \Throwable $e ) {
+		if ( false === stripos( $e->getMessage(), 'secured' ) ) {
+			return null;
+		}
+	}
+	$plain = clc_search_pdf_decrypt( $file );
+	if ( '' === $plain ) {
+		return null;
+	}
+	try {
+		$parser = new \Smalot\PdfParser\Parser( array(), $config );
+		$text   = (string) $parser->parseFile( $plain )->getText();
+	} catch ( \Throwable $e ) {
+		$text = null;
+	}
+	wp_delete_file( $plain );
+	return $text;
+}
+
+/**
  * Read the text of one PDF attachment and store it.
  *
  * @param int $attachment_id Attachment id.
@@ -336,26 +387,26 @@ function clc_search_index_pdf( $attachment_id ) {
 		clc_search_put( $attachment_id, 'pdf', $title, '', 'missing' );
 		return 'missing';
 	}
-	$home = clc_search_pdf_home( $attachment_id, $file );
-	if ( filesize( $file ) > CLC_SEARCH_MAX_PDF_MB * 1048576 ) {
-		clc_search_put( $attachment_id, 'pdf', $title, '', 'too-big', $home );
-		return 'too-big';
-	}
-	if ( ! clc_search_pdf_has_fonts( $file ) ) {
-		clc_search_put( $attachment_id, 'pdf', $title, '', 'scan', $home );
-		return 'scan';
-	}
-	// Mark it first: if reading runs out of time, the next batch moves on instead of retrying forever.
-	clc_search_put( $attachment_id, 'pdf', $title, '', 'working', $home );
-	try {
-		$config = new \Smalot\PdfParser\Config();
-		$config->setRetainImageContent( false );
-		$config->setDecodeMemoryLimit( 64 * 1048576 );
-		$parser = new \Smalot\PdfParser\Parser( array(), $config );
-		$text   = $parser->parseFile( $file )->getText();
-	} catch ( \Throwable $e ) {
-		clc_search_put( $attachment_id, 'pdf', $title, '', 'error', $home );
-		return 'error';
+	$home  = clc_search_pdf_home( $attachment_id, $file );
+	$typed = (string) get_post_meta( $attachment_id, '_clc_search_text', true );
+	if ( '' === trim( $typed ) ) {
+		if ( filesize( $file ) > CLC_SEARCH_MAX_PDF_MB * 1048576 ) {
+			clc_search_put( $attachment_id, 'pdf', $title, '', 'too-big', $home );
+			return 'too-big';
+		}
+		if ( ! clc_search_pdf_has_fonts( $file ) ) {
+			clc_search_put( $attachment_id, 'pdf', $title, '', 'scan', $home );
+			return 'scan';
+		}
+		// Mark it first: if reading runs out of time, the next batch moves on instead of retrying forever.
+		clc_search_put( $attachment_id, 'pdf', $title, '', 'working', $home );
+		$text = clc_search_pdf_text( $file );
+		if ( null === $text ) {
+			clc_search_put( $attachment_id, 'pdf', $title, '', 'error', $home );
+			return 'error';
+		}
+	} else {
+		$text = $typed;
 	}
 	$text = mb_convert_encoding( (string) $text, 'UTF-8', 'UTF-8' );
 	$text = trim( (string) preg_replace( '/[\s\x{00A0}\x{FEFF}]+/u', ' ', (string) preg_replace( '/[\x00-\x08\x0B\x0C\x0E-\x1F]/', ' ', $text ) ) );
