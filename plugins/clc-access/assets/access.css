@@ -1,0 +1,85 @@
+/*
+ * CLC Access: the Access roles screen. Phone first (checked at 390px wide). Uses the clc theme's colours and fonts,
+ * with the same values as fallbacks so it also reads well under another theme.
+ */
+.clc-acc {
+	--acc-navy: var(--navy, #1d3150);
+	--acc-navy-deep: var(--navy-deep, #142339);
+	--acc-burgundy: var(--burgundy, #7c2330);
+	--acc-paper: var(--paper, #faf7f0);
+	--acc-rule: var(--rule, #ddd3bf);
+	--acc-ink: var(--ink, #2b2721);
+	--acc-ink-soft: var(--ink-soft, #5b5348);
+	--acc-white: var(--white, #fffdf8);
+	--acc-serif: var(--serif, "EB Garamond", Georgia, "Times New Roman", serif);
+	--acc-sans: var(--sans, "Source Sans 3", "Segoe UI", Arial, sans-serif);
+	color: var(--acc-ink);
+	font-family: var(--acc-serif);
+}
+.clc-acc .wrap.narrow { width: min(46rem, 100% - 2 * var(--space, 1rem)); margin-inline: auto; }
+.clc-acc-head { background: var(--acc-white); border-bottom: 1px solid var(--acc-rule); padding-block: 1.5rem 1.25rem; }
+.clc-acc-head .eyebrow { font: 600 0.78rem/1.3 var(--acc-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--acc-burgundy); margin: 0; }
+.clc-acc-head .eyebrow a { color: inherit; text-decoration: none; display: inline-block; padding-block: 0.4rem; }
+.clc-acc-head h1 { font-family: var(--acc-serif); font-size: clamp(1.75rem, 6vw, 2.6rem); font-weight: 500; line-height: 1.15; margin: 0.3rem 0 0; overflow-wrap: anywhere; }
+.clc-acc-head .lede { color: var(--acc-ink-soft); max-width: 60ch; margin: 0.6rem 0 0; }
+.clc-acc-body { padding-block: 1.5rem 3rem; }
+.clc-acc-body h2 { font: 600 0.85rem/1.3 var(--acc-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--acc-ink-soft); margin: 0 0 0.75rem; }
+.clc-acc-dim { color: var(--acc-ink-soft); font: 400 0.92rem/1.45 var(--acc-sans); }
+.clc-acc-pill { display: inline-block; vertical-align: middle; font: 600 0.7rem/1 var(--acc-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc-burgundy); border: 1px solid currentColor; border-radius: 3px; padding: 0.3rem 0.45rem; margin-left: 0.25rem; }
+
+.clc-acc .button { display: inline-block; font: 600 0.95rem/1 var(--acc-sans); letter-spacing: 0.04em; text-decoration: none; color: #fff; background: var(--acc-navy); padding: 0.85rem 1.2rem; border: 0; border-radius: 3px; cursor: pointer; min-height: 44px; box-sizing: border-box; }
+.clc-acc .button:hover { background: var(--acc-navy-deep); color: #fff; }
+.clc-acc .button.ghost { background: transparent; color: var(--acc-navy); box-shadow: inset 0 0 0 1px var(--acc-navy); }
+.clc-acc .button.ghost:hover { background: var(--acc-navy); color: #fff; }
+.clc-acc .button.clc-acc-small { padding: 0.6rem 0.9rem; font-size: 0.88rem; min-height: 40px; }
+.clc-acc .button.clc-acc-btn-danger { background: var(--acc-burgundy); }
+.clc-acc .button.clc-acc-btn-danger:hover { background: #5e1a24; }
+.clc-acc-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0; }
+
+.clc-acc-notice { border: 1px solid var(--acc-rule); border-left: 4px solid var(--acc-navy); background: var(--acc-white); padding: 0.75rem 1rem; margin-bottom: 1.25rem; font: 400 0.98rem/1.45 var(--acc-sans); }
+.clc-acc-notice.is-bad { border-left-color: var(--acc-burgundy); }
+.clc-acc-notice p { margin: 0; }
+
+.clc-acc-panel { background: var(--acc-white); border: 1px solid var(--acc-rule); border-radius: 4px; padding: 1.1rem 1rem; margin-bottom: 1.25rem; }
+.clc-acc-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.75rem; }
+.clc-acc-panel-head h2 { margin: 0; }
+.clc-acc-panel > p:first-of-type { margin-top: 0; }
+
+.clc-acc-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--acc-rule); }
+.clc-acc-item { border-bottom: 1px solid var(--acc-rule); }
+.clc-acc-item-link { display: block; padding: 0.9rem 0.25rem; color: var(--acc-ink); text-decoration: none; }
+.clc-acc-item-link:hover .clc-acc-item-title { color: var(--acc-burgundy); }
+.clc-acc-item-title { display: block; font-size: 1.25rem; line-height: 1.3; overflow-wrap: anywhere; }
+.clc-acc-item-meta { display: block; font: 400 0.9rem/1.4 var(--acc-sans); color: var(--acc-ink-soft); margin-top: 0.2rem; overflow-wrap: anywhere; }
+.clc-acc-person { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.85rem 0.25rem; }
+.clc-acc-person .clc-acc-item-title { font-size: 1.15rem; }
+.clc-acc-item-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.clc-acc-inline { display: inline; margin: 0; }
+
+.clc-acc-field { margin: 0 0 1rem; }
+.clc-acc-field label, .clc-acc-search label, .clc-acc-fieldset legend { display: block; font: 600 0.88rem/1.3 var(--acc-sans); letter-spacing: 0.03em; margin-bottom: 0.35rem; color: var(--acc-ink); }
+.clc-acc input[type=text], .clc-acc input[type=email], .clc-acc input[type=search] { width: 100%; box-sizing: border-box; font: 400 1.05rem var(--acc-serif); padding: 0.6rem 0.7rem; min-height: 44px; border: 1px solid var(--acc-rule); border-radius: 3px; background: #fff; color: var(--acc-ink); }
+.clc-acc-field small { display: block; font: 400 0.82rem/1.4 var(--acc-sans); color: var(--acc-ink-soft); margin-top: 0.3rem; }
+.clc-acc-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+
+.clc-acc-checks { display: flex; flex-direction: column; gap: 0.9rem; margin: 0.5rem 0 1rem; }
+.clc-acc-check { display: flex; gap: 0.75rem; align-items: flex-start; cursor: pointer; line-height: 1.4; }
+.clc-acc-check input, .clc-acc-pick input { width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; accent-color: var(--acc-navy); }
+.clc-acc-check strong, .clc-acc-pick strong { display: block; font-weight: 600; color: var(--acc-navy-deep); }
+.clc-acc-check .clc-acc-dim, .clc-acc-pick .clc-acc-dim { display: block; overflow-wrap: anywhere; }
+
+.clc-acc-search { margin-bottom: 0.75rem; }
+.clc-acc-search-row { display: flex; gap: 0.5rem; }
+.clc-acc-search-row input { flex: 1 1 auto; min-width: 0; }
+.clc-acc-picks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--acc-rule); max-height: 60vh; overflow-y: auto; }
+.clc-acc-pick { display: flex; gap: 0.75rem; align-items: center; padding: 0.7rem 0.25rem; border-bottom: 1px solid var(--acc-rule); cursor: pointer; min-height: 44px; }
+.clc-acc-picks li[hidden] { display: none; }
+
+.clc-acc-danger { margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--acc-rule); }
+
+@media (min-width: 40rem) {
+	.clc-acc-head { padding-block: 2.25rem 1.75rem; }
+	.clc-acc-panel { padding: 1.4rem 1.5rem; }
+	.clc-acc-person { flex-direction: row; align-items: center; justify-content: space-between; }
+	.clc-acc-item-actions { flex-shrink: 0; }
+}
