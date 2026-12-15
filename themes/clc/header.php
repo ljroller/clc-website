@@ -1,6 +1,6 @@
 <?php
 /**
- * Site header: emblem and name, church-year line, search, main menu.
+ * Site header: emblem and name, church-year line, search, member sign-in link, main menu.
  *
  * @package CLC
  */
@@ -34,6 +34,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<p class="church-day"><strong><?php echo esc_html( $clc_line['name'] ); ?></strong> <span><?php echo esc_html( $clc_line['date'] ); ?></span></p>
 			<?php endif; ?>
 			<?php get_search_form(); ?>
+			<p class="account-links">
+				<?php if ( is_user_logged_in() ) : ?>
+					<?php if ( current_user_can( 'clc_manage_access_roles' ) || current_user_can( 'clc_assign_officers' ) ) : ?>
+						<a href="<?php echo esc_url( home_url( '/manage/roles/' ) ); ?>"><?php esc_html_e( 'Officer roles', 'clc' ); ?></a>
+						<span aria-hidden="true">&middot;</span>
+					<?php endif; ?>
+					<a href="<?php echo esc_url( wp_logout_url( home_url( '/' ) ) ); ?>"><?php esc_html_e( 'Sign out', 'clc' ); ?></a>
+				<?php else : ?>
+					<a href="<?php echo esc_url( wp_login_url( home_url( add_query_arg( array() ) ) ) ); ?>"><?php esc_html_e( 'Member sign-in', 'clc' ); ?></a>
+				<?php endif; ?>
+			</p>
 		</div>
 		<button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false"><?php esc_html_e( 'Menu', 'clc' ); ?></button>
 	</div>
