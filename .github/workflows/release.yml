@@ -23,6 +23,8 @@ jobs:
       - name: No eval or create_function
         run: |
           ! grep -rnE '\b(eval|create_function)\s*\(' themes plugins --include='*.php'
+      - name: Sign-in plugin tests (clc-keycloak)
+        run: php tests/php/clc-keycloak/run.php
 
   release:
     needs: checks
