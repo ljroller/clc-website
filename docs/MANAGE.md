@@ -11,7 +11,7 @@ wp-admin and the WordPress toolbar.
 | Devotions | Write posts (`edit_posts`) | Coming-up list with gaps by date, all devotions with search, and the devotion form: date (always 12:01 AM), Church Year day (follows the date), picture, opening verse, text, files |
 | Posts | Write posts | Every other post with section and status filters, and the same form with a Section choice (Meditations & Bible Studies, News & Announcements, The Concordia Lutheran with its issue year and month, and the rest) |
 | Files | Upload files (`upload_files`) | Upload PDFs, sound files and pictures, and copy their links |
-| Pages | Change pages (`edit_pages`) | Change the title and words of existing pages. Not the home page, not pages built with Elementor, not shop pages. No new pages |
+| Pages | Change pages (`edit_pages`) | Change the title and words of existing pages. Not the home page, not pages built with Elementor or the block editor, not shop pages. No new pages |
 | Roles | Assign officers | The CLC Access screen at /manage/roles/ |
 
 What a post looks like is kept the same as the posts already on the site: picture centred at the top, the verse

@@ -25,7 +25,8 @@ function clc_manage_my_tabs() {
 			'edit_posts'   => current_user_can( 'edit_posts' ),
 			'upload_files' => current_user_can( 'upload_files' ),
 			'edit_pages'   => current_user_can( 'edit_pages' ),
-			'roles'        => current_user_can( 'clc_manage_access_roles' ) || current_user_can( 'clc_assign_officers' ),
+			'roles'        => function_exists( 'clc_access_can_manage' )
+				&& ( current_user_can( 'clc_manage_access_roles' ) || current_user_can( 'clc_assign_officers' ) ),
 		)
 	);
 }
