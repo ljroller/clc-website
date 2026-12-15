@@ -25,6 +25,8 @@ jobs:
           ! grep -rnE '\b(eval|create_function)\s*\(' themes plugins --include='*.php'
       - name: Sign-in plugin tests (clc-keycloak)
         run: php tests/php/clc-keycloak/run.php
+      - name: clc-access tests
+        run: php tests/php/clc-access/run.php
 
   release:
     needs: checks
