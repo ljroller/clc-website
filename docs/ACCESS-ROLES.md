@@ -18,7 +18,7 @@ Safety rules that always hold:
 - Administrators are never changed here, and the administrator role is never given or taken.
 - Nobody can take away the role that lets **themselves** use this screen, and nobody can take away the last person who
   can use it.
-- A role made here can only do the three things below. Running the site, pages and people's accounts are never offered.
+- A role made here can only do the four things below. Running the site, making or deleting pages, and people's accounts are never offered.
 - A role can only be deleted once nobody holds it. Roles cannot be renamed (delete and make again).
 
 ## What a made role can do
@@ -26,10 +26,12 @@ Safety rules that always hold:
 | Power | What it gives |
 |---|---|
 | Assign officers | Opens this screen to give and take away the roles made here |
-| Write devotions | The New devotion form, saving devotions as drafts (WordPress: `edit_posts`, `upload_files`) |
-| Publish devotions | Schedule and publish devotions, and change published ones (`publish_posts`, `edit_published_posts`). Ticking it also ticks Write devotions |
+| Write posts | The Manage area's Devotions, Posts and Files tabs: write devotions and posts and save them as drafts or ask for them to be published, and upload files (WordPress: `edit_posts`, `upload_files`) |
+| Publish posts | Schedule and publish devotions and posts, and change published ones, anyone's (`publish_posts`, `edit_published_posts`, `edit_others_posts`). Ticking it also ticks Write posts |
+| Change pages | The Manage area's Pages tab: change the words on the site's existing pages, and upload files (`edit_pages`, `edit_published_pages`, `edit_others_pages`, `edit_private_pages`, `read_private_pages`, `upload_files`). Pages cannot be made, published or deleted there |
 
-Members who cannot write or publish anything see no WordPress toolbar, and `/wp-admin/` sends them to the home page.
+Only administrators see the WordPress toolbar or `/wp-admin/`. Everyone else who has a Manage tab is sent to
+**/manage/** (see [MANAGE.md](MANAGE.md)); everyone else goes to the home page.
 After signing in, everyone goes back to the page they came from, or to the home page.
 
 ## How to use it

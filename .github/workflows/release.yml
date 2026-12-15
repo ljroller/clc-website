@@ -27,6 +27,8 @@ jobs:
         run: php tests/php/clc-keycloak/run.php
       - name: clc-access tests
         run: php tests/php/clc-access/run.php
+      - name: clc-manage tests
+        run: php tests/php/clc-manage/run.php
 
   release:
     needs: checks

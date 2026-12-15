@@ -28,7 +28,8 @@ const CLC_ACCESS_GROUP_PREFIX = 'Conference access: ';
 
 /**
  * The powers a role made on the screen can be given: key => label, blurb, caps.
- * "Publish devotions" brings "Write devotions" with it (see clc_access_caps_for_powers()).
+ * "Publish posts" brings "Write posts" with it (see clc_access_caps_for_powers()). The Manage area (plugin clc-manage)
+ * opens its tabs from these capabilities.
  *
  * @return array<string,array{label:string,blurb:string,caps:string[]}>
  */
@@ -40,21 +41,26 @@ function clc_access_power_list() {
 			'caps'  => array( CLC_ACCESS_CAP_ASSIGN ),
 		),
 		'write'   => array(
-			'label' => 'Write devotions',
-			'blurb' => 'Use the New devotion form and save devotions as drafts for someone else to publish.',
+			'label' => 'Write posts',
+			'blurb' => 'Write devotions and other posts in the Manage area and upload files for them. They save drafts and ask someone who can publish to put them on the site.',
 			'caps'  => array( 'edit_posts', 'upload_files' ),
 		),
 		'publish' => array(
-			'label' => 'Publish devotions',
-			'blurb' => 'Schedule and publish devotions, and change ones already published. Includes writing them.',
-			'caps'  => array( 'publish_posts', 'edit_published_posts' ),
+			'label' => 'Publish posts',
+			'blurb' => 'Publish and schedule devotions and posts, and change any post, including ones already on the site. Includes Write posts.',
+			'caps'  => array( 'publish_posts', 'edit_published_posts', 'edit_others_posts' ),
+		),
+		'pages'   => array(
+			'label' => 'Change pages',
+			'blurb' => 'Change the text of the site\'s pages (such as the Directory) in the Manage area, and upload files for them. Not make or delete pages.',
+			'caps'  => array( 'edit_pages', 'edit_published_pages', 'edit_others_pages', 'edit_private_pages', 'read_private_pages', 'upload_files' ),
 		),
 	);
 }
 
 /**
  * Capabilities a role made on the screen may never hold, whatever the list above says: running the site, managing
- * accounts, pages, and the screen's own top power.
+ * accounts, making or deleting pages, deleting other people's posts, and the screen's own top power.
  *
  * @return string[]
  */
@@ -65,9 +71,8 @@ function clc_access_denied_caps() {
 		'edit_users', 'create_users', 'delete_users', 'list_users', 'promote_users', 'remove_users', 'add_users',
 		'unfiltered_html', 'unfiltered_upload', 'edit_files', 'update_core', 'export', 'import', 'manage_network',
 		'manage_sites', 'manage_network_users', 'manage_network_options', 'edit_dashboard', 'delete_site',
-		'edit_pages', 'edit_others_pages', 'edit_published_pages', 'publish_pages', 'delete_pages', 'delete_others_pages',
-		'delete_published_pages', 'delete_private_pages', 'edit_private_pages', 'read_private_pages',
-		'edit_others_posts', 'delete_others_posts', 'edit_private_posts', 'delete_private_posts',
+		'publish_pages', 'delete_pages', 'delete_others_pages', 'delete_published_pages', 'delete_private_pages',
+		'delete_others_posts', 'edit_private_posts', 'delete_private_posts',
 		'moderate_comments', 'manage_categories', 'manage_links',
 		CLC_ACCESS_CAP_MANAGE,
 	);
@@ -332,13 +337,14 @@ function clc_access_removal_blocked( $target_roles, $role, $role_caps, $is_self,
 }
 
 /**
- * Do these capabilities keep wp-admin and the toolbar? Only for people who can edit something.
+ * Do these capabilities keep wp-admin and the toolbar? Only administrators (manage_options): writers, publishers and
+ * officers work in the Manage area (Lee, 2026-12-15).
  *
- * @param array $has cap => bool, for edit_posts, edit_pages, manage_options.
+ * @param array $has cap => bool; only manage_options counts.
  * @return bool
  */
 function clc_access_keeps_wp_admin( $has ) {
-	return ! empty( $has['edit_posts'] ) || ! empty( $has['edit_pages'] ) || ! empty( $has['manage_options'] );
+	return ! empty( $has['manage_options'] );
 }
 
 /**
