@@ -94,25 +94,28 @@ check( 'label unicode ok', clc_access_check_label( 'Kirchenrat Süd' )['error'],
 check( 'no powers: read only', clc_access_caps_for_powers( array() ), array( 'read' ) );
 check( 'assign', clc_access_caps_for_powers( array( 'assign' ) ), array( 'read', 'clc_assign_officers' ) );
 check( 'write', clc_access_caps_for_powers( array( 'write' ) ), array( 'read', 'edit_posts', 'upload_files' ) );
-check( 'publish brings write', clc_access_caps_for_powers( array( 'publish' ) ), array( 'read', 'edit_posts', 'upload_files', 'publish_posts', 'edit_published_posts' ) );
+check( 'publish brings write', clc_access_caps_for_powers( array( 'publish' ) ), array( 'read', 'edit_posts', 'upload_files', 'publish_posts', 'edit_published_posts', 'edit_others_posts' ) );
+check( 'pages', clc_access_caps_for_powers( array( 'pages' ) ), array( 'read', 'edit_pages', 'edit_published_pages', 'edit_others_pages', 'edit_private_pages', 'read_private_pages', 'upload_files' ) );
+check( 'pages never publish or delete pages', array_values( array_intersect( clc_access_caps_for_powers( array( 'pages' ) ), array( 'publish_pages', 'delete_pages', 'delete_others_pages', 'delete_published_pages' ) ) ), array() );
 check( 'unknown keys dropped', clc_access_caps_for_powers( array( 'admin', 'manage_options', 'write' ) ), array( 'read', 'edit_posts', 'upload_files' ) );
 check( 'not an array', clc_access_caps_for_powers( 'publish' ), array( 'read' ) );
 check( 'clean order and once', clc_access_clean_powers( array( 'publish', 'assign', 'assign' ) ), array( 'assign', 'write', 'publish' ) );
 $all_caps = clc_access_caps_for_powers( array_keys( clc_access_power_list() ) );
-$never    = array( 'manage_options', 'edit_users', 'promote_users', 'edit_pages', 'create_users', 'delete_users', 'list_users', 'edit_others_posts', 'clc_manage_access_roles', 'activate_plugins', 'unfiltered_html' );
+$never    = array( 'manage_options', 'edit_users', 'promote_users', 'publish_pages', 'delete_pages', 'delete_others_posts', 'create_users', 'delete_users', 'list_users', 'clc_manage_access_roles', 'activate_plugins', 'unfiltered_html' );
 check( 'no admin power ever', array_values( array_intersect( $all_caps, $never ) ), array() );
 foreach ( clc_access_power_list() as $key => $power ) {
 	check( "power $key has no denied cap", array_values( array_intersect( $power['caps'], clc_access_denied_caps() ) ), array() );
 }
-check( 'powers offered', array_keys( clc_access_power_list() ), array( 'assign', 'write', 'publish' ) );
+check( 'powers offered', array_keys( clc_access_power_list() ), array( 'assign', 'write', 'publish', 'pages' ) );
 check( 'powers from caps', clc_access_powers_from_caps( array( 'read' => true, 'clc_assign_officers' => true, 'edit_posts' => true ) ), array( 'assign' ) );
-check( 'powers from caps all', clc_access_powers_from_caps( array_fill_keys( $all_caps, true ) ), array( 'assign', 'write', 'publish' ) );
+check( 'powers from caps all', clc_access_powers_from_caps( array_fill_keys( $all_caps, true ) ), array( 'assign', 'write', 'publish', 'pages' ) );
 check( 'powers from false caps', clc_access_powers_from_caps( array( 'edit_posts' => false, 'upload_files' => true ) ), array() );
 check( 'Conference admin powers', clc_access_powers_from_caps( $caps['clc_conference-admin'] ), array( 'assign' ) );
 
 /* ---- wp-admin and landing ---- */
 check( 'member: no wp-admin', clc_access_keeps_wp_admin( array( 'edit_posts' => false, 'edit_pages' => false, 'manage_options' => false ) ), false );
-check( 'writer keeps wp-admin', clc_access_keeps_wp_admin( array( 'edit_posts' => true ) ), true );
+check( 'writer has no wp-admin', clc_access_keeps_wp_admin( array( 'edit_posts' => true ) ), false );
+check( 'page editor has no wp-admin', clc_access_keeps_wp_admin( array( 'edit_pages' => true, 'edit_posts' => true ) ), false );
 check( 'admin keeps wp-admin', clc_access_keeps_wp_admin( array( 'manage_options' => true ) ), true );
 check( 'landing: page came from', clc_access_landing( 'https://example.org/2016/05/02/x/', 'https://example.org/' ), 'https://example.org/2016/05/02/x/' );
 check( 'landing: else home', clc_access_landing( '', 'https://example.org/' ), 'https://example.org/' );

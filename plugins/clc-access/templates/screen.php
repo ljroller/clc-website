@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 <main id="main" class="clc-acc">
+	<?php do_action( 'clc_manage_nav', 'roles' ); ?>
 	<?php clc_access_render(); ?>
 </main>
 <?php

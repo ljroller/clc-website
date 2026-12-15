@@ -1,0 +1,103 @@
+/*
+ * CLC Manage: the conference site's own Manage area. Phone first (checked at 390px wide). Uses the clc theme's colours
+ * and fonts, with the same values as fallbacks.
+ */
+.clc-m, .clc-m-nav {
+	--m-navy: var(--navy, #1d3150);
+	--m-navy-deep: var(--navy-deep, #142339);
+	--m-burgundy: var(--burgundy, #7c2330);
+	--m-paper: var(--paper, #faf7f0);
+	--m-rule: var(--rule, #ddd3bf);
+	--m-ink: var(--ink, #2b2721);
+	--m-ink-soft: var(--ink-soft, #5b5348);
+	--m-white: var(--white, #fffdf8);
+	--m-serif: var(--serif, "EB Garamond", Georgia, "Times New Roman", serif);
+	--m-sans: var(--sans, "Source Sans 3", "Segoe UI", Arial, sans-serif);
+}
+.clc-m { color: var(--m-ink); font-family: var(--m-serif); }
+.clc-m .wrap.narrow { width: min(46rem, 100% - 2 * var(--space, 1rem)); margin-inline: auto; }
+
+/* Tabs */
+.clc-m-nav { background: var(--m-navy-deep); }
+.clc-m-nav-in { width: min(46rem, 100% - 2 * var(--space, 1rem)); margin-inline: auto; display: flex; gap: 0.15rem; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.clc-m-nav a { flex: 0 0 auto; font: 600 0.9rem/1 var(--m-sans); letter-spacing: 0.04em; color: #e9e3d6; text-decoration: none; padding: 0.95rem 0.8rem; border-bottom: 3px solid transparent; min-height: 44px; box-sizing: border-box; }
+.clc-m-nav a:hover { color: #fff; }
+.clc-m-nav a.is-on { color: #fff; border-bottom-color: #c9a96a; }
+.clc-m-nav .clc-m-nav-home { padding-left: 0; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.78rem; }
+
+.clc-m-head { background: var(--m-white); border-bottom: 1px solid var(--m-rule); padding-block: 1.5rem 1.25rem; }
+.clc-m-head .eyebrow { font: 600 0.78rem/1.3 var(--m-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--m-burgundy); margin: 0; }
+.clc-m-head .eyebrow a { color: inherit; text-decoration: none; display: inline-block; padding-block: 0.4rem; }
+.clc-m-head h1 { font-family: var(--m-serif); font-size: clamp(1.75rem, 6vw, 2.6rem); font-weight: 500; line-height: 1.15; margin: 0.3rem 0 0; overflow-wrap: anywhere; }
+.clc-m-head .lede { color: var(--m-ink-soft); max-width: 60ch; margin: 0.6rem 0 0; }
+.clc-m-body { padding-block: 1.5rem 3rem; }
+.clc-m-body h2 { font: 600 0.85rem/1.3 var(--m-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--m-ink-soft); margin: 0 0 0.75rem; }
+.clc-m-body h2 .clc-m-dim { text-transform: none; letter-spacing: 0; }
+.clc-m-dim { color: var(--m-ink-soft); font: 400 0.92rem/1.45 var(--m-sans); }
+.clc-m-help { display: block; color: var(--m-ink-soft); font: 400 0.85rem/1.4 var(--m-sans); margin-top: 0.3rem; }
+.clc-m-pill { display: inline-block; vertical-align: middle; font: 600 0.7rem/1 var(--m-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--m-burgundy); border: 1px solid currentColor; border-radius: 3px; padding: 0.3rem 0.45rem; margin-left: 0.25rem; }
+
+.clc-m .button { display: inline-flex; align-items: center; justify-content: center; font: 600 0.95rem/1.1 var(--m-sans); letter-spacing: 0.04em; text-decoration: none; color: #fff; background: var(--m-navy); padding: 0.85rem 1.2rem; border: 0; border-radius: 3px; cursor: pointer; min-height: 44px; box-sizing: border-box; }
+.clc-m .button:hover { background: var(--m-navy-deep); color: #fff; }
+.clc-m .button.ghost { background: transparent; color: var(--m-navy); box-shadow: inset 0 0 0 1px var(--m-navy); }
+.clc-m .button.ghost:hover { background: var(--m-navy); color: #fff; }
+.clc-m .button.clc-m-small { padding: 0.6rem 0.9rem; font-size: 0.88rem; min-height: 40px; }
+.clc-m .button.clc-m-btn-danger { color: var(--m-burgundy); box-shadow: inset 0 0 0 1px var(--m-burgundy); }
+.clc-m .button.clc-m-btn-danger:hover { background: var(--m-burgundy); color: #fff; }
+.clc-m-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.25rem; }
+.clc-m-save .clc-m-actions { margin: 0; }
+.clc-m-save { position: sticky; bottom: 0; z-index: 5; box-shadow: 0 -4px 12px rgba(20, 35, 57, 0.08); }
+
+.clc-m-notice { border: 1px solid var(--m-rule); border-left: 4px solid var(--m-navy); background: var(--m-white); padding: 0.75rem 1rem; margin-bottom: 1.25rem; font: 400 0.98rem/1.45 var(--m-sans); }
+.clc-m-notice.is-bad { border-left-color: var(--m-burgundy); }
+.clc-m-notice p { margin: 0; }
+
+.clc-m-panel { background: var(--m-white); border: 1px solid var(--m-rule); border-radius: 4px; padding: 1.1rem 1rem; margin-bottom: 1.25rem; }
+
+/* Home tiles */
+.clc-m-tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+@media (min-width: 640px) { .clc-m-tiles { grid-template-columns: 1fr 1fr; } }
+.clc-m-tile { display: block; height: 100%; box-sizing: border-box; background: var(--m-white); border: 1px solid var(--m-rule); border-top: 3px solid var(--m-navy); border-radius: 4px; padding: 1rem; color: var(--m-ink); text-decoration: none; }
+.clc-m-tile:hover { border-top-color: var(--m-burgundy); }
+.clc-m-tile-title { display: block; font-size: 1.5rem; line-height: 1.2; }
+.clc-m-tile-text { display: block; font: 400 0.95rem/1.45 var(--m-sans); color: var(--m-ink-soft); margin: 0.35rem 0 0.5rem; }
+.clc-m-tile .clc-m-pill { margin-left: 0; }
+
+/* Lists */
+.clc-m-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--m-rule); }
+.clc-m-item { border-bottom: 1px solid var(--m-rule); }
+.clc-m-item-link { display: block; padding: 0.85rem 0.25rem; color: var(--m-ink); text-decoration: none; }
+.clc-m-item-link:hover .clc-m-item-title { color: var(--m-burgundy); }
+.clc-m-item-title { display: block; font-size: 1.2rem; line-height: 1.3; overflow-wrap: anywhere; color: inherit; }
+.clc-m-item-meta { display: block; font: 400 0.9rem/1.4 var(--m-sans); color: var(--m-ink-soft); margin-top: 0.2rem; overflow-wrap: anywhere; }
+.clc-m-file { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding: 0.85rem 0.25rem; }
+.clc-m-file-main { flex: 1 1 16rem; min-width: 0; }
+.clc-m-file a.clc-m-item-title { color: var(--m-navy); }
+.clc-m-link-box { width: 100%; margin-top: 0.4rem; font: 400 0.82rem/1.3 var(--m-sans); color: var(--m-ink-soft); background: var(--m-paper); border: 1px solid var(--m-rule); border-radius: 3px; padding: 0.4rem 0.5rem; box-sizing: border-box; }
+.clc-m-pager { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 1rem; }
+
+.clc-m-filter { display: flex; flex-wrap: wrap; gap: 0 0.75rem; align-items: flex-end; margin-bottom: 0.75rem; }
+.clc-m-filter .clc-m-field { flex: 1 1 10rem; }
+.clc-m-filter .clc-m-filter-go { flex: 0 0 auto; }
+
+/* Forms */
+.clc-m-field { margin: 0 0 1rem; }
+.clc-m-field label { display: block; font: 600 0.88rem/1.3 var(--m-sans); letter-spacing: 0.03em; margin-bottom: 0.35rem; color: var(--m-ink); }
+.clc-m-field input[type="text"], .clc-m-field input[type="url"], .clc-m-field input[type="search"], .clc-m-field input[type="date"], .clc-m-field input[type="time"], .clc-m-field input[type="number"], .clc-m-field select, .clc-m-field textarea {
+	width: 100%; box-sizing: border-box; font: 400 1.05rem/1.4 var(--m-sans); color: var(--m-ink); background: #fff; border: 1px solid #b9ad95; border-radius: 3px; padding: 0.6rem 0.7rem; min-height: 44px;
+}
+.clc-m-field input[type="file"] { font: 400 0.95rem/1.4 var(--m-sans); max-width: 100%; }
+.clc-m-field textarea { resize: vertical; }
+.clc-m-field :focus, .clc-m .button:focus-visible, .clc-m-nav a:focus-visible { outline: 3px solid #c9a96a; outline-offset: 1px; }
+.clc-m-two { display: grid; gap: 0 0.75rem; }
+@media (min-width: 560px) { .clc-m-two { grid-template-columns: 1fr 1fr; } }
+.clc-m-check { margin: 0 0 1rem; font: 400 0.95rem/1.4 var(--m-sans); }
+.clc-m-check label { display: flex; gap: 0.5rem; align-items: flex-start; }
+.clc-m-check input { width: 1.2rem; height: 1.2rem; margin-top: 0.1rem; flex: 0 0 auto; }
+.clc-m-pic img { max-width: 100%; max-height: 260px; border: 1px solid var(--m-rule); }
+.clc-m-linkrow { border-top: 1px solid var(--m-rule); padding-top: 0.9rem; }
+.clc-m-linkrow:first-child { border-top: 0; padding-top: 0; }
+.clc-m-cl[hidden] { display: none; }
+.clc-m .wp-editor-wrap { font-family: var(--m-sans); }
+.clc-m .wp-editor-area { font: 400 1.05rem/1.5 var(--m-serif); }
+.clc-m .mce-toolbar .mce-btn-group .mce-btn { margin: 1px; }
