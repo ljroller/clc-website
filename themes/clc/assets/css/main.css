@@ -52,6 +52,9 @@ form.search {
 }
 form.search input { border: 0; background: transparent; font: 400 0.95rem var(--sans); padding: 0.45rem 0.65rem; width: 14rem; color: var(--ink); }
 form.search button { border: 0; background: var(--navy); color: #fff; font: 600 0.85rem var(--sans); padding: 0 0.9rem; cursor: pointer; }
+.account-links { margin: 0.45rem 0 0; font: 400 0.85rem/1.4 var(--sans); }
+.account-links a { color: var(--navy); }
+.account-links span { margin-inline: 0.3rem; color: var(--ink-soft); }
 
 .nav { border-top: 1px solid var(--rule); }
 .nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; justify-content: center; padding-block: 0.7rem; }
