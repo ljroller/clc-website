@@ -73,7 +73,7 @@ function clc_manage_keep_fields( $post ) {
 		}
 	}
 	if ( isset( $post['clc_m_body'] ) ) {
-		$keep['body'] = wp_kses_post( (string) $post['clc_m_body'] );
+		$keep['body'] = clc_manage_clean_body( $post['clc_m_body'] );
 	}
 	$keep['links'] = clc_manage_links_from_form( $post );
 	return $keep;
@@ -172,7 +172,7 @@ function clc_manage_save_entry( $post, $devotion ) {
 	}
 
 	$title = sanitize_text_field( (string) ( $post['clc_m_title'] ?? '' ) );
-	$body  = wp_kses_post( (string) ( $post['clc_m_body'] ?? '' ) );
+	$body  = clc_manage_clean_body( $post['clc_m_body'] ?? '' );
 	if ( '' === $title ) {
 		return $fail( 'Please give it a title.' );
 	}
@@ -389,7 +389,7 @@ function clc_manage_save_page( $post ) {
 			array(
 				'ID'           => $id,
 				'post_title'   => $title,
-				'post_content' => wp_kses_post( (string) ( $post['clc_m_body'] ?? '' ) ),
+				'post_content' => clc_manage_clean_body( $post['clc_m_body'] ?? '' ),
 			)
 		),
 		true
@@ -455,9 +455,21 @@ function clc_manage_page_editable( $page ) {
 	if ( (int) get_option( 'page_on_front' ) === (int) $page->ID ) {
 		return false;
 	}
-	if ( 'builder' === get_post_meta( $page->ID, '_elementor_edit_mode', true ) ) {
+	if ( 'builder' === get_post_meta( $page->ID, '_elementor_edit_mode', true ) || has_blocks( $page->post_content ) ) {
 		return false;
 	}
 	return in_array( $page->post_status, array( 'publish', 'private', 'pending', 'draft' ), true )
 		&& ! in_array( $page->post_name, array( 'shop', 'cart', 'checkout', 'my-account' ), true );
+}
+
+/**
+ * The text from the editor, cleaned as WordPress cleans it for this person: administrators keep what they wrote,
+ * everyone else gets WordPress's list of allowed post HTML.
+ *
+ * @param mixed $raw Text from the form (already unslashed).
+ * @return string
+ */
+function clc_manage_clean_body( $raw ) {
+	$raw = (string) $raw;
+	return current_user_can( 'unfiltered_html' ) ? $raw : wp_kses_post( $raw );
 }

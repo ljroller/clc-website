@@ -100,8 +100,11 @@ function clc_manage_link_row( $i, $link ) {
 	$n = esc_attr( (string) $i );
 	echo '<div class="clc-m-linkrow" data-row="' . $n . '">';
 	echo '<p class="clc-m-field"><label for="clc-m-ll-' . $n . '">Label</label><input type="text" id="clc-m-ll-' . $n . '" name="clc_m_links[' . $n . '][label]" value="' . esc_attr( $link['label'] ?? '' ) . '" placeholder="For example: Sermon Audio"></p>';
-	echo '<p class="clc-m-field"><label for="clc-m-lf-' . $n . '">Upload a file</label><input type="file" id="clc-m-lf-' . $n . '" name="clc_m_linkfile_' . $n . '" accept=".pdf,.mp3,.m4a,.jpg,.jpeg,.png,.gif,.webp"></p>';
-	echo '<p class="clc-m-field"><label for="clc-m-lu-' . $n . '">or its address</label><input type="url" id="clc-m-lu-' . $n . '" name="clc_m_links[' . $n . '][url]" value="' . esc_attr( $link['url'] ?? '' ) . '" placeholder="https://"></p>';
+	$upload = current_user_can( 'upload_files' );
+	if ( $upload ) {
+		echo '<p class="clc-m-field"><label for="clc-m-lf-' . $n . '">Upload a file</label><input type="file" id="clc-m-lf-' . $n . '" name="clc_m_linkfile_' . $n . '" accept=".pdf,.mp3,.m4a,.jpg,.jpeg,.png,.gif,.webp"></p>';
+	}
+	echo '<p class="clc-m-field"><label for="clc-m-lu-' . $n . '">' . ( $upload ? 'or its address' : 'Its address' ) . '</label><input type="url" id="clc-m-lu-' . $n . '" name="clc_m_links[' . $n . '][url]" value="' . esc_attr( $link['url'] ?? '' ) . '" placeholder="https://"></p>';
 	echo '<p class="clc-m-check"><label><input type="checkbox" name="clc_m_links[' . $n . '][embed]" value="1"' . checked( ! empty( $link['embed'] ), true, false ) . '> Also show this PDF on the page, so people can read it without opening it</label></p>';
 	echo '</div>';
 }
@@ -239,8 +242,11 @@ function clc_manage_view_entry_form( $devotion, $post, $notices, $keep ) {
 		echo '<p class="clc-m-pic"><img src="' . esc_url( $f['pic_url'] ) . '" alt="" loading="lazy" referrerpolicy="no-referrer"></p>';
 		echo '<p class="clc-m-check"><label><input type="checkbox" name="clc_m_pic_remove" value="1"> Take this picture off</label></p>';
 	}
-	echo '<p class="clc-m-field"><label for="clc-m-pic-file">' . ( '' !== $f['pic_url'] ? 'Upload a different picture' : 'Upload a picture' ) . '</label><input type="file" id="clc-m-pic-file" name="clc_m_pic_file" accept=".jpg,.jpeg,.png,.gif,.webp"></p>';
-	echo '<p class="clc-m-field"><label for="clc-m-pic-url">or its address</label><input type="url" id="clc-m-pic-url" name="clc_m_pic_url" value="' . esc_attr( $f['pic_url'] ) . '" placeholder="https://"><span class="clc-m-help">Uploading is safer: a picture kept on another website can disappear or change.</span></p>';
+	$upload = current_user_can( 'upload_files' );
+	if ( $upload ) {
+		echo '<p class="clc-m-field"><label for="clc-m-pic-file">' . ( '' !== $f['pic_url'] ? 'Upload a different picture' : 'Upload a picture' ) . '</label><input type="file" id="clc-m-pic-file" name="clc_m_pic_file" accept=".jpg,.jpeg,.png,.gif,.webp"></p>';
+	}
+	echo '<p class="clc-m-field"><label for="clc-m-pic-url">' . ( $upload ? 'or its address' : 'Its address' ) . '</label><input type="url" id="clc-m-pic-url" name="clc_m_pic_url" value="' . esc_attr( $f['pic_url'] ) . '" placeholder="https://"><span class="clc-m-help">Uploading is safer: a picture kept on another website can disappear or change.</span></p>';
 	echo '<p class="clc-m-field"><label for="clc-m-pic-alt">What the picture shows</label><input type="text" id="clc-m-pic-alt" name="clc_m_pic_alt" value="' . esc_attr( $f['pic_alt'] ) . '" placeholder="For example: The wise men following the star"><span class="clc-m-help">Read aloud to people who cannot see it.</span></p>';
 	echo '</section>';
 
