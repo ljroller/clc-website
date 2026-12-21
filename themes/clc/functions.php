@@ -9,7 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CLC_VERSION', '0.7.14' );
+// The version in style.css, so assets get a new address whenever the theme is released.
+define( 'CLC_VERSION', (string) wp_get_theme( 'clc' )->get( 'Version' ) );
 
 require_once get_template_directory() . '/inc/church-year.php';
 require_once get_template_directory() . '/inc/template-tags.php';
