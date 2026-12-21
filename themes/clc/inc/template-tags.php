@@ -549,3 +549,23 @@ function clc_content_img_tag( $tag, $context = '' ) {
 	return $tag;
 }
 add_filter( 'wp_content_img_tag', 'clc_content_img_tag', 10, 2 );
+
+/**
+ * Where the header's Manage button goes for the signed-in person, or '' when they may manage nothing.
+ * The Manage area (CLC Manage) decides who may open which tab; without it, officers who give roles
+ * (CLC Access) still get a way to their screen.
+ *
+ * @return string
+ */
+function clc_manage_link() {
+	if ( ! is_user_logged_in() ) {
+		return '';
+	}
+	if ( function_exists( 'clc_manage_my_tabs' ) && function_exists( 'clc_manage_url' ) ) {
+		return clc_manage_my_tabs() ? clc_manage_url() : '';
+	}
+	if ( current_user_can( 'clc_manage_access_roles' ) || current_user_can( 'clc_assign_officers' ) ) {
+		return home_url( '/manage/roles/' );
+	}
+	return '';
+}

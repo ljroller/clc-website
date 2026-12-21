@@ -182,9 +182,12 @@ function clc_manage_template( $template ) {
 }
 
 add_action( 'wp_enqueue_scripts', 'clc_manage_assets' );
-/** Styles and the small script, on the area's pages only. */
+/** Styles and the small script, on the area's pages only; the CLC Access screen gets the styles for the tab row it shows. */
 function clc_manage_assets() {
 	if ( ! clc_manage_is_screen() ) {
+		if ( function_exists( 'clc_access_is_screen' ) && clc_access_is_screen() ) {
+			wp_enqueue_style( 'clc-manage', CLC_MANAGE_URL . 'assets/manage.css', array(), CLC_MANAGE_VERSION );
+		}
 		return;
 	}
 	wp_enqueue_style( 'clc-manage', CLC_MANAGE_URL . 'assets/manage.css', array(), CLC_MANAGE_VERSION );
