@@ -52,13 +52,6 @@ form.search {
 }
 form.search input { border: 0; background: transparent; font: 400 0.95rem var(--sans); padding: 0.45rem 0.65rem; width: 14rem; color: var(--ink); }
 form.search button { border: 0; background: var(--navy); color: #fff; font: 600 0.85rem var(--sans); padding: 0 0.9rem; cursor: pointer; }
-.account-links { margin: 0.45rem 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.25rem 1rem; font: 400 0.9rem/1.2 var(--sans); }
-.account-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy); }
-.account-links .account-manage { padding: 0 1.1rem; background: var(--navy); color: #fff; border-radius: 3px; text-decoration: none; font-weight: 600; letter-spacing: 0.03em; }
-.account-links .account-manage:hover { background: var(--navy-deep); }
-.account-links .account-manage:focus-visible { outline: 3px solid #c9a96a; outline-offset: 2px; }
-.account-links .account-signout { color: var(--ink-soft); text-underline-offset: 0.2em; }
-.account-links .account-signout:hover { color: var(--navy); }
 
 .nav { border-top: 1px solid var(--rule); }
 .nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; justify-content: center; padding-block: 0.7rem; }
@@ -140,7 +133,6 @@ form.search button { border: 0; background: var(--navy); color: #fff; font: 600 
 	.masthead-aside strong::after { content: " \00B7 "; font-weight: 400; }
 	.nav a { font-size: 0.8rem; letter-spacing: 0.04em; }
 	.masthead-aside { margin-left: 0; text-align: left; width: 100%; }
-	.account-links { justify-content: flex-start; }
 	form.search input { width: 100%; }
 	.four { grid-template-columns: 1fr; }
 	.nav ul { justify-content: flex-start; gap: 0.15rem 1rem; padding-block: 0.55rem; }
@@ -162,6 +154,18 @@ form.search input { -webkit-appearance: none; appearance: none; }
 .menu-toggle { display: none; }
 .nav .menu { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; justify-content: center; padding-block: 0.7rem; }
 .nav .current-menu-item > a { border-bottom-color: var(--burgundy); }
+.nav .menu-account-first { margin-left: auto; padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+@media (max-width: 1100px) and (min-width: 681px) {
+	.nav .menu { gap: 0.25rem 1.1rem; }
+	.nav .menu a { font-size: 0.85rem; letter-spacing: 0.03em; }
+	.nav .menu-account-first { padding-left: 0.9rem; }
+}
+@media (max-width: 880px) and (min-width: 681px) {
+	/* Too narrow for one row: the account items share a second row of their own. */
+	.nav .menu::after { content: ""; flex-basis: 100%; order: 1; }
+	.nav .menu-account { order: 2; }
+	.nav .menu-account-first { margin-left: 0; padding-left: 0; border-left: 0; }
+}
 
 .hero h1 { font-weight: 500; }
 .doors { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
@@ -249,6 +253,7 @@ form.search input { -webkit-appearance: none; appearance: none; }
 	.nav .menu { flex-direction: column; gap: 0; padding-block: 0.25rem; }
 	.nav .menu li { border-bottom: 1px solid var(--rule); }
 	.nav .menu li:last-child { border-bottom: 0; }
+	.nav .menu-account-first { margin-left: 0; padding-left: 0; border-left: 0; border-top: 2px solid var(--rule); }
 	.nav .menu a { display: block; padding-block: 0.7rem; font-size: 0.95rem; border-bottom: 0; }
 	.nav .menu a[aria-current] { color: var(--burgundy); }
 	.entry-content .alignleft, .entry-content .alignright { float: none; margin: 0 0 1em; max-width: 100%; }

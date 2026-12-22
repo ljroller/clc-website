@@ -34,17 +34,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<p class="church-day"><strong><?php echo esc_html( $clc_line['name'] ); ?></strong> <span><?php echo esc_html( $clc_line['date'] ); ?></span></p>
 			<?php endif; ?>
 			<?php get_search_form(); ?>
-			<p class="account-links">
-				<?php if ( is_user_logged_in() ) : ?>
-					<?php $clc_manage_link = clc_manage_link(); ?>
-					<?php if ( $clc_manage_link ) : ?>
-						<a class="account-manage" href="<?php echo esc_url( $clc_manage_link ); ?>"><?php esc_html_e( 'Manage', 'clc' ); ?></a>
-					<?php endif; ?>
-					<a class="account-signout" href="<?php echo esc_url( wp_logout_url( home_url( '/' ) ) ); ?>"><?php esc_html_e( 'Sign out', 'clc' ); ?></a>
-				<?php else : ?>
-					<a href="<?php echo esc_url( wp_login_url( home_url( add_query_arg( array() ) ) ) ); ?>"><?php esc_html_e( 'Member sign-in', 'clc' ); ?></a>
-				<?php endif; ?>
-			</p>
 		</div>
 		<button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false"><?php esc_html_e( 'Menu', 'clc' ); ?></button>
 	</div>

@@ -62,7 +62,7 @@ function clc_default_menu_items() {
 }
 
 /**
- * Print the main menu (assigned menu, or the defaults above).
+ * Print the main menu (assigned menu, or the defaults above with the account items at the end).
  *
  * @param string $id Element id for the list.
  */
@@ -87,7 +87,47 @@ function clc_primary_menu( $id = 'primary-menu' ) {
 		$is_current = $is_home ? is_front_page() : str_starts_with( $current, trailingslashit( $url ) );
 		echo '<li><a href="' . esc_url( $url ) . '"' . ( $is_current ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a></li>';
 	}
+	$first = true;
+	foreach ( clc_account_menu_items() as $item ) {
+		$class = 'menu-account' . ( $first ? ' menu-account-first' : '' );
+		echo '<li class="' . esc_attr( $class ) . '"><a href="' . esc_url( $item['url'] ) . '"' . ( $item['current'] ? ' aria-current="page"' : '' ) . '>' . esc_html( $item['label'] ) . '</a></li>';
+		$first = false;
+	}
 	echo '</ul>';
+}
+
+/**
+ * The account items at the end of the built-in menu: Sign in for visitors; Manage (for those who may manage
+ * something) and Sign out once signed in.
+ *
+ * @return array<int, array{label: string, url: string, current: bool}>
+ */
+function clc_account_menu_items() {
+	if ( ! is_user_logged_in() ) {
+		return array(
+			array(
+				'label'   => __( 'Sign in', 'clc' ),
+				'url'     => wp_login_url( home_url( add_query_arg( array() ) ) ),
+				'current' => false,
+			),
+		);
+	}
+	$items  = array();
+	$manage = clc_manage_link();
+	if ( $manage ) {
+		$items[] = array(
+			'label'   => __( 'Manage', 'clc' ),
+			'url'     => $manage,
+			'current' => ( function_exists( 'clc_manage_is_screen' ) && clc_manage_is_screen() )
+				|| ( function_exists( 'clc_access_is_screen' ) && clc_access_is_screen() ),
+		);
+	}
+	$items[] = array(
+		'label'   => __( 'Sign out', 'clc' ),
+		'url'     => wp_logout_url( home_url( '/' ) ),
+		'current' => false,
+	);
+	return $items;
 }
 
 /**
@@ -551,7 +591,7 @@ function clc_content_img_tag( $tag, $context = '' ) {
 add_filter( 'wp_content_img_tag', 'clc_content_img_tag', 10, 2 );
 
 /**
- * Where the header's Manage button goes for the signed-in person, or '' when they may manage nothing.
+ * Where the menu's Manage item goes for the signed-in person, or '' when they may manage nothing.
  * The Manage area (CLC Manage) decides who may open which tab; without it, officers who give roles
  * (CLC Access) still get a way to their screen.
  *
